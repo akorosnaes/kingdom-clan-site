@@ -66,7 +66,6 @@ main{max-width:1080px;margin:0 auto;padding:8px 20px 80px}
 .sec{margin-top:72px}
 .sech{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid var(--line2)}
 .sech h2{margin:0;font:600 clamp(24px,3.4vw,32px)/1.1 var(--sans);letter-spacing:-.03em}
-.sech small{font:500 11px/1.3 var(--mono);color:var(--mute);letter-spacing:.1em;text-transform:uppercase}
 .note{margin:12px 0 0;color:var(--mute);font-size:13px;max-width:680px}
 .mlab{font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
 a.p{color:inherit;text-decoration:none}
@@ -225,7 +224,6 @@ tbody tr:hover td{background:#0f0f0f}
 .ev .c{font:500 12px/1 var(--mono);color:var(--mute);white-space:nowrap}
 @media(max-width:560px){.ev{grid-template-columns:1fr auto}.ev .d{grid-column:1/-1}}
 
-.src-note{margin-top:72px;padding-top:20px;border-top:1px solid var(--line);color:var(--dim);font-size:12px;line-height:1.6}
 
 @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .hero,main{animation:fade .6s ease both}
@@ -250,27 +248,27 @@ main{animation-delay:.1s}
 
 <main>
   <section class="sec" id="numbers">
-    <div class="sech"><h2>The year in numbers</h2><small>1 Jan – 30 Nov</small></div>
+    <div class="sech"><h2>The year in numbers</h2></div>
     <div class="nums" id="nums"></div>
   </section>
 
   <section class="sec" id="moments">
-    <div class="sech"><h2>Top moments</h2><small>Most reacted in #drops-and-achievements</small></div>
+    <div class="sech"><h2>Top moments</h2></div>
     <div class="moments" id="moments-list"></div>
   </section>
 
   <section class="sec" id="drops">
-    <div class="sech"><h2>Big drops</h2><small>Tap a picture to see it full size</small></div>
+    <div class="sech"><h2>Big drops</h2></div>
     <div class="collage" id="collage"></div>  </section>
 
   <section class="sec" id="months">
-    <div class="sech"><h2>Month by month</h2><small>Posts in #drops-and-achievements</small></div>
+    <div class="sech"><h2>Month by month</h2></div>
     <div class="chart" id="chart"><div class="bars" id="bars" role="img" aria-label="Posts per month in the drops channel"></div><div class="mx" id="mx"></div><div class="tip" id="tip"></div></div>
     <div class="months" id="months-list"></div>
   </section>
 
   <section class="sec" id="archive">
-    <div class="sech"><h2>The Fractured Archive</h2><small>Launched 20 October</small></div>
+    <div class="sech"><h2>The Fractured Archive</h2></div>
     <div class="feat">
       <div>
         <div class="mlab">The raid that took over November</div>
@@ -283,33 +281,32 @@ main{animation-delay:.1s}
   </section>
 
   <section class="sec" id="capes">
-    <div class="sech"><h2>Capes, completions &amp; maxes</h2><small>From the channel and Wise Old Man</small></div>
+    <div class="sech"><h2>Capes, completions &amp; maxes</h2></div>
     <div class="walls" id="walls"></div>
   </section>
 
   <section class="sec" id="pets">
-    <div class="sech"><h2>Pets</h2><small id="petcount"></small></div>
-    <p class="note">Rakupenda reached 68 of 71 pets with Dom in September. Ashoo posted eleven pets this year, more than anyone else.</p>
+    <div class="sech"><h2>Pets</h2></div>
+    <p class="note">Rakupenda reached 68 of 71 pets with Dom in September.</p>
     <div class="petgrid" id="petgrid"></div>
     <button class="ghost" id="petmore" type="button"></button>
   </section>
 
   <section class="sec" id="boards">
-    <div class="sech"><h2>Leaderboards</h2><small>Gained 1 Jan – 30 Nov · Wise Old Man</small></div>
+    <div class="sech"><h2>Leaderboards</h2></div>
     <div class="boards" id="boards-list"></div>
   </section>
 
   <section class="sec" id="bingo">
-    <div class="sech"><h2>Clan bingos</h2><small>Winter &amp; summer</small></div>
+    <div class="sech"><h2>Clan bingos</h2></div>
     <div class="bingos" id="bingos"></div>
   </section>
 
   <section class="sec" id="events">
-    <div class="sech"><h2>Clan events</h2><small>Tracked on Wise Old Man</small></div>
+    <div class="sech"><h2>Clan events</h2></div>
     <div class="events" id="events-list"></div>
   </section>
 
-  <p class="src-note">Drops, pets and moments come from posts in the Kingdom Discord's #drops-and-achievements channel, read from the screenshots, so they only include what people posted. Bingo results come from each bingo's own board. Gains, maxes and leaderboards come from Wise Old Man for current members, so players who left during the year aren't counted. Names are in-game names as they appeared at the time. Screenshots are members' own posts from the channel; ask staff if you'd like yours taken down.</p>
 </main>
 
 <dialog class="shot" id="shot" aria-label="Screenshot">
@@ -323,7 +320,7 @@ main{animation-delay:.1s}
 <script>
 // ---- The year's data. Frozen numbers: update these once with the January export. ----
 const DATA = {
-  asOf: "Through 30 November 2026 · final numbers in January",
+  asOf: "Through 30 November 2026",
   numbers: [
     [214, "Members"], ["15.2B", "XP gained"], ["34,650", "Hours bossed (EHB)"], ["31,177", "Hours skilled (EHP)"],
     ["16,873", "New collection log slots"], ["29,861", "Clues completed"], ["4,103", "Posts in the drops channel"], ["33,741", "Reactions on those posts"],
@@ -471,7 +468,6 @@ $("walls").innerHTML = DATA.walls.map(w => `<div class="wall"><h3><b>${w.names.l
 
 let petsShown = 30;
 function pets(){
-  $("petcount").textContent = `${DATA.pets.length} spotted so far`;
   $("petgrid").innerHTML = DATA.pets.slice(0, petsShown).map(([p, pet]) => `<div class="pet"><span>${esc(pet)}</span><span>${esc(p)}</span></div>`).join("");
   const left = DATA.pets.length - petsShown;
   $("petmore").hidden = left <= 0; $("petmore").textContent = `Show all ${DATA.pets.length} pets`;
