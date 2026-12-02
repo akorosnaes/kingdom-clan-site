@@ -229,6 +229,12 @@ a.p:hover{text-decoration:underline;text-underline-offset:4px}
 .slide .sgrid div{padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--sink) 13%,transparent)}
 .slide .sgrid b{display:block;font:900 26px/1 var(--sans);letter-spacing:-.04em}
 .slide .sgrid small{display:block;margin-top:4px;font:700 12px/1.2 var(--sans)}
+.slide .sraid div{padding:14px 14px 16px;animation:sin .5s ease both}
+.slide .sraid div:nth-child(2){animation-delay:.08s}.slide .sraid div:nth-child(3){animation-delay:.16s}.slide .sraid div:nth-child(4){animation-delay:.24s}
+.slide .sraid .ico{display:block;width:48px;height:48px;margin-bottom:10px}
+.slide .sraid b{font-size:32px}
+.slide .sraid .sx2{margin-top:2px;font-weight:600;opacity:.75}
+@keyframes sin{from{opacity:0;transform:translateY(10px)}}
 .slide .schips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
 .slide .schips span{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:color-mix(in srgb,var(--sink) 14%,transparent);font:800 15px/1.1 var(--sans)}
 .slide .schips .ico{width:30px;height:30px}
@@ -1605,8 +1611,7 @@ $("quotes-list").innerHTML = DATA.quotes.map(([q, who, about, r], i) => `<figure
   const BADGE = {"bwanuh": "Anyone need that connoisseur"};
   const badge = (m, tt) => BADGE[key(m.n)] || tt;
   // Raid kills on the card and in the story. m.rd is [CoX, CoX CM, ToB, ToB HM, ToA, ToA expert, Archive]; the totals include the harder modes.
-  const RAIDS = [["CoX", "Chambers of Xeric", "Twisted bow", 0, 1, "CM"], ["ToB", "Theatre of Blood", "Scythe of vitur", 2, 3, "HM"], ["ToA", "Tombs of Amascut", "Tumeken's shadow", 4, 5, "expert"], ["TFA", "The Fractured Archive", "The Fractured Archive", 6, null, ""]];
-  const RFALL = {TFA: "Obligator"};
+  const RAIDS = [["CoX", "Chambers of Xeric", "Twisted bow", 0, 1, "CM"], ["ToB", "Theatre of Blood", "Scythe of vitur", 2, 3, "HM"], ["ToA", "Tombs of Amascut", "Tumeken's shadow", 4, 5, "expert"], ["TFA", "The Fractured Archive", "Obligator", 6, null, ""]];
   const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November"];
   const days = h => h >= 48 ? `${(h / 24).toFixed(h >= 240 ? 0 : 1)} days` : `${Math.round(h)} hours`;
   const BG = [["#7c3aed", "#ec4899"], ["#f97316", "#ef4444"], ["#0ea5e9", "#22c55e"], ["#eab308", "#ec4899"], ["#14b8a6", "#7c3aed"], ["#ef4444", "#7c3aed"]];
@@ -1651,7 +1656,7 @@ $("quotes-list").innerHTML = DATA.quotes.map(([q, who, about, r], i) => `<figure
         ${list("Top skills", m.s.map(([n, x]) => `<li><span>${esc(n)}</span><b>${short(x)} xp</b></li>`))}
       </div>
       ${m.rd ? `<div class="ylt">Raids</div><div class="yraids">${RAIDS.map(([s, , ic, a, b, tag]) => { const v = m.rd[a], x = b != null ? m.rd[b] : 0;
-        return `<div${v ? "" : ` class="z"`}>${ICON(ic) || ICON(RFALL[s]) || ""}<b>${v.toLocaleString()}</b><small>${s}${x ? ` · ${x.toLocaleString()} ${tag}` : ""}</small></div>`; }).join("")}</div>` : ""}
+        return `<div${v ? "" : ` class="z"`}>${ICON(ic) || ""}<b>${v.toLocaleString()}</b><small>${s}${x ? ` · ${x.toLocaleString()} ${tag}` : ""}</small></div>`; }).join("")}</div>` : ""}
       ${m.ms.length ? `<div class="ylt">Milestones this year</div><div class="ychips">${m.ms.map(x => `<span>${esc(x)}</span>`).join("")}</div>` : ""}
       ${pets.length || drops.length ? `<div class="ylt">Your highlights</div><div class="ychips">${rondaches(k, [...drops, ...counted(pets)]).map(x => `<span class="hl">${ICON(x)}${esc(x)}</span>`).join("")}</div>` : ""}
       ${m.ev ? `<div class="ylt">Clan events you joined · ${m.ev.length}</div><div class="ychips">${m.ev.map(x => `<span>${esc(x)}</span>`).join("")}</div>` : ""}
@@ -1700,8 +1705,8 @@ $("quotes-list").innerHTML = DATA.quotes.map(([q, who, about, r], i) => `<figure
     else if (m.ehp >= 1) S.push({k: "Time skilling", big: Math.round(m.ehp).toLocaleString(), u: "hours skilled", count: 1, sub: m.ehp >= 24 ? `That's ${days(m.ehp)} straight.` : "Every hour counts.", shapes: "b", ...col()});
     const cell = (v, l) => `<div><b>${esc(v)}</b><small>${esc(l)}</small></div>`;
     if (m.rd) { const done = RAIDS.filter(([, , , a]) => m.rd[a] > 0), tot = done.reduce((s, [, , , a]) => s + m.rd[a], 0);
-      S.push({t: "custom", k: "Your raids", big: tot.toLocaleString(), u: tot === 1 ? "raid" : "raids", html: `<div class="sgrid">${done.map(([s, , , a, b, tag]) =>
-        cell(m.rd[a].toLocaleString(), b != null && m.rd[b] ? `${s} · ${m.rd[b].toLocaleString()} ${tag}` : s)).join("")}</div>`, ...col()}); }
+      S.push({t: "custom", k: "Your raids", big: tot.toLocaleString(), u: tot === 1 ? "raid" : "raids", html: `<div class="sgrid sraid">${done.map(([s, n, ic, a, b, tag]) =>
+        `<div>${ICON(ic) || ""}<b>${m.rd[a].toLocaleString()}</b><small>${esc(n)}</small>${b != null && m.rd[b] ? `<small class="sx2">${m.rd[b].toLocaleString()} ${tag}</small>` : ""}</div>`).join("")}</div>`, ...col()}); }
     if ((m.rd ? 0 : m.rk) + m.c + m.l + m.n99 > 0) S.push({t: "custom", k: "The rest of it", big: "And also…", html: `<div class="sgrid">${[[m.rd ? 0 : m.rk, "raids"], [m.c, "clues"], [m.l, "new log slots"], [m.n99, m.n99 === 1 ? "new 99" : "new 99s"]].filter(([v]) => v > 0).map(([v, l]) => cell(v.toLocaleString(), l)).join("")}</div>`, ...col()});
     if (m.lv) S.push({k: "Loot you posted", big: short2(m.lv), u: "GP in the drops channel", icon: m.bd && m.bd[0],
       sub: `${m.bd ? `Best of it: ${m.bd[0]} (${short2(m.bd[1])}).` : ""}${m.sp ? ` Across your ${m.dp} ${m.dp === 1 ? "post" : "posts"}, the clan gave you ${m.sp} 🥄.` : ""}`, ...col()});
