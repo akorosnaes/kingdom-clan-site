@@ -51,7 +51,19 @@ footer{text-align:center;padding:28px 20px;color:var(--dim);font:12px/1 var(--mo
 body::after{content:"";position:fixed;inset:0;z-index:100;pointer-events:none;opacity:.035;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'180'%20height%3D'180'%3E%3Cfilter%20id%3D'n'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'.85'%20numOctaves%3D'3'%20stitchTiles%3D'stitch'%2F%3E%3CfeColorMatrix%20type%3D'saturate'%20values%3D'0'%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D'100%25'%20height%3D'100%25'%20filter%3D'url(%23n)'%2F%3E%3C%2Fsvg%3E") 0 0/180px}
 
 /* Hero */
-.hero{max-width:1080px;margin:0 auto;padding:80px 20px 0}
+.hero{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:80px 20px 0}
+/* Behind the hero: drop screenshots drifting past, blurred and dimmed, fading into the page. Decorative only. */
+.herowrap{position:relative;overflow:hidden;padding-bottom:40px}
+.herowall{position:absolute;inset:-40px -10% 0;z-index:0;display:grid;align-content:start;gap:10px;pointer-events:none;
+  transform:rotate(-5deg);opacity:.3;filter:blur(2.5px) saturate(1.1);
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 55%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 55%,transparent 100%)}
+.herowall::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 55% at 30% 45%,rgba(8,8,8,.7),transparent 75%)}
+.hwrow{overflow:hidden}
+.hwtrk{display:flex;width:max-content;animation:marq var(--wd,200s) linear infinite;will-change:transform}
+.hwrow:nth-child(even) .hwtrk{animation-direction:reverse}
+.hwtrk img{display:block;height:150px;width:auto;margin-right:10px;border-radius:10px}
+@media(max-width:760px){.hwtrk img{height:96px}.herowall{gap:8px}}
+@media(prefers-reduced-motion:reduce){.hwtrk{animation:none}}
 /* Every day: a GitHub-style calendar, weeks as columns, Sunday on top. Scrolls sideways on small screens. */
 .calwrap{margin-top:18px;overflow-x:auto;padding-bottom:6px}
 .cal{display:grid;grid-template-columns:repeat(var(--wk,48),minmax(13px,1fr));grid-template-rows:auto repeat(7,auto);gap:3px;min-width:min-content}
@@ -353,21 +365,6 @@ a.p:hover{text-decoration:underline;text-underline-offset:4px}
 .moshot{display:block;width:100%;aspect-ratio:16/10;padding:0;border:0;border-bottom:1px solid var(--line);background:#000;cursor:zoom-in;overflow:hidden}
 .moshot img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .3s ease}
 .moshot:hover img,.moshot:focus-visible img{transform:scale(1.04)}
-/* Screenshot wall: three rows of drop screenshots drifting in opposite directions. Hover or focus pauses a row. */
-.wall{margin-top:20px;display:grid;gap:8px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
-.wrow{overflow:hidden}
-.wtrk{display:flex;width:max-content;animation:marq var(--wd,180s) linear infinite}
-.wrow.rev .wtrk{animation-direction:reverse}
-.wrow:hover .wtrk,.wrow:focus-within .wtrk{animation-play-state:paused}
-.wtile{position:relative;flex:none;height:150px;margin-right:8px;padding:0;border:0;border-radius:10px;overflow:hidden;background:#111;cursor:zoom-in}
-.wtile img{display:block;height:100%;width:auto}
-.wtile span{position:absolute;left:0;right:0;bottom:0;padding:18px 9px 7px;background:linear-gradient(transparent,rgba(0,0,0,.85));text-align:left;font:700 12px/1.2 var(--sans);color:#fff;opacity:0;transition:opacity .2s}
-.wtile span small{display:block;font:500 10px/1.3 var(--mono);color:#cfcfcf;letter-spacing:.04em}
-.wtile:hover span,.wtile:focus-visible span{opacity:1}
-.wtile:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
-@media(max-width:760px){.wtile{height:104px}}
-@media(hover:none){.wtile span{opacity:1}}
-@media(prefers-reduced-motion:reduce){.wrow{overflow-x:auto}.wtrk{animation:none}}
 /* Big drops collage: 4 columns, a few double-size tiles, packed with dense flow */
 .collage{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:150px;grid-auto-flow:dense;gap:6px;margin-top:20px}
 .tile{position:relative;display:block;padding:0;border:0;border-radius:8px;overflow:hidden;background:#000;cursor:zoom-in;color:#fff;text-align:left;font:inherit}
@@ -634,6 +631,7 @@ main{animation-delay:.1s}
 
 <div class="ticker" id="ticker" role="region" aria-label="Every drop worth 250M or more posted in 2026"><div class="trk" id="trk"></div></div>
 
+<div class="herowrap"><div class="herowall" id="herowall" aria-hidden="true"></div>
 <header class="hero">
   <div class="kick">Kingdom · Year in review</div>
   <h1>2026</h1>
@@ -644,9 +642,10 @@ main{animation-delay:.1s}
     <a class="findme" href="#you">Find your 2026 →</a>
   </div>
   <div class="jump">
-    <a href="#you">Your 2026</a><a href="#awards">Awards</a><a href="#personas">Personalities</a><a href="#numbers">In numbers</a><a href="#moments">Top moments</a><a href="#drops">Big drops</a><a href="#wall">The wall</a><a href="#spoons">Spoon index</a><a href="#luck">Driest &amp; biggest spoon</a><a href="#firsts">Firsts</a><a href="#months">Month by month</a><a href="#race">Loot race</a><a href="#days">Every day</a><a href="#clock">By the clock</a><a href="#quotes">Quotes</a><a href="#archive">Fractured Archive</a><a href="#capes">Capes &amp; maxes</a><a href="#pets">Pets</a><a href="#boards">Leaderboards</a><a href="#bosses">Bosses</a><a href="#raids">Raids</a><a href="#bingo">Bingos</a><a href="#events">Events</a>
+    <a href="#you">Your 2026</a><a href="#awards">Awards</a><a href="#personas">Personalities</a><a href="#numbers">In numbers</a><a href="#moments">Top moments</a><a href="#drops">Big drops</a><a href="#spoons">Spoon index</a><a href="#luck">Driest &amp; biggest spoon</a><a href="#firsts">Firsts</a><a href="#months">Month by month</a><a href="#race">Loot race</a><a href="#days">Every day</a><a href="#clock">By the clock</a><a href="#quotes">Quotes</a><a href="#archive">Fractured Archive</a><a href="#capes">Capes &amp; maxes</a><a href="#pets">Pets</a><a href="#boards">Leaderboards</a><a href="#bosses">Bosses</a><a href="#raids">Raids</a><a href="#bingo">Bingos</a><a href="#events">Events</a>
   </div>
 </header>
+</div>
 
 <main>
   <section class="sec you" id="you">
@@ -684,11 +683,6 @@ main{animation-delay:.1s}
   <section class="sec" id="drops">
     <div class="sech"><h2>Big drops</h2></div>
     <div class="collage" id="collage"></div>  </section>
-
-  <section class="sec" id="wall">
-    <div class="sech"><h2>The wall</h2></div>
-    <div class="wall" id="wall-rows"></div>
-  </section>
 
   <section class="sec" id="spoons">
     <div class="sech"><h2>The spoon index</h2></div>
@@ -1142,7 +1136,7 @@ const DATA = {
     {r: 232, d: "15 Jan", who: "Pahk", what: "Infernal cape", how: "The Inferno", img: "1461509100461494272.jpg"},
     {r: 214, d: "5 Jun", who: "Ken Dawgg", what: "3rd age bow", how: "Clue scroll · 1.42B", img: "1512579536770826270.jpg"}
   ],
-  // Screenshot wall: [message id, player, item, date]. Images in img/recap-2026/wall (t/ holds the thumbnails).
+  // Screenshot wall behind the hero: [message id, player, item, date]. Thumbnails in img/recap-2026/wall/t.
   wall: [["1464798022654492834","Alex Edler","Kalphite princess","24 Jan"],["1525161040026009762","Crakced","Eldritch orb","10 Jul"],["1556348012664459398","Sig Man","Oathplate chest","4 Oct"],["1459667410482106429","Murk Maker","3rd age plateskirt","10 Jan"],["1525094687097094144","Tickla","Inquisitor's great helm","10 Jul"],["1513247024785653820","Bwanuh","Tonalztics of ralos","7 Jun"],["1492424222356537515","Ken Dawgg","Pet kree'arra","11 Apr"],["1566878163600932966","kero kero","Smol heredit","2 Nov"],["1567579628204458095","Frustrating","Orion","4 Nov"],["1544810202514071583","Crakced","Inquisitor's great helm","2 Sept"],["1567012322898219190","L ewish","Orion","2 Nov"],["1465141617488035872","black saffy","Dom","25 Jan"],["1572064033518002176","retern","Orion","16 Nov"],["1573817653494288484","Ditty","Horn of Bran","21 Nov"],["1559274983778156655","nyx avatar","Inquisitor's plateskirt","12 Oct"],["1564141832705679422","How Ya Doing","Little nightmare","26 Oct"],["1511615661565153400","lron Paladin","Hellpuppy","3 Jun"],["1533211150060355705","L ewish","Elder venator fang","1 Aug"],["1570979196455616553","c_ollapse","Tumeken's shadow - second in 4 days","13 Nov"],["1466141364256506104","Rakupenda","Soup","28 Jan"],["1535753534367080538","Sig Man","Yami","8 Aug"],["1567393531851706469","pinksaffron","Ascension crossbows","3 Nov"],["1476088980951797936","jslashk","Soup","25 Feb"],["1468068644851290122","Tickla","Mokhaiotl cloth","2 Feb"],["1546178711429058650","kspr","Kalphite princess","6 Sept"],["1457954298536132741","Murk Maker","Noon","5 Jan"],["1567736092076019793","cladcoma","Horn of Bran","4 Nov"],["1534727696339177652","tick burger","Hydra's claw","5 Aug"],["1475548997455319051","Rakupenda","Inquisitor's great helm","23 Feb"],["1551939385224732673","Ziti Sauce","Tonalztics of Ralos","22 Sept"],["1505641372018016256","Rakupenda","Pet general graardor","17 May"],["1560133672550539308","tick burger","Olmlet","14 Oct"],["1486207837708357872","iron nkellen","Masori body","24 Mar"],["1530691305964048466","black saffy","Oathplate chest","25 Jul"],["1477835415061925918","L ewish","Skotos","1 Mar"],["1516548093494169750","pinksaffron","Harmonised orb","16 Jun"],["1536120360607547452","elnoir","Hydra's claw","9 Aug"],["1576769436587790367","King Egypt","Ascension crossbows","29 Nov"],["1555712722996564028","c_ollapse","Ancestral robe top","2 Oct"],["1528113599489380494","jkl kalja","Baby mole","18 Jul"],["1575853585604943953","Colt Ford","Harmonised orb","27 Nov"],["1535371288057618523","Fearless Ram","Voidwaker gem","7 Aug"],["1470410339639099473","Bwanuh","Elder maul","9 Feb"],["1549124778260963418","Doomnazz","Mr McGroot","14 Sept"],["1565725314200379522","How Ya Doing","Inquisitor's plateskirt","30 Oct"],["1463889562227970088","XM1014","Hydra's claw","22 Jan"],["1535315414010175588","Bwanuh","Inquisitor's mace","7 Aug"],["1528094486125608960","Sig Man","Zaryte vambraces","18 Jul"],["1569842463999266877","c_ollapse","Tumeken's shadow","10 Nov"],["1531367035941159243","Fearless Ram","Callisto cub","27 Jul"],["1462990164652724277","Keunic uwu","Inquisitor's great helm","19 Jan"],["1550637244425965630","tick burger","Ranger boots","18 Sept"],["1548486351631032330","black saffy","Tumeken's shadow","12 Sept"],["1478636076519264407","kapistan","Pet general graardor","4 Mar"],["1560663242718584882","Crakced","Inquisitor's mace","16 Oct"],["1527168608973881475","L ewish","Elder venator fang","16 Jul"],["1471546900883964000","Ken Dawgg","Inquisitor's great helm","12 Feb"],["1559308014400442500","Ziti Sauce","Inquisitor's hauberk","12 Oct"],["1521610450972966952","kero kero","Elder venator fang","30 Jun"],["1556401839929303151","Ooskabible","Twisted bow","4 Oct"],["1479963019927883786","Rakupenda","Inquisitor's hauberk","7 Mar"],["1464706721154076735","Celastrus","Masori chaps","24 Jan"],["1569186183018324029","retern","Ascension crossbows","8 Nov"],["1485873940894322818","Fearless Ram","Tormented synapse","24 Mar"],["1554226230897807383","Fearless Ram","Hydra's claw","28 Sept"],["1571649045481529526","pinksaffron","Orion","15 Nov"],["1458924144895987763","tick burger","Eye of ayak","8 Jan"],["1487984056447795261","a50x","Ancestral robe top","29 Mar"],["1567248942264229898","Cheeto","Orion","3 Nov"],["1493765832587612241","Sig Man","Olmlet","14 Apr"],["1567276393660944434","Tickla","Ascension crossbows","3 Nov"],["1562853507021807737","Bwanuh","Obligator - second","22 Oct"],["1461852820796870697","Bluexy","3rd age druidic staff","16 Jan"],["1571282556513554586","throat queen","Harmonised orb","14 Nov"],["1522978456462430299","epio","Elder venator fang","4 Jul"],["1558484819355111464","Murk Maker","Inquisitor's hauberk","10 Oct"],["1563690022778052733","Celastrus","Horn of Bran","24 Oct"],["1550140223453659239","c_ollapse","Imbued heart","17 Sept"],["1568811446781878508","AJ O","Horn of Bran","7 Nov"],["1538294457504628876","Murk Maker","Little nightmare","15 Aug"],["1557598068696686592","IronRickay","Imbued heart","7 Oct"],["1544151185697808408","black saffy","Ancestral robe bottom","31 Aug"],["1553930103451553882","dezmezz","Harmonised orb","27 Sept"],["1566180266882637824","Celastrus","Horn of Bran","31 Oct"],["1566290692714659930","CheezGG","3rd age platebody","31 Oct"],["1456481122794995712","Cheeto","Jal-nib-rek","1 Jan"],["1468068612936831018","Tickla","Eye of ayak","2 Feb"]],
   // Collage tiles, in order: [item, player, date, value (null = not shown), screenshot, "big" or "", "obl" for Obligators]
   collage: [
@@ -1251,14 +1245,12 @@ $("collage").innerHTML = DATA.collage.map(([it, p, d, v, f, size, kind]) =>
     <span class="tc"><b>${esc(it)}</b><small>${esc(`${p} · ${d}`)}</small></span>
   </button>`).join("");
 
-// Screenshot wall: the shots dealt into three rows, each row twice over for a seamless loop (the copy is hidden
-// from screen readers and the tab order). Tapping a tile opens the larger copy in the screenshot viewer.
+// Hero backdrop: the wall screenshots dealt into four drifting rows.
 if (DATA.wall && DATA.wall.length) {
-  const rows = [[], [], []]; DATA.wall.forEach((w, i) => rows[i % 3].push(w));
-  const tile = ([id, p, it, d]) => `<button class="wtile" type="button" data-shot="wall/${id}.jpg" data-alt="${esc(`${p}, ${it}`)}" aria-label="${esc(`${p}, ${it}, ${d}. View screenshot`)}"><img src="img/recap-2026/wall/t/${id}.jpg" alt="" loading="lazy" decoding="async"><span>${esc(it)}<small>${esc(`${p} · ${d}`)}</small></span></button>`;
-  $("wall-rows").innerHTML = rows.map((r, i) => { const one = r.map(tile).join("");
-    return `<div class="wrow${i % 2 ? " rev" : ""}" style="--wd:${r.length * (7 + i * 1.5)}s"><div class="wtrk">${one}${one.replace(/<button /g, '<button tabindex="-1" aria-hidden="true" ')}</div></div>`; }).join("");
-} else $("wall").hidden = true;
+  const rows = [[], [], [], []]; DATA.wall.forEach((w, i) => rows[i % 4].push(w));
+  $("herowall").innerHTML = rows.map((r, i) => { const one = r.map(([id]) => `<img src="img/recap-2026/wall/t/${id}.jpg" alt="" decoding="async" fetchpriority="low">`).join("");
+    return `<div class="hwrow"><div class="hwtrk" style="--wd:${r.length * (9 + i * 2)}s">${one}${one}</div></div>`; }).join("");
+}
 
 // Screenshot viewer: one <dialog>, opened by any screenshot button; Esc, the close button or a click outside closes it.
 (function viewer(){
@@ -1396,7 +1388,7 @@ document.addEventListener("click", e => { const b = e.target.closest("[data-shot
 // ---- Section colours, chapter numbers and hooks. ----
 const CHAPTERS = {
   you: ["#ec4899", "Starring: you"], awards: ["#eab308", "And the award goes to…"], personas: ["#c6f432", "Which Andy are you?"], numbers: ["#d8b25a", "The big picture"],
-  moments: ["#f472b6", "The posts that broke the 🔥 button"], drops: ["#f6c453", "The big ones"], wall: ["#a3e635", "Screenshot or it didn't happen"], spoons: ["#fbbf24", "Spoons were had"],
+  moments: ["#f472b6", "The posts that broke the 🔥 button"], drops: ["#f6c453", "The big ones"], spoons: ["#fbbf24", "Spoons were had"],
   luck: ["#fb7185", "Pain and pleasure"], firsts: ["#34d399", "Somebody had to be first"], months: ["#22c55e", "Eleven months of loot"], days: ["#f59e0b", "No days off"], race: ["#eab308", "Photo finish"],
   clock: ["#60a5fa", "We did not sleep"], quotes: ["#f472b6", "Overheard in the drops channel"], archive: ["#a78bfa", "The raid that ate November"], capes: ["#fb923c", "Flex zone"],
   pets: ["#2dd4bf", "Funny feelings"], boards: ["#38bdf8", "The sweatiest of us"], bosses: ["#ef4444", "Nothing was safe"],
