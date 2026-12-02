@@ -1321,10 +1321,10 @@ $("awards-list").innerHTML = DATA.awards.map(([e, t, n, s], i) => `<div class="a
 
 // ---- Kingdom personalities: [name, icon, line, background, ink]. Solid colours with one readable ink each. ----
 const PERSONAS = {
-  boss: ["Bossing Andy", "Slayer helmet", "Lived at bosses. Hours bossed was the stat.", "#ff4d2e", "#fff4ee"],
+  boss: ["EHB demon", "Slayer helmet", "Lived at bosses. Hours bossed was the stat.", "#ff4d2e", "#fff4ee"],
   skill: ["Skiller Andy", "Dragon pickaxe", "Rocks, trees and fishing spots, with purpose.", "#c6f432", "#14210a"],
   xp: ["XP machine", "Antique lamp", "The XP went up. A lot.", "#3d2bff", "#f3f0ff"],
-  raid: ["Raider", "Twisted bow", "If there was a raid, you were in it.", "#0fd6c2", "#002420"],
+  raid: ["Any raiders?", "Twisted bow", "If there was a raid, you were in it.", "#0fd6c2", "#002420"],
   clue: ["Clue do-er", "Clue scroll (master)", "Caskets over everything.", "#ffb020", "#2a1600"],
   log: ["Clogga", "Collection log", "New slots, week after week.", "#ff5fa2", "#2a0016"],
   spoon: ["Spoon", "Spoon", "The 🥄 reaction knows your name.", "#f2e8d5", "#5a1d00"],
@@ -1374,10 +1374,10 @@ $("quotes-list").innerHTML = DATA.quotes.map(([q, who, about, r], i) => `<figure
     // compete) doesn't beat the broad categories just because its rank number is small.
     const c = [];
     const add = (v, f, pri, t, what, k) => { if (v > 0) { const r = rank(f, v); c.push([r / M.filter(x => f(x) > 0).length, pri, t, what, k, r]); } };
-    add(m.ehb, x => x.ehb, 1, "Bossing Andy", "hours bossed", "boss");
+    add(m.ehb, x => x.ehb, 1, "EHB demon", "hours bossed", "boss");
     add(m.ehp, x => x.ehp, 2, "Skiller Andy", "hours skilled", "skill");
     add(m.xp, x => x.xp, 3, "XP machine", "XP gained", "xp");
-    add(m.rk, x => x.rk, 4, "Raider", "raids", "raid");
+    add(m.rk, x => x.rk, 4, "Any raiders?", "raids", "raid");
     add(m.c, x => x.c, 5, "Clue do-er", "clues", "clue");
     add(m.l, x => x.l, 6, "Clogga", "new log slots", "log");
     add(m.sp || 0, x => x.sp || 0, 8, "Spoon", "🥄 on your drops", "spoon");
@@ -1410,7 +1410,7 @@ $("quotes-list").innerHTML = DATA.quotes.map(([q, who, about, r], i) => `<figure
     if (m.ehb >= 24) vs.push(`${Math.round(m.ehb).toLocaleString()} hours bossed is <b>${days(m.ehb)}</b> straight`);
     else if (m.ehp >= 24) vs.push(`${Math.round(m.ehp).toLocaleString()} hours skilled is <b>${days(m.ehp)}</b> straight`);
     if (m.lv) vs.push(`You posted <b>${short2(m.lv)}</b> of loot${m.bd ? `. Best of it: <b>${esc(m.bd[0])}</b>` : ""}`);
-    if (m.sp) vs.push(`Your drops got <b>${m.sp.toLocaleString()} 🥄</b> from the clan`);
+    if (m.sp) vs.push(`Your ${m.dp} ${m.dp === 1 ? "post" : "posts"} in the drops channel got <b>${m.sp.toLocaleString()} 🥄</b> in total`);
     card.innerHTML = `<span class="blob" style="width:260px;height:260px;right:-80px;top:-90px;background:${b}"></span><span class="blob" style="width:200px;height:200px;left:-60px;bottom:-80px;background:#fff;opacity:.18"></span>
       <div class="yk">Kingdom · Your 2026</div><div class="yn">${esc(m.n)}</div><div class="yp">${esc(tt)}</div><div class="ywhy">${esc(why)}</div>
       <button type="button" class="yplay" id="yplay">▶ Play your 2026</button>
@@ -1464,7 +1464,7 @@ $("quotes-list").innerHTML = DATA.quotes.map(([q, who, about, r], i) => `<figure
     const cell = (v, l) => `<div><b>${esc(v)}</b><small>${esc(l)}</small></div>`;
     if (m.rk + m.c + m.l + m.n99 > 0) S.push({t: "custom", k: "The rest of it", big: "And also…", html: `<div class="sgrid">${[[m.rk, "raids"], [m.c, "clues"], [m.l, "new log slots"], [m.n99, m.n99 === 1 ? "new 99" : "new 99s"]].filter(([v]) => v > 0).map(([v, l]) => cell(v.toLocaleString(), l)).join("")}</div>`, ...col()});
     if (m.lv) S.push({k: "Loot you posted", big: short2(m.lv), u: "GP in the drops channel", icon: m.bd && m.bd[0],
-      sub: `${m.bd ? `Best of it: ${m.bd[0]} (${short2(m.bd[1])}).` : ""}${m.sp ? ` The clan gave you ${m.sp} 🥄.` : ""}`, ...col()});
+      sub: `${m.bd ? `Best of it: ${m.bd[0]} (${short2(m.bd[1])}).` : ""}${m.sp ? ` Across your ${m.dp} ${m.dp === 1 ? "post" : "posts"}, the clan gave you ${m.sp} 🥄.` : ""}`, ...col()});
     else if (m.sp) S.push({k: "The spoon index", big: m.sp.toLocaleString(), u: "🥄 on your drops", count: 1, sub: `Across ${m.dp} ${m.dp === 1 ? "post" : "posts"}.`, fall: "🥄", ...col()});
     if (pets.length || drops.length) S.push({t: "custom", k: "Your highlights", big: pets.length ? (pets.length === 1 ? "A pet!" : `${pets.length} pets!`) : "Big drops", sub: "Straight from the drops channel.", html: chipsOf([...pets, ...drops].slice(0, 8)), confetti: pets.length ? 1 : 0, ...col()});
     if (m.ms.length) S.push({t: "custom", k: "Milestones", big: m.ms.length === 1 ? "One for the books" : `${m.ms.length} for the books`, html: chipsOf(m.ms.slice(0, 8)), ...col()});
