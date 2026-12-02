@@ -254,6 +254,9 @@ a.p:hover{text-decoration:underline;text-underline-offset:4px}
 .findmsg{margin:10px 0 0;min-height:1.4em;color:var(--mute);font-size:13px}
 .ycard{position:relative;margin-top:18px;border-radius:20px;padding:30px 28px 26px;overflow:hidden;color:#fff;isolation:isolate;animation:pop .55s cubic-bezier(.2,.9,.3,1.2) both}
 @keyframes pop{from{opacity:0;transform:translateY(20px) scale(.96)}}
+/* Easter egg picture on a member's card: fades in a moment after the card. */
+.yegg{display:block;width:100%;max-width:485px;height:auto;margin:20px auto 4px;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.35);animation:yegg 1.4s ease 1.2s both}
+@keyframes yegg{from{opacity:0;transform:translateY(10px) scale(.97)}}
 .ycard::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--ybg)}
 .ycard .blob{position:absolute;z-index:-1;border-radius:50%;filter:blur(50px);opacity:.6}
 .yk{font:600 12px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;opacity:.85}
@@ -1559,7 +1562,11 @@ $("quotes-list").innerHTML = DATA.quotes.map(([q, who, about, r], i) => `<figure
     if (top > 50) return ["Taking it steady", `Most of your year went into ${AREA[what] || what.replace(/ kills$/, "")}`, "steady", 999];
     return [t, r <= 10 ? `#${r} in the clan for ${what}` : `Top ${top}% for ${what}`, key, share];
   }
-  window.PERSONA = title;  const days = h => h >= 48 ? `${(h / 24).toFixed(h >= 240 ? 0 : 1)} days` : `${Math.round(h)} hours`;
+  window.PERSONA = title;
+  // Easter egg: a custom badge for some members. Display only, so their personality group stays the same.
+  const BADGE = {"bwanuh": "Anyone need that connoisseur"};
+  const badge = (m, tt) => BADGE[key(m.n)] || tt;
+  const days = h => h >= 48 ? `${(h / 24).toFixed(h >= 240 ? 0 : 1)} days` : `${Math.round(h)} hours`;
   const BG = [["#7c3aed", "#ec4899"], ["#f97316", "#ef4444"], ["#0ea5e9", "#22c55e"], ["#eab308", "#ec4899"], ["#14b8a6", "#7c3aed"], ["#ef4444", "#7c3aed"]];
   function show(m, push){
     const [a, b] = BG[[...m.n].reduce((s, c) => s + c.charCodeAt(0), 0) % BG.length];
@@ -1580,7 +1587,7 @@ $("quotes-list").innerHTML = DATA.quotes.map(([q, who, about, r], i) => `<figure
     else if (m.ehp >= 24) vs.push(`${Math.round(m.ehp).toLocaleString()} hours skilled is <b>${days(m.ehp)}</b> straight`);
     if (m.lv) vs.push(`You posted <b>${short2(m.lv)}</b> of loot${m.bd ? `. Best of it: <b>${esc(m.bd[0])}</b>` : ""}`);
     if (m.sp) vs.push(`Your ${m.dp} ${m.dp === 1 ? "post" : "posts"} in the drops channel got <b>${m.sp.toLocaleString()} 🥄</b> in total`);    card.innerHTML = `<span class="blob" style="width:260px;height:260px;right:-80px;top:-90px;background:${b}"></span><span class="blob" style="width:200px;height:200px;left:-60px;bottom:-80px;background:#fff;opacity:.18"></span>
-      <div class="yk">Kingdom · Your 2026</div><div class="yn">${esc(m.n)}</div><div class="yp">${esc(tt)}</div><div class="ywhy">${esc(why)}</div>
+      <div class="yk">Kingdom · Your 2026</div><div class="yn">${esc(m.n)}</div><div class="yp">${esc(badge(m, tt))}</div><div class="ywhy">${esc(why)}</div>
       <button type="button" class="yplay" id="yplay">▶ Play your 2026</button>
       <div class="ygrid">
         ${cell(short(m.xp), `XP gained · <em>#${rx}</em> of ${M.length}`)}
@@ -1594,6 +1601,7 @@ $("quotes-list").innerHTML = DATA.quotes.map(([q, who, about, r], i) => `<figure
         ${cell(`#${best}`, best <= 10 ? "best clan rank 🏆" : "best clan rank")}
       </div>
       ${vs.length ? `<ul class="yvs">${vs.map(v => `<li>${v}</li>`).join("")}</ul>` : ""}
+      ${k === "nyx avatar" ? `<img class="yegg" src="img/recap-2026/egg/nyx-yoshi.jpg" width="485" height="326" alt="Another Yoshi purple dodged" decoding="async">` : ""}
       <div class="ylists">
         ${list("Top bosses", m.b.map(([n, k, r, cnt]) => `<li>${ICON(n)}<span>${esc(n)}</span><b>${k.toLocaleString()}</b><small class="yr">#${r}</small></li>`))}
         ${list("Top skills", m.s.map(([n, x]) => `<li><span>${esc(n)}</span><b>${short(x)} xp</b></li>`))}
@@ -1643,9 +1651,9 @@ $("quotes-list").innerHTML = DATA.quotes.map(([q, who, about, r], i) => `<figure
     if (pets.length || drops.length) S.push({t: "custom", k: "Your highlights", big: !pets.length ? "Big drops" : !drops.length ? (pets.length === 1 ? "A pet!" : `${pets.length} pets!`) : pets.length === 1 ? "Loot and a pet" : `Loot and ${pets.length} pets`,
       sub: "Straight from the drops channel.", html: chipsOf(rondaches(k, [...drops.slice(0, 6), ...counted(pets)].slice(0, 10))), confetti: pets.length ? 1 : 0, ...col()});
     if (m.ms.length) S.push({t: "custom", k: "Milestones", big: m.ms.length === 1 ? "One for the books" : `${m.ms.length} for the books`, html: chipsOf(m.ms.slice(0, 8)), ...col()});
-    S.push({t: "reveal", k: "Your Kingdom personality", q: "So who were you in 2026?", ans: {icon: pk === "menace" ? tt.replace(/ menace$/, "") : P[1], big: tt, text: why}, bg: P[3], ink: P[4], confetti: 1});
+    S.push({t: "reveal", k: "Your Kingdom personality", q: "So who were you in 2026?", ans: {icon: pk === "menace" ? tt.replace(/ menace$/, "") : P[1], big: badge(m, tt), text: why}, bg: P[3], ink: P[4], confetti: 1});
     const g = [[m.xp, short(m.xp), "XP"], [Math.round(m.ehb), Math.round(m.ehb).toLocaleString(), "hours bossed"], [m.bk, m.bk.toLocaleString(), "boss kills"], [m.c, m.c.toLocaleString(), "clues"], [m.rk, m.rk.toLocaleString(), "raids"]].filter(([n]) => n > 0).slice(0, 4);
-    S.push({t: "custom", k: "Kingdom · Your 2026", big: m.n, fit: 1, html: g.length ? `<div class="sgrid">${g.map(([, v, l]) => cell(v, l)).join("")}</div>` : "", sub: tt,
+    S.push({t: "custom", k: "Kingdom · Your 2026", big: m.n, fit: 1, html: g.length ? `<div class="sgrid">${g.map(([, v, l]) => cell(v, l)).join("")}</div>` : "", sub: badge(m, tt),
       btns: [["save", "Save image"], ["copy", "Copy link"], ["replay", "Replay"]], bg: P[3], ink: P[4], acc: "rgba(0,0,0,.12)", shapes: "r"});
     return S;
   }
@@ -1662,7 +1670,8 @@ $("quotes-list").innerHTML = DATA.quotes.map(([q, who, about, r], i) => `<figure
     x.font = `700 30px ${MONO}`; x.fillText("KINGDOM · YOUR 2026", 80, 140);
     let fs = 150; do { x.font = `900 ${fs}px ${SANS}`; fs -= 4; } while (x.measureText(m.n).width > 920 && fs > 56);
     x.fillText(m.n, 76, 300);
-    x.font = `900 66px ${SANS}`; x.fillText(tt, 80, 405);
+    const bt = badge(m, tt); let bs = 66; do { x.font = `900 ${bs}px ${SANS}`; bs -= 2; } while (x.measureText(bt).width > 920 && bs > 36);
+    x.fillText(bt, 80, 405);
     x.font = `600 34px ${SANS}`; x.globalAlpha = .9; x.fillText(why, 80, 458); x.globalAlpha = 1;
     const st = [[short(m.xp), "XP gained"], [Math.round(m.ehb).toLocaleString(), "hours bossed"], [m.bk.toLocaleString(), "boss kills"], [m.rk.toLocaleString(), "raids"], [m.c.toLocaleString(), "clues"], [m.l.toLocaleString(), "new log slots"]];
     st.forEach(([v, l], i) => { const cx = 80 + (i % 2) * 470, cy = 520 + Math.floor(i / 2) * 190;
