@@ -71,7 +71,161 @@ main{max-width:1080px;margin:0 auto;padding:8px 20px 80px}
 a.p{color:inherit;text-decoration:none}
 a.p:hover{text-decoration:underline;text-underline-offset:4px}
 
+/* Wrapped palette: bold, saturated backgrounds for the story, the Your 2026 card and the awards */
+:root{--c1:#7c3aed;--c2:#ec4899;--c3:#f97316;--c4:#22c55e;--c5:#0ea5e9;--c6:#eab308;--c7:#14b8a6;--c8:#ef4444}
+.hero h1{background:linear-gradient(100deg,#fff 0%,#f6d58b 30%,#ec4899 62%,#7c3aed 100%);-webkit-background-clip:text;background-clip:text;background-size:200% 100%;animation:shine 9s ease-in-out infinite alternate}
+@keyframes shine{to{background-position:100% 0}}
+
+/* Hero buttons */
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:26px}
+.play{display:inline-flex;align-items:center;gap:10px;border:0;border-radius:999px;padding:14px 24px 14px 18px;cursor:pointer;color:#fff;font:600 16px/1 var(--sans);
+  background:linear-gradient(100deg,var(--c1),var(--c2) 55%,var(--c3));box-shadow:0 10px 30px -10px rgba(236,72,153,.6);transition:transform .15s,box-shadow .15s}
+.play:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 14px 34px -10px rgba(236,72,153,.8)}
+.play:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.play .pl{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.22);font-size:11px;padding-left:2px}
+.findme{color:#fff;text-decoration:none;font-weight:600;border-bottom:2px solid var(--c6);padding-bottom:2px}
+.findme:hover{color:var(--c6)}
+
+/* Story: full-screen slides */
+.story{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;background:#000;color:#fff;overflow:hidden;touch-action:manipulation}
+.story[hidden]{display:none}
+.slides{position:relative;width:min(480px,100%);height:min(860px,100%);overflow:hidden}
+@media(min-width:600px){.slides{border-radius:18px;height:min(820px,94vh)}}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:84px 30px 60px;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility .35s}
+.slide.on{opacity:1;visibility:visible}
+.slide .sk{font:600 13px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+.slide .sb{margin-top:14px;font:800 clamp(56px,17vw,92px)/.92 var(--sans);letter-spacing:-.05em;word-break:break-word}
+.slide .sb.small{font-size:clamp(38px,10.5vw,56px);line-height:1}
+.slide .ss{margin-top:18px;font:500 19px/1.4 var(--sans);max-width:24em;opacity:.95}
+.slide .simg{margin-top:22px;border-radius:12px;overflow:hidden;box-shadow:0 20px 40px -14px rgba(0,0,0,.6);transform:rotate(-2deg);max-height:34%}
+.slide .simg img{display:block;width:100%;height:100%;object-fit:cover}
+.slide .sgo{align-self:flex-start;margin-top:28px;border:0;border-radius:999px;padding:14px 22px;background:#fff;color:#000;font:700 16px/1 var(--sans);cursor:pointer;position:relative;z-index:3}
+.slide.on .sk,.slide.on .sb,.slide.on .ss,.slide.on .simg,.slide.on .sgo{animation:up .6s cubic-bezier(.2,.8,.2,1) both}
+.slide.on .sb{animation-delay:.12s}.slide.on .ss{animation-delay:.3s}.slide.on .simg{animation-delay:.45s}.slide.on .sgo{animation-delay:.5s}
+@keyframes up{from{opacity:0;transform:translateY(26px)}}
+.slide.on .simg{animation-name:upr}
+@keyframes upr{from{opacity:0;transform:translateY(26px) rotate(-6deg)}to{transform:rotate(-2deg)}}
+.slide .blob{position:absolute;border-radius:50%;filter:blur(40px);opacity:.55;pointer-events:none}
+.sbars{position:absolute;z-index:4;top:calc(env(safe-area-inset-top,0px) + 14px);left:50%;transform:translateX(-50%);width:min(450px,calc(100% - 28px));display:flex;gap:4px}
+.sbars span{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.3);overflow:hidden}
+.sbars i{display:block;height:100%;width:0;background:#fff}
+.sx{position:absolute;z-index:5;top:calc(env(safe-area-inset-top,0px) + 28px);right:max(14px,calc(50% - 226px));width:36px;height:36px;border-radius:50%;border:0;background:rgba(0,0,0,.25);color:#fff;font-size:15px;cursor:pointer}
+.sprev,.snext{position:absolute;z-index:2;top:0;bottom:0;border:0;background:transparent;cursor:pointer;padding:0}
+.sprev{left:0;width:33%}.snext{right:0;width:67%}
+.sprev:focus-visible,.snext:focus-visible{outline:2px solid rgba(255,255,255,.6);outline-offset:-6px}
+.story.held .slide.on{transform:scale(.985);transition:transform .2s}
+.story.held .sbars{opacity:.4}
+.confetti{position:fixed;inset:0;width:100%;height:100%;z-index:300;pointer-events:none}
+
+/* Your 2026 */
+.find{margin-top:20px;max-width:560px}
+.findrow{display:flex;gap:8px;margin-top:10px}
+.findrow input{flex:1;min-width:0;padding:13px 16px;border-radius:10px;border:1px solid var(--line2);background:var(--panel);color:#fff;font:500 16px/1.2 var(--sans)}
+.findrow input:focus{outline:2px solid var(--c2);outline-offset:1px;border-color:transparent}
+.findrow button{border:0;border-radius:10px;padding:0 20px;background:linear-gradient(100deg,var(--c1),var(--c2));color:#fff;font:700 15px/1 var(--sans);cursor:pointer}
+.findmsg{margin:10px 0 0;min-height:1.4em;color:var(--mute);font-size:13px}
+.ycard{position:relative;margin-top:18px;border-radius:20px;padding:30px 28px 26px;overflow:hidden;color:#fff;isolation:isolate;animation:pop .55s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes pop{from{opacity:0;transform:translateY(20px) scale(.96)}}
+.ycard::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--ybg)}
+.ycard .blob{position:absolute;z-index:-1;border-radius:50%;filter:blur(50px);opacity:.6}
+.yk{font:600 12px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;opacity:.85}
+.yn{margin-top:10px;font:800 clamp(38px,7vw,64px)/.95 var(--sans);letter-spacing:-.05em;word-break:break-word}
+.ywhy{margin-top:8px;font-size:14px;font-weight:600;opacity:.92}
+.ylist .yr{font:600 11px/1 var(--mono);opacity:.75;min-width:30px;text-align:right}
+.yp{display:inline-block;margin-top:14px;padding:7px 14px;border-radius:999px;background:rgba(0,0,0,.28);font:700 14px/1 var(--sans)}
+.ygrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
+.ygrid div{background:rgba(0,0,0,.24);border-radius:14px;padding:14px 14px 12px;min-width:0}
+.ygrid b{display:block;font:800 clamp(22px,3.2vw,30px)/1.05 var(--sans);letter-spacing:-.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ygrid small{display:block;margin-top:6px;font-size:12px;line-height:1.3;opacity:.9}
+.ygrid em{font-style:normal;font-weight:700}
+.yvs{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+.yvs li{background:rgba(255,255,255,.14);border-radius:12px;padding:10px 14px;font-size:15px}
+.yvs b{font-weight:800}
+.ylists{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.ylist{background:rgba(0,0,0,.24);border-radius:14px;padding:12px 14px;min-width:0}
+.ylt{margin-top:16px;font:600 11px/1.2 var(--mono);letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+.ylist .ylt{margin-top:0}
+.ylist ol{margin:8px 0 0;padding:0;list-style:none}
+.ylist li{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:14px}
+.ylist li span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ylist li b{font-weight:800;white-space:nowrap}
+.ylist .ico{width:26px;height:26px}
+.ychips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ychips span{display:inline-flex;align-items:center;gap:6px;background:rgba(0,0,0,.26);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600}
+.ychips .hl{background:rgba(255,255,255,.2)}
+.ychips .ico{width:22px;height:22px}
+@media(max-width:560px){.ylists{grid-template-columns:1fr}}
+.ypost{margin-top:12px;background:rgba(0,0,0,.24);border-radius:14px;padding:14px;font-size:14px}
+.ypost b{font-weight:700}
+.yfoot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:18px;font:600 12px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;opacity:.9}
+.yfoot button{border:0;border-radius:999px;padding:10px 16px;background:#fff;color:#000;font:700 13px/1 var(--sans);letter-spacing:0;text-transform:none;cursor:pointer}
+@media(max-width:560px){.ygrid{grid-template-columns:1fr 1fr}.ygrid div:last-child:nth-child(odd){grid-column:span 2}.ycard{padding:24px 18px 20px}}
+
+/* Awards */
+.awards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px}
+.aw{position:relative;border-radius:16px;padding:18px 18px 16px;overflow:hidden;color:#fff;min-width:0;background:var(--abg);transition:transform .2s}
+.aw:hover{transform:translateY(-3px) rotate(-.5deg)}
+.aw .ae{height:52px;display:flex;align-items:center}
+.aw .ae .ico{width:52px;height:52px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35));transition:transform .25s cubic-bezier(.2,.8,.2,1.4)}
+.aw:hover .ae .ico{transform:scale(1.12) rotate(-6deg)}
+.aw .at{margin-top:12px;font:600 11px/1.2 var(--mono);letter-spacing:.12em;text-transform:uppercase;opacity:.9}
+.aw .an{margin-top:6px;font:800 21px/1.1 var(--sans);letter-spacing:-.03em;word-break:break-word}
+.aw .as{margin-top:6px;font-size:13px;opacity:.92}
+@media(max-width:860px){.awards{grid-template-columns:1fr 1fr}}
+
+/* Icons from the OSRS Wiki */
+.ico{width:28px;height:28px;object-fit:contain;flex:none;image-rendering:auto}
+.tc .ico{position:absolute;right:0;bottom:2px;width:34px;height:34px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.6))}
+.tile.big .tc .ico{width:52px;height:52px}
+.raid .ico{float:right;width:48px;height:48px;margin:-4px -4px 0 8px}
+
+/* Motion: elements rise in as they scroll into view; bars grow */
+.js [data-in]{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.js [data-in].in{opacity:1;transform:none}
+.js .bars:not(.in) .bar i{height:0!important}
+.bar i{transition:height .9s cubic-bezier(.2,.8,.2,1),background .15s}
+.js .blist:not(.in) .bb i,.js .stand:not(.in) .sbar i{width:0!important}
+.bb i,.sbar i{transition:width 1s cubic-bezier(.2,.8,.2,1)}
+@media(prefers-reduced-motion:reduce){.js [data-in]{opacity:1;transform:none;transition:none}.hero h1{animation:none}.slide.on *{animation:none!important}.bar i,.bb i,.sbar i{transition:none}}
+
+/* Section accents + chapter openers */
+.sec{--acc:var(--gold)}
+.sech{position:relative;border-bottom:0;padding-bottom:16px}
+.sech::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--acc),color-mix(in srgb,var(--acc) 30%,transparent) 45%,transparent)}
+.sech::before{content:"";position:absolute;left:0;bottom:-6px;width:120px;height:12px;background:var(--acc);filter:blur(14px);opacity:.45;pointer-events:none}
+.chap{display:block;width:100%;margin-bottom:6px;font:800 clamp(44px,7vw,76px)/.9 var(--sans);letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1.5px color-mix(in srgb,var(--acc) 75%,transparent)}
+.hook{display:block;width:100%;margin-bottom:6px;font:600 13px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}
+.sec .bar i{background:color-mix(in srgb,var(--acc) 38%,#262626)}
+.sec .bar:hover i,.sec .bar:focus-visible i,.sec .bar.top i{background:var(--acc)}
+.sec .bar.top::before{color:var(--acc)}
+.mo .r,.board li:first-child .n{color:var(--acc)}
+.mev{color:var(--acc)}
+.blist li .bb i{background:linear-gradient(90deg,color-mix(in srgb,var(--acc) 55%,#222),var(--acc))}
+.blist li:first-child .bb i{background:linear-gradient(90deg,var(--acc),#f6d58b)}
+.feat{border-color:color-mix(in srgb,var(--acc) 40%,var(--line));background:radial-gradient(120% 140% at 100% 0%,color-mix(in srgb,var(--acc) 22%,transparent),transparent 60%),var(--panel)}
+.raid{border-top:3px solid var(--acc)}
+.nums b.cnt{background:linear-gradient(100deg,#fff,var(--acc,#fff))}
+
+/* Hover life: cards lift and glow in their section's colour */
+.mo,.raid,.bg,.wall,.board{transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,border-color .25s}
+.mo:hover,.raid:hover,.bg:hover{transform:translateY(-4px) rotate(-.4deg);box-shadow:0 18px 40px -18px color-mix(in srgb,var(--acc) 70%,transparent);border-color:color-mix(in srgb,var(--acc) 55%,var(--line))}
+.tile{transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
+.tile:hover{transform:scale(1.02) rotate(-.6deg);z-index:2;box-shadow:0 16px 36px -12px color-mix(in srgb,var(--acc) 80%,transparent)}
+@media(prefers-reduced-motion:reduce){.mo:hover,.raid:hover,.bg:hover,.tile:hover{transform:none}}
+
+/* Bingo team colours */
+.stand li .sbar i,.stand li.win .sbar i{background:var(--team)}
+.stand li.win .sbar{box-shadow:0 0 18px -2px color-mix(in srgb,var(--team) 70%,transparent)}
+.tdot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px;background:var(--team);vertical-align:1px}
+
+/* Boss pictures */
+.bn{display:flex;align-items:center;gap:10px}
+.bn .ico{width:38px;height:38px;border-radius:8px;object-fit:contain;background:#141414}
+.bn .bnt{min-width:0;overflow:hidden;text-overflow:ellipsis}
+
+
 /* Year in numbers */
+.nums b.cnt{background:linear-gradient(100deg,#fff,var(--acc,#fff));-webkit-background-clip:text;background-clip:text;color:transparent}
 .nums{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
 .nums div{padding:26px 16px 22px;min-width:0;border-top:1px solid var(--line)}
 .nums div:nth-child(4n+1){padding-left:0}
@@ -150,8 +304,27 @@ tbody tr:hover td{background:#0f0f0f}
 .mon ul{margin:10px 0 0;padding:0;list-style:none}
 .mon li{position:relative;padding-left:14px;margin-top:6px;color:#cfcfcf;font-size:14px}
 .mon li::before{content:"";position:absolute;left:0;top:.7em;width:5px;height:1px;background:var(--dim)}
+.mtl{margin-top:14px}
+.mtop{margin:8px 0 0;padding:0;list-style:none;counter-reset:t}
+.mtop li{display:flex;justify-content:space-between;gap:12px;padding:5px 0;font-size:14px;color:#e6e6e6;counter-increment:t}
+.mtop li span:first-child::before{content:counter(t);display:inline-block;width:18px;font:500 11px/1 var(--mono);color:var(--dim)}
+.mtop .mr{flex:none;font:500 12px/1.6 var(--mono);color:var(--mute)}
+.mst{display:flex;gap:16px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+.mst b{font:600 14px/1 var(--mono);color:#fff;margin-right:3px}
+.mev{margin-top:8px;font-size:13px;color:var(--gold)}
 @media(max-width:860px){.months{grid-template-columns:1fr 1fr}.mon:not(:nth-child(3n+1)){padding-left:0;border-left:0}.mon:nth-child(even){padding-left:20px;border-left:1px solid var(--line)}}
 @media(max-width:560px){.months{grid-template-columns:1fr}.mon:nth-child(even){padding-left:0;border-left:0}.bars{height:120px;gap:3px}.mx{gap:3px}.mx span{font-size:10px}}
+
+/* By the clock */
+.bars.hours,.mx.hours{grid-template-columns:repeat(24,1fr);gap:4px}
+.mx.hours span{white-space:nowrap}
+.cfacts{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin-top:20px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.cfacts div{background:var(--bg);padding:18px 18px 16px}
+.cfacts b{display:block;font:600 clamp(22px,2.6vw,28px)/1.1 var(--sans);letter-spacing:-.03em}
+.cfacts small{display:block;margin-top:6px;color:var(--mute);font-size:13px;line-height:1.35}
+.cnote{margin-top:12px}
+@media(max-width:860px){.cfacts{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.bars.hours,.mx.hours{gap:2px}.mx.hours span{font-size:9px}}
 
 /* Feature (Fractured Archive) */
 .feat{margin-top:20px;display:grid;grid-template-columns:1.1fr 1fr;gap:28px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:28px}
@@ -173,10 +346,15 @@ tbody tr:hover td{background:#0f0f0f}
 .chip{border:1px solid var(--line2);border-radius:6px;padding:4px 9px;font-size:13px;color:#ddd;background:#0d0d0d}
 .chip em{font-style:normal;color:var(--mute)}
 @media(max-width:860px){.walls{grid-template-columns:1fr}}
-.petgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:0;margin-top:20px;border-top:1px solid var(--line)}
-.pet{display:flex;justify-content:space-between;gap:10px;padding:9px 12px 9px 0;border-bottom:1px solid var(--line);font-size:13px;min-width:0}
-.pet span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pet span:last-child{color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}
+.petgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:12px;margin-top:20px}
+.pet{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:16px 10px 12px;border-radius:16px;min-width:0;font-size:13px;
+  background:radial-gradient(90% 70% at 50% 25%,color-mix(in srgb,var(--acc) 22%,transparent),transparent 70%),var(--panel);border:1px solid var(--line);
+  transform:rotate(var(--rot,0deg));transition:transform .2s cubic-bezier(.2,.8,.2,1.4),border-color .2s}
+.pet:hover{transform:rotate(0) scale(1.07);border-color:var(--acc);z-index:1}
+.pet .ico{width:56px;height:56px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.5))}
+.pet span:nth-of-type(1){font-weight:700;color:#fff;line-height:1.2;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pet span:last-child{color:var(--mute);font-size:12px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:560px){.petgrid{grid-template-columns:repeat(3,1fr);gap:8px}.pet .ico{width:44px;height:44px}.pet{padding:12px 6px 10px}}
 .ghost{background:none;border:1px solid var(--line2);border-radius:6px;color:#fff;padding:9px 18px;font:500 13px/1.2 var(--sans);cursor:pointer;margin-top:18px;transition:border-color .15s}
 .ghost:hover{border-color:#fff}
 
@@ -192,6 +370,32 @@ tbody tr:hover td{background:#0f0f0f}
 .board li .v{font:500 13px/1 var(--mono);font-variant-numeric:tabular-nums}
 @media(max-width:860px){.boards{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.boards{grid-template-columns:1fr}}
+
+/* Bosses */
+.bossall{margin:20px 0 0;font:600 clamp(22px,3vw,30px)/1.2 var(--sans);letter-spacing:-.03em;max-width:760px}
+.bossall b{color:var(--gold)}
+.blist{margin:22px 0 0;padding:0;list-style:none;counter-reset:b}
+.blist li{display:grid;grid-template-columns:28px minmax(0,190px) 1fr auto;gap:14px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}
+.blist li:last-child{border-bottom:1px solid var(--line)}
+.blist .n{font:500 12px/1 var(--mono);color:var(--dim)}
+.blist .bn{font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.blist .bt{display:block;margin-top:3px;font-weight:400;font-size:12px;color:var(--mute)}
+.blist .bb{height:6px;border-radius:3px;background:#1a1a1a;overflow:hidden}
+.blist .bb i{display:block;height:100%;border-radius:3px;background:#5a5a5a}
+.blist li:first-child .bb i{background:var(--gold)}
+.blist .bv{font:500 14px/1 var(--mono);text-align:right;min-width:64px}
+@media(max-width:560px){.blist li{grid-template-columns:22px minmax(0,1fr) auto;row-gap:8px}.blist .bb{grid-column:2/4;grid-row:2}}
+
+/* Raids */
+.raids{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
+.raid{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px 22px 18px;min-width:0}
+.raid h3{margin:8px 0 0;font:600 20px/1.2 var(--sans);letter-spacing:-.02em}
+.raid .rk{margin-top:16px;font:600 clamp(28px,3.4vw,36px)/1 var(--sans);letter-spacing:-.04em}
+.raid .rk small{display:block;margin-top:6px;font:400 13px/1.3 var(--sans);letter-spacing:0;color:var(--mute)}
+.raid dl{margin:16px 0 0;padding-top:12px;border-top:1px solid var(--line2);display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:13px}
+.raid dt{color:var(--mute)}
+.raid dd{margin:0;text-align:right;color:#e6e6e6}
+@media(max-width:860px){.raids{grid-template-columns:1fr}}
 
 /* Bingos */
 .bingos{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
@@ -241,12 +445,32 @@ main{animation-delay:.1s}
   <h1>2026</h1>
   <p class="lede">Ten Twisted bows, a new raid that handed out Obligators like candy, 35 maxed accounts and one very busy drops channel. Here's the year we had.</p>
   <div class="asof" id="asof"></div>
+  <div class="cta">
+    <button class="play" id="play" type="button"><span class="pl" aria-hidden="true">▶</span> Play the 2026 story</button>
+    <a class="findme" href="#you">Find your 2026 →</a>
+  </div>
   <div class="jump">
-    <a href="#numbers">In numbers</a><a href="#moments">Top moments</a><a href="#drops">Big drops</a><a href="#months">Month by month</a><a href="#archive">Fractured Archive</a><a href="#capes">Capes &amp; maxes</a><a href="#pets">Pets</a><a href="#boards">Leaderboards</a><a href="#bingo">Bingos</a><a href="#events">Events</a>
+    <a href="#you">Your 2026</a><a href="#awards">Awards</a><a href="#numbers">In numbers</a><a href="#moments">Top moments</a><a href="#drops">Big drops</a><a href="#months">Month by month</a><a href="#clock">By the clock</a><a href="#archive">Fractured Archive</a><a href="#capes">Capes &amp; maxes</a><a href="#pets">Pets</a><a href="#boards">Leaderboards</a><a href="#bosses">Bosses</a><a href="#raids">Raids</a><a href="#bingo">Bingos</a><a href="#events">Events</a>
   </div>
 </header>
 
 <main>
+  <section class="sec you" id="you">
+    <div class="sech"><h2>Your 2026</h2></div>
+    <form class="find" id="find" autocomplete="off">
+      <label for="me" class="mlab">Your in-game name</label>
+      <div class="findrow"><input id="me" list="members" placeholder="e.g. Sig Man" spellcheck="false"><button type="submit">Show me</button></div>
+      <datalist id="members"></datalist>
+      <p class="findmsg" id="findmsg" role="status"></p>
+    </form>
+    <div class="ycard" id="ycard" hidden></div>
+  </section>
+
+  <section class="sec" id="awards">
+    <div class="sech"><h2>Clan awards</h2></div>
+    <div class="awards" id="awards-list"></div>
+  </section>
+
   <section class="sec" id="numbers">
     <div class="sech"><h2>The year in numbers</h2></div>
     <div class="nums" id="nums"></div>
@@ -265,6 +489,13 @@ main{animation-delay:.1s}
     <div class="sech"><h2>Month by month</h2></div>
     <div class="chart" id="chart"><div class="bars" id="bars" role="img" aria-label="Posts per month in the drops channel"></div><div class="mx" id="mx"></div><div class="tip" id="tip"></div></div>
     <div class="months" id="months-list"></div>
+  </section>
+
+  <section class="sec" id="clock">
+    <div class="sech"><h2>Kingdom by the clock</h2></div>
+    <div class="cfacts" id="cfacts"></div>
+    <div class="chart" id="hchart"><div class="bars hours" id="hbars" role="img" aria-label="Drops channel posts by hour of the day, US Eastern time"></div><div class="mx hours" id="hmx"></div><div class="tip" id="htip"></div></div>
+    <p class="note cnote">Posts in the drops channel by hour, US Eastern time.</p>
   </section>
 
   <section class="sec" id="archive">
@@ -297,6 +528,17 @@ main{animation-delay:.1s}
     <div class="boards" id="boards-list"></div>
   </section>
 
+  <section class="sec" id="bosses">
+    <div class="sech"><h2>Bosses we killed</h2></div>
+    <p class="bossall" id="bossall"></p>
+    <ol class="blist" id="blist"></ol>
+  </section>
+
+  <section class="sec" id="raids">
+    <div class="sech"><h2>Raids</h2></div>
+    <div class="raids" id="raids-list"></div>
+  </section>
+
   <section class="sec" id="bingo">
     <div class="sech"><h2>Clan bingos</h2></div>
     <div class="bingos" id="bingos"></div>
@@ -308,6 +550,15 @@ main{animation-delay:.1s}
   </section>
 
 </main>
+
+<div class="story" id="story" role="dialog" aria-modal="true" aria-label="Kingdom 2026 story" hidden>
+  <div class="sbars" id="sbars"></div>
+  <button class="sx" id="sx" type="button" aria-label="Close story">✕</button>
+  <div class="slides" id="slides"></div>
+  <button class="sprev" id="sprev" type="button" aria-label="Previous slide"></button>
+  <button class="snext" id="snext" type="button" aria-label="Next slide"></button>
+</div>
+<canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
 
 <dialog class="shot" id="shot" aria-label="Screenshot">
   <button class="shotx" type="button" aria-label="Close">✕</button>
@@ -321,10 +572,260 @@ main{animation-delay:.1s}
 // ---- The year's data. Frozen numbers: update these once with the January export. ----
 const DATA = {
   asOf: "Through 30 November 2026",
+  // The story slides. "big" may be a function so it can read generated numbers.
+  story: [
+    {k: "Kingdom · 2026", big: "What a year.", sub: "Tap to see how it went.", bg: "linear-gradient(150deg,#7c3aed,#ec4899)", blob: "#f97316"},
+    {k: "Together we gained", big: "15.2B", count: 1, sub: "XP across 214 members. That's 31,177 hours of skilling.", bg: "linear-gradient(150deg,#16a34a,#14b8a6)", blob: "#eab308"},
+    {k: "New maxed accounts", big: "35", count: 1, sub: "Plus 450 new 99s along the way.", bg: "linear-gradient(150deg,#0ea5e9,#7c3aed)", blob: "#22c55e", confetti: 1},
+    {k: "Between us we killed", big: () => DATA.bossKills.toLocaleString(), count: 1, sub: () => `bosses. ${DATA.bosses[0][0]} took the most punishment, with ${DATA.bosses[0][1].toLocaleString()} kills.`, bg: "linear-gradient(150deg,#ef4444,#f97316)", blob: "#eab308"},
+    {k: "Our favourite time to post", big: "7 pm", sub: "And 301 posts came in between midnight and 6 am. Celcha made 47 of them.", bg: "linear-gradient(160deg,#0f172a,#1e3a8a 60%,#7c3aed)", blob: "#0ea5e9"},
+    {k: "The clan's favourite reaction", big: "🔥", sub: "Used 5,519 times. The 🥄 got 2,084, one for every spoon.", bg: "linear-gradient(150deg,#f97316,#eab308)", blob: "#ef4444"},
+    {k: "Most reacted post of the year", big: "Sig Man's Imbued heart", small: 1, sub: "270 reactions.", img: "1507372489104429106.jpg", bg: "linear-gradient(150deg,#ec4899,#f97316)", blob: "#7c3aed"},
+    {k: "Luckiest 40 minutes", big: "2 Twisted bows", small: 1, sub: "c ollapse, October. Back to back.", img: "1560788703306326028.jpg", bg: "linear-gradient(150deg,#ca8a04,#d8b25a 50%,#f97316)", blob: "#fff", confetti: 1},
+    {k: "Summer Bingo", big: "813 / 813", small: 1, sub: "Wet Arm blacked out the whole board.", bg: "linear-gradient(150deg,#14b8a6,#0ea5e9)", blob: "#22c55e", confetti: 1},
+    {k: "The Fractured Archive", big: "23", count: 1, sub: "Obligators posted in the first six weeks after it opened.", bg: "linear-gradient(150deg,#4c1d95,#7c3aed 55%,#ec4899)", blob: "#0ea5e9"},
+    {k: "That was 2026", big: "Now find yours.", small: 1, sub: "Your XP, your top boss, your rank in the clan.", bg: "linear-gradient(150deg,#d8b25a,#ec4899)", blob: "#7c3aed"}
+  ],
+  // [icon (wiki item or boss name), award, winner, why]. WOM numbers are 1 Jan – 30 Nov; channel names are Discord names.
+  // Helper rank is the trial rank, so helpers aren't eligible for awards (the next member up gets it).
+  awards: [
+    ["Slayer helmet", "Most dedicated", "c_ollapse", "856 hours bossed"],
+    ["Dragon pickaxe", "The grinder", "Rakupenda", "1,508 hours skilled"],
+    ["Clue scroll (master)", "Clue addict", "Ziti Sauce", "1,388 clues completed"],
+    ["Collection log", "Collector", "c_ollapse", "451 new collection log slots"],
+    ["Obligator", "Archive regular", "Jo e y", "538 Fractured Archive kills"],
+    ["Coins", "Channel MVP", "Fainted", "395 posts and 3,154 reactions in #drops-and-achievements"],
+    ["Bullseye lantern", "Night owl", "Celcha", "47 posts between midnight and 6 am"]
+  ],
+  // Generated from Wise Old Man per-member gains (1 Jan – 30 Nov), achievements and the OSRS Wiki icon lookup.
+  /*GEN*/
+  icons: {"3rd age bow":"https://oldschool.runescape.wiki/images/thumb/3rd_Age_bow_detail.png/96px-3rd_Age_bow_detail.png?7bc73","3rd age longsword":"https://oldschool.runescape.wiki/images/thumb/3rd_Age_longsword_detail.png/96px-3rd_Age_longsword_detail.png?5326e","Abyssal orphan":"https://oldschool.runescape.wiki/images/thumb/Abyssal_orphan_%28follower%29.png/96px-Abyssal_orphan_%28follower%29.png?f674f","Aggy":"https://oldschool.runescape.wiki/images/thumb/Aggy_%28follower%29.png/96px-Aggy_%28follower%29.png?4e394","Baby mole":"https://oldschool.runescape.wiki/images/thumb/Baby_Mole_%28follower%29.png/96px-Baby_Mole_%28follower%29.png?c4d59","Baron":"https://oldschool.runescape.wiki/images/thumb/Baron_%28follower%29.png/96px-Baron_%28follower%29.png?79d46","Beaver":"https://oldschool.runescape.wiki/images/thumb/Beaver_%28follower%29.png/96px-Beaver_%28follower%29.png?15794","Beef":"https://oldschool.runescape.wiki/images/thumb/Beef_%28follower%29.png/96px-Beef_%28follower%29.png?b4a02","Bran":"https://oldschool.runescape.wiki/images/thumb/Bran_%28follower%29.png/96px-Bran_%28follower%29.png?68158","Butch":"https://oldschool.runescape.wiki/images/thumb/Butch_%28follower%29.png/96px-Butch_%28follower%29.png?0c8e9","Callisto cub":"https://oldschool.runescape.wiki/images/thumb/Callisto_cub_%28follower%29.png/96px-Callisto_cub_%28follower%29.png?6f9f0","Chambers of Xeric":"https://oldschool.runescape.wiki/images/thumb/Chambers_of_Xeric_logo.png/96px-Chambers_of_Xeric_logo.png?34a98","Dizana's quiver":"https://oldschool.runescape.wiki/images/thumb/Dizana%27s_quiver_%28uncharged%29_detail.png/96px-Dizana%27s_quiver_%28uncharged%29_detail.png?f6c23","Dom":"https://oldschool.runescape.wiki/images/thumb/Dom_%28follower%29.png/96px-Dom_%28follower%29.png?e7157","Elder maul":"https://oldschool.runescape.wiki/images/thumb/Elder_maul_detail.png/96px-Elder_maul_detail.png?b47ec","Giant squirrel":"https://oldschool.runescape.wiki/images/thumb/Giant_Squirrel_%28follower%29.png/96px-Giant_Squirrel_%28follower%29.png?6927a","Hellpuppy":"https://oldschool.runescape.wiki/images/thumb/Hellpuppy_%28follower%29.png/96px-Hellpuppy_%28follower%29.png?b9d9d","Huberte":"https://oldschool.runescape.wiki/images/thumb/Huberte_%28follower%29.png/96px-Huberte_%28follower%29.png?19e22","Ikkle hydra":"https://oldschool.runescape.wiki/images/thumb/Ikkle_Hydra_%28follower%2C_serpentine%29.png/96px-Ikkle_Hydra_%28follower%2C_serpentine%29.png?94430","Imbued heart":"https://oldschool.runescape.wiki/images/thumb/Imbued_heart_detail.png/96px-Imbued_heart_detail.png?be01a","Infernal cape":"https://oldschool.runescape.wiki/images/thumb/Infernal_cape_detail.png/96px-Infernal_cape_detail.png?03de7","Jal-nib-rek":"https://oldschool.runescape.wiki/images/thumb/Jal-Nib-Rek_%28follower%29.png/96px-Jal-Nib-Rek_%28follower%29.png?6d25b","Kalphite princess":"https://oldschool.runescape.wiki/images/thumb/Kalphite_Princess_%28follower%2C_walking%29.png/96px-Kalphite_Princess_%28follower%2C_walking%29.png?6d25b","Lil' creator":"https://oldschool.runescape.wiki/images/thumb/Lil%27_Creator_%28follower%29.png/96px-Lil%27_Creator_%28follower%29.png?b4613","Lil' zik":"https://oldschool.runescape.wiki/images/thumb/Lil%27_Zik_%28follower%29.png/96px-Lil%27_Zik_%28follower%29.png?5a023","Lil'viathan":"https://oldschool.runescape.wiki/images/thumb/Lil%27viathan_%28follower%29.png/96px-Lil%27viathan_%28follower%29.png?cc19a","Little nightmare":"https://oldschool.runescape.wiki/images/thumb/Little_Nightmare_%28follower%29.png/96px-Little_Nightmare_%28follower%29.png?13c62","Maggot marquess":"https://oldschool.runescape.wiki/images/thumb/Maggot_marquess_%28follower%29.png/96px-Maggot_marquess_%28follower%29.png?c90d8","Moxi":"https://oldschool.runescape.wiki/images/thumb/Moxi_%28follower%29.png/96px-Moxi_%28follower%29.png?19e22","Mr McGroot":"https://oldschool.runescape.wiki/images/thumb/Mr_McGroot_%28follower%29.png/96px-Mr_McGroot_%28follower%29.png?6cb7d","Mr. McGroot":"https://oldschool.runescape.wiki/images/thumb/Mr_McGroot_%28follower%29.png/96px-Mr_McGroot_%28follower%29.png?6cb7d","Muphin":"https://oldschool.runescape.wiki/images/thumb/Muphin_%28follower%2C_ranged%29.png/96px-Muphin_%28follower%2C_ranged%29.png?01b57","Nid":"https://oldschool.runescape.wiki/images/thumb/Nid_%28follower%29.png/96px-Nid_%28follower%29.png?35d2e","Noon":"https://oldschool.runescape.wiki/images/thumb/Noon_%28follower%29.png/96px-Noon_%28follower%29.png?ec4e4","Obligator":"https://oldschool.runescape.wiki/images/thumb/Obligator_%28uncharged%29_detail.png/96px-Obligator_%28uncharged%29_detail.png?96e7e","Olmlet":"https://oldschool.runescape.wiki/images/thumb/Olmlet_%28follower%29.png/96px-Olmlet_%28follower%29.png?24b14","Orion":"https://oldschool.runescape.wiki/images/thumb/Orion_%28follower%29.png/96px-Orion_%28follower%29.png?b51de","Pet chaos elemental":"https://oldschool.runescape.wiki/images/thumb/Chaos_Elemental_Jr..png/96px-Chaos_Elemental_Jr..png?5c995","Pet dagannoth prime":"https://oldschool.runescape.wiki/images/thumb/Dagannoth_Prime_Jr..png/96px-Dagannoth_Prime_Jr..png?4612a","Pet dagannoth rex":"https://oldschool.runescape.wiki/images/thumb/Dagannoth_Rex_Jr..png/96px-Dagannoth_Rex_Jr..png?4612a","Pet dagannoth supreme":"https://oldschool.runescape.wiki/images/thumb/Dagannoth_Supreme_Jr..png/96px-Dagannoth_Supreme_Jr..png?4a144","Pet dark core":"https://oldschool.runescape.wiki/images/thumb/Dark_core.png/96px-Dark_core.png?4a144","Pet general graardor":"https://oldschool.runescape.wiki/images/thumb/General_Graardor_Jr..png/96px-General_Graardor_Jr..png?6d25b","Pet kree'arra":"https://oldschool.runescape.wiki/images/thumb/Kree%27arra_Jr..png/96px-Kree%27arra_Jr..png?ce6c4","Pet k'ril tsutsaroth":"https://oldschool.runescape.wiki/images/thumb/K%27ril_Tsutsaroth_Jr..png/96px-K%27ril_Tsutsaroth_Jr..png?a4955","Pet smoke devil":"https://oldschool.runescape.wiki/images/thumb/Smoke_Devil_%28follower%29.png/96px-Smoke_Devil_%28follower%29.png?3e74f","Pet snakeling":"https://oldschool.runescape.wiki/images/thumb/Snakeling.png/96px-Snakeling.png?f371a","Pet zilyana":"https://oldschool.runescape.wiki/images/thumb/Zilyana_Jr..png/96px-Zilyana_Jr..png?fd984","Phoenix":"https://oldschool.runescape.wiki/images/thumb/Phoenix_%28follower%29.png/96px-Phoenix_%28follower%29.png?f6800","Prince black dragon":"https://oldschool.runescape.wiki/images/thumb/Prince_Black_Dragon_%28follower%29.png/96px-Prince_Black_Dragon_%28follower%29.png?318e7","Quetzin":"https://oldschool.runescape.wiki/images/thumb/Quetzin_%28follower%29.png/96px-Quetzin_%28follower%29.png?ca338","Rock golem":"https://oldschool.runescape.wiki/images/thumb/Rock_golem_%28follower%29.png/96px-Rock_golem_%28follower%29.png?269fc","Scurry":"https://oldschool.runescape.wiki/images/thumb/Scurry_%28follower%29.png/96px-Scurry_%28follower%29.png?4de8a","Scythe of vitur":"https://oldschool.runescape.wiki/images/thumb/Scythe_of_Vitur_%28uncharged%29_detail.png/96px-Scythe_of_Vitur_%28uncharged%29_detail.png?939b9","Smol heredit":"https://oldschool.runescape.wiki/images/thumb/Smol_Heredit_%28follower%29.png/96px-Smol_Heredit_%28follower%29.png?571cb","Soup":"https://oldschool.runescape.wiki/images/thumb/Soup_%28follower%29.png/96px-Soup_%28follower%29.png?3a662","Theatre of Blood":"https://oldschool.runescape.wiki/images/thumb/Theatre_of_Blood_logo.png/96px-Theatre_of_Blood_logo.png?e6e68","Tiny tempor":"https://oldschool.runescape.wiki/images/thumb/Tiny_Tempor.png/96px-Tiny_Tempor.png?c4248","Tombs of Amascut":"https://oldschool.runescape.wiki/images/thumb/Tombs_of_Amascut.png/96px-Tombs_of_Amascut.png?f9992","Tumeken's guardian":"https://oldschool.runescape.wiki/images/thumb/Tumeken%27s_Guardian_%28follower%29.png/96px-Tumeken%27s_Guardian_%28follower%29.png?7583d","Tumeken's shadow":"https://oldschool.runescape.wiki/images/thumb/Tumeken%27s_shadow_%28uncharged%29_detail.png/96px-Tumeken%27s_shadow_%28uncharged%29_detail.png?24f11","Twisted bow":"https://oldschool.runescape.wiki/images/thumb/Twisted_bow_detail.png/96px-Twisted_bow_detail.png?7aa10","Tzrek-jad":"https://oldschool.runescape.wiki/images/thumb/TzRek-Jad_%28follower%29.png/96px-TzRek-Jad_%28follower%29.png?87507","Vorki":"https://oldschool.runescape.wiki/images/thumb/Vorki_%28follower%29.png/96px-Vorki_%28follower%29.png?b2e83","Wisp":"https://oldschool.runescape.wiki/images/thumb/Wisp_%28follower%29.png/96px-Wisp_%28follower%29.png?d6646","Yami":"https://oldschool.runescape.wiki/images/thumb/Yami_%28follower%29.png/96px-Yami_%28follower%29.png?58add","Youngllef":"https://oldschool.runescape.wiki/images/thumb/Youngllef_%28follower%29.png/96px-Youngllef_%28follower%29.png?fc90e","Brutus":"https://oldschool.runescape.wiki/images/thumb/Brutus.png/96px-Brutus.png?eda9e","Shellbane Gryphon":"https://oldschool.runescape.wiki/images/thumb/Shellbane_gryphon.png/96px-Shellbane_gryphon.png?bc76e","Vardorvis":"https://oldschool.runescape.wiki/images/thumb/Vardorvis.png/96px-Vardorvis.png?48af8","Maggot King":"https://oldschool.runescape.wiki/images/thumb/Maggot_King.png/96px-Maggot_King.png?a6790","Duke Sucellus":"https://oldschool.runescape.wiki/images/thumb/Duke_Sucellus.png/96px-Duke_Sucellus.png?d588a","Phosani's Nightmare":"https://oldschool.runescape.wiki/images/thumb/The_Nightmare.png/96px-The_Nightmare.png?0128a","Yama":"https://oldschool.runescape.wiki/images/thumb/Yama.png/96px-Yama.png?7653a","Giant Mole":"https://oldschool.runescape.wiki/images/thumb/Giant_Mole.png/96px-Giant_Mole.png?3f58a","Zulrah":"https://oldschool.runescape.wiki/images/thumb/Zulrah_%28serpentine%29.png/96px-Zulrah_%28serpentine%29.png?29a54","Araxxor":"https://oldschool.runescape.wiki/images/thumb/Araxxor.png/96px-Araxxor.png?35d2e","The Royal Titans":"https://oldschool.runescape.wiki/images/thumb/Fighting_Royal_Titans.png/96px-Fighting_Royal_Titans.png?bfd16","Kree'arra":"https://oldschool.runescape.wiki/images/thumb/Kree%27arra.png/96px-Kree%27arra.png?ba75c","The Fractured Archive":"https://oldschool.runescape.wiki/images/thumb/The_Fractured_Archive_logo.png/96px-The_Fractured_Archive_logo.png?2eb86","King Black Dragon":"https://oldschool.runescape.wiki/images/thumb/King_Black_Dragon.png/96px-King_Black_Dragon.png?d25f0","Kraken":"https://oldschool.runescape.wiki/images/thumb/Kraken.png/96px-Kraken.png?a4955","Scurrius":"https://oldschool.runescape.wiki/images/thumb/Scurrius.png/96px-Scurrius.png?e66a5","Cerberus":"https://oldschool.runescape.wiki/images/thumb/Cerberus.png/96px-Cerberus.png?47f4c","Spindel":"https://oldschool.runescape.wiki/images/thumb/Spindel.png/96px-Spindel.png?2c818","Artio":"https://oldschool.runescape.wiki/images/thumb/Artio.png/96px-Artio.png?bfba7","Kalphite Queen":"https://oldschool.runescape.wiki/images/thumb/Kalphite_Queen.png/96px-Kalphite_Queen.png?a4955","K'ril Tsutsaroth":"https://oldschool.runescape.wiki/images/thumb/K%27ril_Tsutsaroth.png/96px-K%27ril_Tsutsaroth.png?73bda","Doom of Mokhaiotl":"https://oldschool.runescape.wiki/images/thumb/Doom_of_Mokhaiotl.png/96px-Doom_of_Mokhaiotl.png?e5edb","Dagannoth Prime":"https://oldschool.runescape.wiki/images/thumb/Dagannoth_Prime.png/96px-Dagannoth_Prime.png?945b1","Alchemical Hydra":"https://oldschool.runescape.wiki/images/thumb/Alchemical_Hydra_%28serpentine%29.png/96px-Alchemical_Hydra_%28serpentine%29.png?925dd","Thermonuclear Smoke Devil":"https://oldschool.runescape.wiki/images/thumb/Thermonuclear_smoke_devil.png/96px-Thermonuclear_smoke_devil.png?de858","Abyssal Sire":"https://oldschool.runescape.wiki/images/thumb/Abyssal_Sire_%28phase_1%29.png/96px-Abyssal_Sire_%28phase_1%29.png?0db8f","Calvarion":"https://oldschool.runescape.wiki/images/thumb/Calvar%27ion.png/96px-Calvar%27ion.png?6268f","Sarachnis":"https://oldschool.runescape.wiki/images/thumb/Sarachnis.png/96px-Sarachnis.png?8f040","Zalcano":"https://oldschool.runescape.wiki/images/thumb/Zalcano_%28weakened%29.png/96px-Zalcano_%28weakened%29.png?fa423","Mad Angel":"https://oldschool.runescape.wiki/images/thumb/Mad_Angel.webp/96px-Mad_Angel.webp?c7990","The Corrupted Gauntlet":"https://oldschool.runescape.wiki/images/thumb/The_Gauntlet.png/96px-The_Gauntlet.png?1a926","The Whisperer":"https://oldschool.runescape.wiki/images/thumb/The_Whisperer.png/96px-The_Whisperer.png?aedab","The Leviathan":"https://oldschool.runescape.wiki/images/thumb/The_Leviathan.png/96px-The_Leviathan.png?d588a","Vorkath":"https://oldschool.runescape.wiki/images/thumb/Vorkath.png/96px-Vorkath.png?1ce3f","Amoxliatl":"https://oldschool.runescape.wiki/images/thumb/Amoxliatl.png/96px-Amoxliatl.png?01b12","Vetion":"https://oldschool.runescape.wiki/images/thumb/Vet%27ion.png/96px-Vet%27ion.png?8695f","Callisto":"https://oldschool.runescape.wiki/images/thumb/Callisto.png/96px-Callisto.png?bfba7","Tempoross":"https://oldschool.runescape.wiki/images/thumb/Tempoross.png/96px-Tempoross.png?12042","Grotesque Guardians":"https://oldschool.runescape.wiki/images/thumb/Fighting_Grotesque_Guardians.png/96px-Fighting_Grotesque_Guardians.png?f7fd9","The Hueycoatl":"https://oldschool.runescape.wiki/images/thumb/The_Hueycoatl.png/96px-The_Hueycoatl.png?7b216","Dagannoth Rex":"https://oldschool.runescape.wiki/images/thumb/Dagannoth_Rex.png/96px-Dagannoth_Rex.png?a99a9","Sol Heredit":"https://oldschool.runescape.wiki/images/thumb/Sol_Heredit.png/96px-Sol_Heredit.png?91250","Commander Zilyana":"https://oldschool.runescape.wiki/images/thumb/Commander_Zilyana.png/96px-Commander_Zilyana.png?c5eaa","Dagannoth Supreme":"https://oldschool.runescape.wiki/images/thumb/Dagannoth_Supreme.png/96px-Dagannoth_Supreme.png?81f00","Lunar Chests":"https://oldschool.runescape.wiki/images/thumb/Lunar_Chest_%28closed%29.png/96px-Lunar_Chest_%28closed%29.png?19bbc","Phantom Muspah":"https://oldschool.runescape.wiki/images/thumb/Phantom_Muspah_%28ranged%29.png/96px-Phantom_Muspah_%28ranged%29.png?9cf6a","Wintertodt":"https://oldschool.runescape.wiki/images/thumb/Howling_Snow_Storm.gif/96px-Howling_Snow_Storm.gif?ec549","Corporeal Beast":"https://oldschool.runescape.wiki/images/thumb/Corporeal_Beast.png/96px-Corporeal_Beast.png?52ebb","Nex":"https://oldschool.runescape.wiki/images/thumb/Nex.png/96px-Nex.png?2a1b3","TzTok-Jad":"https://oldschool.runescape.wiki/images/thumb/TzTok-Jad.png/96px-TzTok-Jad.png?df681","General Graardor":"https://oldschool.runescape.wiki/images/thumb/General_Graardor.png/96px-General_Graardor.png?4dd90","Hespori":"https://oldschool.runescape.wiki/images/thumb/Hespori.png/96px-Hespori.png?83c72","Skotizo":"https://oldschool.runescape.wiki/images/thumb/Skotizo.png/96px-Skotizo.png?dc8b8","Chaos Fanatic":"https://oldschool.runescape.wiki/images/thumb/Chaos_Fanatic.png/96px-Chaos_Fanatic.png?8871d","Crazy Archaeologist":"https://oldschool.runescape.wiki/images/thumb/Crazy_archaeologist.png/96px-Crazy_archaeologist.png?78fa1","Slayer helmet":"https://oldschool.runescape.wiki/images/thumb/Slayer_helmet_detail.png/96px-Slayer_helmet_detail.png?297df","Dragon pickaxe":"https://oldschool.runescape.wiki/images/thumb/Dragon_pickaxe_detail.png/96px-Dragon_pickaxe_detail.png?4f4ee","Clue scroll (master)":"https://oldschool.runescape.wiki/images/thumb/Clue_scroll_%28master%29_detail.png/96px-Clue_scroll_%28master%29_detail.png?f3c22","Collection log":"https://oldschool.runescape.wiki/images/thumb/Collection_log_detail.png/96px-Collection_log_detail.png?70bda","Coins":"https://oldschool.runescape.wiki/images/thumb/Coins_detail.png/96px-Coins_detail.png?404bc","Bullseye lantern":"https://oldschool.runescape.wiki/images/thumb/Bullseye_lantern_%28lit%29_detail.png/96px-Bullseye_lantern_%28lit%29_detail.png?3b11e"},
+  bossKills: 861174,
+  bosses: [["Brutus",83864,"tekiewekie",4600],["Maggot King",45105,"nyx avatar",2528],["Shellbane Gryphon",43489,"Doomnazz",8628],["Vardorvis",43028,"tekiewekie",2654],["Araxxor",30321,"Pluses",4906],["Zulrah",28252,"Yuki Chiba",2534],["Duke Sucellus",27757,"iron nkellen",2132],["Yama",23810,"Sig Man",1227],["Cerberus",23515,"Doomnazz",2400],["Phosani's Nightmare",23484,"Rakupenda",4262]],
+  raids: [{"short":"CoX","name":"Chambers of Xeric","icon":"Twisted bow","kc":11836,"rows":[["Challenge mode","5,205"],["Most raids","Alex Edler · 539"],["Purples posted","39"]]},{"short":"ToB","name":"Theatre of Blood","icon":"Scythe of vitur","kc":9117,"rows":[["Hard mode","2,719"],["Most raids","Openfront210 · 1,213"],["Purples posted","10"]]},{"short":"ToA","name":"Tombs of Amascut","icon":"Tumeken's shadow","kc":5772,"rows":[["Expert mode","4,708"],["Most raids","c_ollapse · 421"],["Purples posted","25"]]}],
+  tobBoard: [["Openfront210",1213],["Yuki Chiba",765],["protrax",351],["Dryvath",296],["Itz Kon",278]],
+  members: [
+    {"n":"A ug","xp":35194,"ehp":0,"ehb":0,"b":[],"s":[["Ranged",30486],["Agility",2640],["Hunter",820]],"bk":0,"rk":0,"c":0,"l":0,"n99":0,"ms":[]},
+    {"n":"a50x","xp":82223481,"ehp":99.3,"ehb":252.6,"b":[["Brutus",620,42,151],["The Royal Titans",589,4,105],["Maggot King",416,40,119]],"s":[["Ranged",23821362],["Strength",20775894],["Hitpoints",17315341]],"bk":4506,"rk":294,"c":51,"l":62,"n99":0,"ms":["500 Duke Sucellus kills","500 The Royal Titans kills","500 Phantom Muspah kills","500 Chambers of Xeric kills","500 Brutus kills","500 K'ril Tsutsaroth kills"],"ev":["Fractured Archive launch","Gielinor Wars","Maggot King BOTW","Winter Bingo"]},
+    {"n":"AJ O","xp":146284629,"ehp":178.2,"ehb":369.2,"b":[["Zulrah",1338,4,138],["Brutus",1250,17,151],["Giant Mole",650,6,118]],"s":[["Ranged",37885128],["Hitpoints",27995686],["Strength",21623210]],"bk":9601,"rk":239,"c":302,"l":214,"n99":1,"ms":["Maxed Overall","99 Sailing","1k Brutus kills","1k Dagannoth Rex kills","1k Commander Zilyana kills","700 Collections Logged"],"ev":["Fractured Archive launch","CoX log race","Gielinor Wars"]},
+    {"n":"akkhaflakkha","xp":38690351,"ehp":94.8,"ehb":62.4,"b":[["Doom of Mokhaiotl",307,13,89],["Araxxor",207,37,100],["Giant Mole",111,32,118]],"s":[["Ranged",10278280],["Hitpoints",8122960],["Defence",5095953]],"bk":1323,"rk":64,"c":36,"l":56,"n99":3,"ms":["200m Overall Exp.","99 Attack","99 Slayer","99 Magic","1k Cerberus kills","1k Alchemical Hydra kills"],"ev":["Maggot King BOTW"]},
+    {"n":"Alex Edler","xp":104046098,"ehp":163.1,"ehb":345.1,"b":[["Kree'arra",1065,2,59],["Brutus",400,60,151],["The Fractured Archive",349,9,110]],"s":[["Ranged",25231249],["Hitpoints",18842981],["Strength",12049620]],"bk":4647,"rk":542,"c":690,"l":158,"n99":4,"ms":["99 Defence","99 Firemaking","99 Fishing","99 Slayer","1k Kree'Arra kills","500 Sarachnis kills"],"p":"Olmlet","pr":113,"ev":["Fractured Archive launch","Summer Bingo","Winter Bingo"]},
+    {"n":"americas boy","xp":2087291,"ehp":0.5,"ehb":0,"b":[],"s":[["Magic",918210],["Ranged",567628],["Hitpoints",430495]],"bk":0,"rk":0,"c":0,"l":0,"n99":1,"ms":["99 Magic"]},
+    {"n":"arcana shift","xp":3616521,"ehp":1.5,"ehb":8.1,"b":[["Theatre of Blood",11,73,104],["ToB: Hard Mode",8,29,41],["Chambers of Xeric",7,112,141]],"s":[["Prayer",1831420],["Strength",969560],["Hitpoints",393011]],"bk":26,"rk":26,"c":0,"l":1,"n99":0,"ms":["100 Chambers of Xeric kills"]},
+    {"n":"Asbloodfalls","xp":74811927,"ehp":23.9,"ehb":275.5,"b":[["Maggot King",1100,7,119],["Shellbane Gryphon",839,12,106],["The Whisperer",839,6,86]],"s":[["Strength",24394394],["Hitpoints",18756204],["Magic",11536782]],"bk":5063,"rk":283,"c":4,"l":32,"n99":0,"ms":["1k Vet'ion kills","700 Collections Logged","500 Nex kills","500 Phosani's Nightmare kills","500 Maggot King kills","500 Shellbane Gryphon kills"],"ev":["Gielinor Wars"]},
+    {"n":"B0rkCh0p","xp":150337777,"ehp":226.4,"ehb":343.7,"b":[["Spindel",1611,1,57],["Duke Sucellus",911,8,119],["The Whisperer",846,5,86]],"s":[["Strength",26596228],["Hitpoints",23750215],["Ranged",22531644]],"bk":8943,"rk":238,"c":125,"l":197,"n99":6,"ms":["99 Woodcutting","99 Construction","99 Hunter","99 Fletching","99 Slayer","99 Crafting"],"ev":["Fractured Archive launch","Gielinor Wars","Tile Race"]},
+    {"n":"BenKenobi","xp":81147988,"ehp":242.5,"ehb":170.6,"b":[["The Whisperer",901,4,86],["Yama",699,7,127],["Maggot King",403,42,119]],"s":[["Strength",16357296],["Hitpoints",11116786],["Ranged",7702193]],"bk":3665,"rk":77,"c":52,"l":77,"n99":7,"ms":["Maxed Overall","99 Runecrafting","99 Mining","99 Hunter","99 Fishing","99 Agility"],"p":"Max total level","pr":29,"ev":["Fractured Archive launch","Summer Bingo","Maggot King BOTW","Winter Bingo"]},
+    {"n":"bitmann","xp":32600010,"ehp":13.7,"ehb":89,"b":[["King Black Dragon",1308,1,104],["The Fractured Archive",262,18,110],["Phosani's Nightmare",21,79,97]],"s":[["Ranged",10028963],["Strength",7464238],["Hitpoints",7317042]],"bk":1622,"rk":3,"c":1,"l":23,"n99":1,"ms":["Maxed Overall","99 Sailing","1k King Black Dragon kills","100 The Fractured Archive kills","100 Brutus kills"],"p":"Horn of Bran","pr":31,"ev":["Fractured Archive launch","Maggot King BOTW"]},
+    {"n":"black saffy","xp":241597378,"ehp":873.6,"ehb":470,"b":[["Vardorvis",1187,14,116],["Araxxor",873,7,100],["Kraken",699,7,60]],"s":[["Hitpoints",37850508],["Strength",32074314],["Ranged",28642859]],"bk":8146,"rk":602,"c":6,"l":339,"n99":6,"ms":["200m Overall Exp.","99 Farming","99 Attack","99 Magic","99 Ranged","99 Strength"],"p":"Tumeken's shadow","pr":124,"ev":["Fractured Archive launch","CoX log race","Gielinor Wars","Tile Race"]},
+    {"n":"Blexit1","xp":6697328,"ehp":23.8,"ehb":10.6,"b":[["Brutus",500,50,151],["Dagannoth Supreme",184,12,90],["Dagannoth Rex",183,12,88]],"s":[["Hitpoints",1239630],["Ranged",1209483],["Strength",934215]],"bk":1204,"rk":0,"c":63,"l":24,"n99":0,"ms":["500 Brutus kills"]},
+    {"n":"Bluexy","xp":94527583,"ehp":323.3,"ehb":373.7,"b":[["Shellbane Gryphon",3829,3,106],["Brutus",2590,6,151],["Scurrius",974,3,94]],"s":[["Attack",18451287],["Farming",13069762],["Sailing",10097039]],"bk":13388,"rk":84,"c":219,"l":84,"n99":0,"ms":["1k Brutus kills","1k Dagannoth Prime kills","100 The Fractured Archive kills","100m Attack","50m Slayer","10k Last Man Standing score"],"p":"3rd age druidic staff","pr":93,"ev":["Fractured Archive launch","CoX log race","Gielinor Wars","Summer Bingo","Maggot King BOTW","Winter Bingo"]},
+    {"n":"Bob E40","xp":33395248,"ehp":73,"ehb":39.2,"b":[["Scurrius",251,13,94],["Cerberus",155,40,71],["Spindel",102,19,57]],"s":[["Hitpoints",5814534],["Magic",5727266],["Ranged",4815469]],"bk":1015,"rk":20,"c":0,"l":42,"n99":0,"ms":["100m Overall Exp.","10 TzKal-Zuk kills"],"ev":["Winter Bingo"]},
+    {"n":"Bubba Gage","xp":103184367,"ehp":299.7,"ehb":492.7,"b":[["Artio",2519,1,41],["Kalphite Queen",1633,1,88],["Kree'arra",1156,1,59]],"s":[["Strength",20647730],["Firemaking",12892102],["Magic",9208569]],"bk":15732,"rk":52,"c":536,"l":243,"n99":0,"ms":["200m Strength","1.2k Collections Logged","1k Maggot King kills","1k Amoxliatl kills","1k Phantom Muspah kills","500 Shellbane Gryphon kills"],"p":"Evil chicken outfit complete","pr":79,"ev":["Fractured Archive launch","Summer Bingo","Maggot King BOTW","Winter Bingo"]},
+    {"n":"bulletjumper","xp":805771,"ehp":3.7,"ehb":0,"b":[],"s":[["Runecrafting",508267],["Ranged",123303],["Crafting",65504]],"bk":0,"rk":0,"c":0,"l":0,"n99":0,"ms":[]},
+    {"n":"Bwanduh","xp":2674,"ehp":0,"ehb":0,"b":[],"s":[["Strength",1648],["Hitpoints",547],["Magic",479]],"bk":0,"rk":0,"c":0,"l":0,"n99":0,"ms":[]},
+    {"n":"Bwanuh","xp":127118929,"ehp":232,"ehb":549.7,"b":[["Shellbane Gryphon",2888,4,106],["K'ril Tsutsaroth",1235,1,80],["Kalphite Queen",1152,4,88]],"s":[["Attack",43205238],["Magic",19535748],["Defence",11014084]],"bk":15286,"rk":264,"c":738,"l":122,"n99":0,"ms":["1k Amoxliatl kills","1k Phosani's Nightmare kills","1k Zalcano kills","1k Brutus kills","1k Wintertodt kills","1k Shellbane Gryphon kills"],"p":"Obligator","pr":148,"ev":["Fractured Archive launch","Gielinor Wars","Tile Race","Summer Bingo","Maggot King BOTW","Purp Walk","Winter Bingo"]},
+    {"n":"c_ollapse","xp":335616975,"ehp":1117.7,"ehb":855.6,"b":[["Doom of Mokhaiotl",1563,1,89],["Vardorvis",1471,8,116],["Cerberus",963,5,71]],"s":[["Ranged",58324683],["Hitpoints",56216755],["Strength",50189710]],"bk":17177,"rk":777,"c":133,"l":451,"n99":6,"ms":["200m Overall Exp.","99 Crafting","99 Farming","99 Magic","1k Vardorvis kills","1k Doom of Mokhaiotl kills"],"p":"Tumeken's shadow","pr":236,"ev":["Fractured Archive launch","CoX log race","Gielinor Wars","Summer Bingo"]},
+    {"n":"Celastrus","xp":195887067,"ehp":578.8,"ehb":272.5,"b":[["Artio",767,6,41],["Maggot King",332,50,119],["Yama",299,26,127]],"s":[["Cooking",107280075],["Fishing",20736703],["Attack",18035285]],"bk":4578,"rk":247,"c":62,"l":66,"n99":0,"ms":["1k Phosani's Nightmare kills","1k Sarachnis kills","500 Theatre of Blood kills","100 The Fractured Archive kills","100 Chambers of Xeric (CM) kills","100 Brutus kills"],"p":"Ascension crossbows (Fractured Archive log 11/17)","pr":34,"ev":["Fractured Archive launch","Gielinor Wars","Tile Race","Summer Bingo","Maggot King BOTW","Purp Walk","Winter Bingo"]},
+    {"n":"Cheeto","xp":57112769,"ehp":75.4,"ehb":137.8,"b":[["Brutus",1073,20,151],["Dagannoth Prime",363,6,91],["Scurrius",317,10,94]],"s":[["Ranged",14425367],["Strength",12145371],["Hitpoints",11775025]],"bk":4392,"rk":88,"c":98,"l":58,"n99":0,"ms":["1.1k Collections Logged","1k Brutus kills","500 Dagannoth Prime kills","500 Scurrius kills","500 Grotesque Guardians kills"],"p":"Jal-nib-rek","pr":32,"ev":["Fractured Archive launch","CoX log race","Gielinor Wars","Tile Race","Summer Bingo","Purp Walk","Winter Bingo"]},
+    {"n":"CheezGG","xp":88127285,"ehp":109.4,"ehb":194.8,"b":[["Brutus",871,31,151],["Maggot King",564,29,119],["Kraken",561,10,60]],"s":[["Ranged",21108639],["Strength",20734032],["Hitpoints",17785576]],"bk":6650,"rk":65,"c":336,"l":121,"n99":0,"ms":["900 Collections Logged","500 Vardorvis kills","500 The Leviathan kills","500 Maggot King kills","500 Duke Sucellus kills","500 Yama kills"],"p":"3rd age platebody","pr":66,"ev":["Fractured Archive launch","Gielinor Wars","Tile Race","Maggot King BOTW"]},
+    {"n":"chipsnsalsa1","xp":0,"ehp":0,"ehb":0,"b":[],"s":[],"bk":0,"rk":0,"c":0,"l":0,"n99":0,"ms":[]},
+    {"n":"Chr Mck","xp":1146900,"ehp":7.9,"ehb":0.3,"b":[["Brutus",71,107,151],["Calvarion",1,62,66],["Dagannoth Rex",1,83,88]],"s":[["Mining",876669],["Crafting",65520],["Ranged",54364]],"bk":74,"rk":0,"c":0,"l":3,"n99":0,"ms":[]},
+    {"n":"chrisimm","xp":95234724,"ehp":131.6,"ehb":281.6,"b":[["Phosani's Nightmare",1065,2,97],["Brutus",754,34,151],["Maggot King",452,35,119]],"s":[["Strength",24564698],["Ranged",19938970],["Hitpoints",19570513]],"bk":5172,"rk":136,"c":14,"l":40,"n99":1,"ms":["99 Sailing","1k Phosani's Nightmare kills","500 Brutus kills","500 Scurrius kills","100 The Fractured Archive kills","100 Doom of Mokhaiotl kills"],"p":"Nightmare staff","pr":80,"ev":["Fractured Archive launch","Gielinor Wars","Summer Bingo","Maggot King BOTW","Purp Walk","Winter Bingo"]},
+    {"n":"cladcoma","xp":58439380,"ehp":57.4,"ehb":192.4,"b":[["Brutus",3400,3,151],["Alchemical Hydra",634,9,67],["Araxxor",385,22,100]],"s":[["Strength",15804201],["Hitpoints",12478645],["Ranged",12294561]],"bk":7038,"rk":191,"c":40,"l":39,"n99":0,"ms":["1k Brutus kills","500 Yama kills","500 Vardorvis kills","500 Shellbane Gryphon kills","500m Overall Exp.","100m Hitpoints"],"p":"Radiant oathplate","pr":44,"ev":["CoX log race","Summer Bingo","Maggot King BOTW","Winter Bingo"]},
+    {"n":"ClumpyBite","xp":18396648,"ehp":45.4,"ehb":29.3,"b":[["The Royal Titans",373,7,105],["Lunar Chests",196,4,50],["Barrows Chests",145,7,123]],"s":[["Strength",2383365],["Hitpoints",2352134],["Fletching",1691897]],"bk":960,"rk":0,"c":20,"l":123,"n99":0,"ms":["100 Lunar Chests"]},
+    {"n":"ClumpyCrunch","xp":50734241,"ehp":119.5,"ehb":133.2,"b":[["Vardorvis",1221,12,116],["Yama",273,30,127],["Brutus",259,77,151]],"s":[["Strength",12313666],["Ranged",9554385],["Hitpoints",8439905]],"bk":3337,"rk":93,"c":0,"l":45,"n99":2,"ms":["99 Mining","99 Smithing","1k Yama kills","500 Venenatis kills","500 Nex kills","500 Chambers of Xeric kills"],"p":"Ultor vestige","pr":37,"ev":["Fractured Archive launch","Gielinor Wars","Summer Bingo","Maggot King BOTW","Winter Bingo"]},
+    {"n":"COD4X","xp":0,"ehp":0,"ehb":0,"b":[],"s":[],"bk":0,"rk":0,"c":0,"l":0,"n99":0,"ms":[]},
+    {"n":"Colt Dodge","xp":9875408,"ehp":21.6,"ehb":31.8,"b":[["Spindel",720,4,57],["Zulrah",53,90,138],["CoX: Challenge Mode",44,40,110]],"s":[["Strength",2387145],["Ranged",1664770],["Hitpoints",1661325]],"bk":847,"rk":44,"c":0,"l":8,"n99":9,"ms":["200m Overall Exp.","99 Cooking","99 Firemaking","99 Magic","99 Runecrafting","99 Slayer"]},
+    {"n":"Colt Ford","xp":148387061,"ehp":189.6,"ehb":380,"b":[["Phosani's Nightmare",517,15,97],["Maggot King",469,33,119],["Duke Sucellus",255,29,119]],"s":[["Strength",38593273],["Ranged",35378656],["Hitpoints",28504182]],"bk":4389,"rk":554,"c":288,"l":129,"n99":3,"ms":["99 Smithing","99 Firemaking","99 Woodcutting","1k Duke Sucellus kills","1k Spindel kills","1k K'ril Tsutsaroth kills"],"p":"Obligator","pr":43,"ev":["Fractured Archive launch"]},
+    {"n":"coolguy891","xp":0,"ehp":0,"ehb":0,"b":[],"s":[],"bk":0,"rk":0,"c":0,"l":0,"n99":0,"ms":[]},
+    {"n":"Cow Smoke","xp":55065599,"ehp":50.9,"ehb":135.8,"b":[["Maggot King",778,16,119],["The Fractured Archive",322,11,110],["Kraken",109,36,60]],"s":[["Strength",14886989],["Ranged",14776061],["Hitpoints",12594205]],"bk":1371,"rk":16,"c":0,"l":41,"n99":1,"ms":["99 Slayer","500 Maggot King kills","100 The Fractured Archive kills","50m Strength","10 Sol Heredit kills"],"p":"Ascension crossbows","pr":25,"ev":["Fractured Archive launch","CoX log race"]},
+    {"n":"Crakced","xp":61802210,"ehp":96.6,"ehb":147,"b":[["Doom of Mokhaiotl",418,8,89],["Vardorvis",313,39,116],["Phosani's Nightmare",271,25,97]],"s":[["Ranged",14876718],["Strength",13661412],["Hitpoints",12004766]],"bk":2613,"rk":74,"c":14,"l":44,"n99":2,"ms":["99 Farming","99 Herblore","1k Vardorvis kills","500 Phantom Muspah kills","500 Doom of Mokhaiotl kills","100 Chambers of Xeric (CM) kills"],"p":"Radiant oathplate complete","pr":47,"ev":["Fractured Archive launch","CoX log race","Gielinor Wars","Maggot King BOTW"]},
+    {"n":"D itt","xp":0,"ehp":0,"ehb":0,"b":[],"s":[],"bk":0,"rk":0,"c":0,"l":0,"n99":0,"ms":[]},
+    {"n":"dadcoma2","xp":0,"ehp":0,"ehb":0,"b":[],"s":[],"bk":0,"rk":0,"c":0,"l":0,"n99":0,"ms":[]},
+    {"n":"detnia f","xp":6398887,"ehp":5.9,"ehb":36.1,"b":[["Doom of Mokhaiotl",241,19,89],["Brutus",96,101,151],["Yama",55,79,127]],"s":[["Ranged",2081749],["Strength",1712300],["Hitpoints",1606447]],"bk":524,"rk":66,"c":0,"l":13,"n99":0,"ms":["100 Doom of Mokhaiotl kills"],"ev":["Purp Walk"]},
+    {"n":"dezmezz","xp":36347153,"ehp":52.8,"ehb":107.8,"b":[["Phosani's Nightmare",656,11,97],["Maggot King",312,51,119],["Yama",288,29,127]],"s":[["Strength",7862460],["Hitpoints",6983302],["Magic",6322529]],"bk":1675,"rk":13,"c":0,"l":33,"n99":1,"ms":["Maxed Overall","99 Sailing","1k Brutus kills","1k Araxxor kills","1k Vardorvis kills","500 Phosani's Nightmare kills"],"ev":["Fractured Archive launch"]},
+    {"n":"Ditty","xp":71622825,"ehp":91.7,"ehb":211.8,"b":[["Phosani's Nightmare",592,12,97],["Maggot King",423,37,119],["The Fractured Archive",414,5,110]],"s":[["Ranged",24451832],["Strength",14939468],["Hitpoints",14223458]],"bk":2193,"rk":1,"c":0,"l":33,"n99":1,"ms":["99 Firemaking","1k Phosani's Nightmare kills","100 The Fractured Archive kills"],"p":"Horn of Bran","pr":30,"ev":["Fractured Archive launch","Winter Bingo"]},
+    {"n":"Ditty7","xp":0,"ehp":0,"ehb":1.1,"b":[["Commander Zilyana",4,65,78],["Giant Mole",4,106,118],["Phantom Muspah",4,100,108]],"s":[],"bk":26,"rk":0,"c":0,"l":292,"n99":0,"ms":[]},
+    {"n":"djfowler","xp":27993338,"ehp":49.6,"ehb":63.7,"b":[["Brutus",529,48,151],["Vorkath",235,12,120],["Calvarion",225,7,66]],"s":[["Woodcutting",7991565],["Ranged",7721188],["Hitpoints",4584413]],"bk":1950,"rk":93,"c":2,"l":24,"n99":3,"ms":["99 Woodcutting","99 Slayer","99 Ranged","1k Alchemical Hydra kills","500 Brutus kills"],"p":"Infernal cape","pr":60,"ev":["Gielinor Wars","Summer Bingo","Purp Walk"]},
+    {"n":"dobnak","xp":58311873,"ehp":131.6,"ehb":157,"b":[["Brutus",500,50,151],["Thermonuclear Smoke Devil",272,9,62],["King Black Dragon",198,12,104]],"s":[["Strength",12029558],["Hitpoints",10217750],["Ranged",8972111]],"bk":2982,"rk":275,"c":117,"l":69,"n99":0,"ms":["Base 90 Stats","1k King Black Dragon kills","1k Collections Logged","1k Theatre of Blood kills","500 Brutus kills","100 Theatre of Blood (HM) kills"],"p":"Scythe of vitur","pr":100,"ev":["Fractured Archive launch","Gielinor Wars","Tile Race","Summer Bingo","Maggot King BOTW","Purp Walk","Winter Bingo"]},
+    {"n":"Doomnazz","xp":133664073,"ehp":361,"ehb":687.9,"b":[["Shellbane Gryphon",8628,1,106],["Thermonuclear Smoke Devil",4360,1,62],["Brutus",2578,7,151]],"s":[["Defence",49408518],["Magic",21893330],["Slayer",18946291]],"bk":32999,"rk":566,"c":647,"l":67,"n99":0,"ms":["10k Cerberus kills","5k Shellbane Gryphon kills","5k Kalphite Queen kills","5k Thermonuclear Smoke Devil kills","1k Mad Angel kills","1k Maggot King kills"],"p":"Obligator","pr":42,"ev":["Fractured Archive launch","CoX log race","Gielinor Wars","Tile Race","Summer Bingo","Maggot King BOTW","Winter Bingo"]},
+    {"n":"DPFractal","xp":75365779,"ehp":148,"ehb":79,"b":[["Maggot King",650,26,119],["Wintertodt",375,7,60],["Brutus",320,69,151]],"s":[["Ranged",10589987],["Firemaking",9786049],["Strength",8476132]],"bk":2663,"rk":59,"c":141,"l":107,"n99":4,"ms":["99 Firemaking","99 Woodcutting","99 Crafting","99 Fletching","500 Collections Logged","500 Maggot King kills"],"p":"Dizana's quiver - first","pr":22,"ev":["Fractured Archive launch"]},
+    {"n":"drswag14","xp":9908816,"ehp":65.6,"ehb":3.9,"b":[["Brutus",298,72,151],["Kraken",104,39,60],["Vorkath",43,71,120]],"s":[["Agility",6442559],["Defence",1223950],["Hitpoints",737877]],"bk":446,"rk":0,"c":3,"l":4,"n99":2,"ms":["99 Defence","99 Agility","500 Brutus kills"]},
+    {"n":"Dryvath","xp":127631038,"ehp":67.8,"ehb":318.1,"b":[["Maggot King",666,23,119],["Corporeal Beast",428,2,69],["Vardorvis",354,36,116]],"s":[["Ranged",30320250],["Hitpoints",27683023],["Strength",26222962]],"bk":3396,"rk":383,"c":63,"l":75,"n99":1,"ms":["99 Construction","1k Theatre of Blood kills","500 Maggot King kills","500 Corporeal Beast kills","100 The Fractured Archive kills","100 Brutus kills"],"ev":["Fractured Archive launch"]},
+    {"n":"duln","xp":29042958,"ehp":19.5,"ehb":111.1,"b":[["Phosani's Nightmare",290,23,97],["The Whisperer",243,21,86],["Maggot King",182,68,119]],"s":[["Ranged",8007131],["Strength",7602284],["Hitpoints",6850235]],"bk":1043,"rk":44,"c":0,"l":26,"n99":3,"ms":["Maxed Overall","99 Agility","99 Prayer","99 Sailing","1k Brutus kills","700 Collections Logged"],"p":"Obligator","pr":56,"ev":["Fractured Archive launch"]},
+    {"n":"Dylyn","xp":917133,"ehp":5.4,"ehb":0.6,"b":[["Araxxor",25,81,100]],"s":[["Mining",582414],["Strength",190681],["Hitpoints",66176]],"bk":25,"rk":0,"c":0,"l":3,"n99":0,"ms":[]},
+    {"n":"elnoir","xp":146299465,"ehp":323.9,"ehb":383.8,"b":[["Alchemical Hydra",4723,1,67],["Zulrah",1864,3,138],["Abyssal Sire",700,7,75]],"s":[["Ranged",40358265],["Hitpoints",25285152],["Strength",15610057]],"bk":12890,"rk":106,"c":232,"l":198,"n99":5,"ms":["200m Overall Exp.","99 Cooking","99 Farming","99 Defence","99 Slayer","99 Attack"],"p":"Hydra's claw","pr":116,"ev":["Summer Bingo","Maggot King BOTW","Purp Walk","Winter Bingo"]},
+    {"n":"ElyasCauthon","xp":81464934,"ehp":254.5,"ehb":209.4,"b":[["Dagannoth Supreme",752,1,90],["Dagannoth Prime",751,1,91],["Alchemical Hydra",743,6,67]],"s":[["Ranged",17610972],["Hitpoints",14341603],["Strength",9322638]],"bk":7333,"rk":136,"c":0,"l":77,"n99":7,"ms":["200m Overall Exp.","99 Slayer","99 Defence","99 Attack","99 Hitpoints","99 Strength"],"ev":["Summer Bingo"]},
+    {"n":"emo faze","xp":35299717,"ehp":132.1,"ehb":77.5,"b":[["Abyssal Sire",654,9,75],["Zulrah",328,20,138],["The Corrupted Gauntlet",252,14,132]],"s":[["Hitpoints",5552940],["Ranged",4685071],["Magic",3392760]],"bk":2024,"rk":13,"c":67,"l":74,"n99":3,"ms":["99 Ranged","99 Hitpoints","99 Strength","1k Brutus kills","500 Zulrah kills","500 Abyssal Sire kills"],"p":"Tumeken's shadow","pr":192},
+    {"n":"EMT","xp":67491148,"ehp":282.6,"ehb":87.2,"b":[["Abyssal Sire",643,10,75],["Zulrah",249,29,138],["The Corrupted Gauntlet",195,16,132]],"s":[["Ranged",15242756],["Hitpoints",11597044],["Strength",8356530]],"bk":2096,"rk":58,"c":115,"l":146,"n99":2,"ms":["99 Hitpoints","99 Ranged","500 Abyssal Sire kills","100m Overall Exp."]},
+    {"n":"epio","xp":93813088,"ehp":138.1,"ehb":298.4,"b":[["Scurrius",1278,2,94],["Phosani's Nightmare",667,10,97],["King Black Dragon",498,3,104]],"s":[["Strength",23552819],["Hitpoints",16910831],["Ranged",13938928]],"bk":6583,"rk":237,"c":132,"l":80,"n99":0,"ms":["1k Dagannoth Prime kills","1k Dagannoth Supreme kills","1k Dagannoth Rex kills","1k Araxxor kills","1k Yama kills","1k Collections Logged"],"p":"Scythe of vitur","pr":214,"ev":["Fractured Archive launch","Gielinor Wars","Tile Race","Summer Bingo","Maggot King BOTW","Winter Bingo"]},
+    {"n":"Excidium","xp":93711236,"ehp":351.4,"ehb":80,"b":[["Vardorvis",1216,13,116],["Sarachnis",226,25,123],["Shellbane Gryphon",200,31,106]],"s":[["Strength",12422141],["Hitpoints",9197236],["Runecrafting",7486987]],"bk":2779,"rk":22,"c":166,"l":73,"n99":8,"ms":["99 Runecrafting","99 Agility","99 Thieving","99 Construction","99 Sailing","99 Herblore"],"ev":["Maggot King BOTW","Winter Bingo"]},
+    {"n":"Failz Iron","xp":31169078,"ehp":85.3,"ehb":86.6,"b":[["Zulrah",616,11,138],["Alchemical Hydra",160,33,67],["The Fractured Archive",127,51,110]],"s":[["Sailing",7629235],["Ranged",6988103],["Hitpoints",4087561]],"bk":1349,"rk":52,"c":48,"l":41,"n99":5,"ms":["200m Overall Exp.","99 Attack","99 Ranged","99 Magic","99 Crafting","99 Defence"],"p":"Orion","pr":22,"ev":["Fractured Archive launch","CoX log race"]},
+    {"n":"Fearless Ram","xp":111813345,"ehp":285,"ehb":271.3,"b":[["Vardorvis",2102,3,116],["Artio",1104,3,41],["Calvarion",964,2,66]],"s":[["Strength",20991907],["Hitpoints",18049823],["Ranged",15465344]],"bk":8288,"rk":101,"c":94,"l":163,"n99":4,"ms":["99 Cooking","99 Defence","99 Attack","99 Slayer","1k K'ril Tsutsaroth kills","1k Vardorvis kills"],"p":"Hydra's claw","pr":89,"ev":["Summer Bingo"]},
+    {"n":"fidough","xp":59311064,"ehp":117.7,"ehb":136.8,"b":[["Zulrah",2170,2,138],["Brutus",1854,12,151],["Shellbane Gryphon",969,11,106]],"s":[["Strength",7783303],["Hitpoints",7187077],["Smithing",6963672]],"bk":7516,"rk":18,"c":195,"l":71,"n99":5,"ms":["Maxed Overall","99 Mining","99 Smithing","99 Herblore","99 Sailing","99 Agility"],"ev":["CoX log race"]},
+    {"n":"Flanc","xp":81367718,"ehp":119,"ehb":217.9,"b":[["Phantom Muspah",676,2,108],["Abyssal Sire",572,14,75],["Maggot King",391,43,119]],"s":[["Ranged",20953379],["Strength",16427491],["Hitpoints",14411446]],"bk":3138,"rk":79,"c":36,"l":66,"n99":2,"ms":["99 Farming","99 Construction","500 Collections Logged","500 Phantom Muspah kills","500 Abyssal Sire kills","100 The Fractured Archive kills"],"ev":["Fractured Archive launch"]},
+    {"n":"Frustrating","xp":124135234,"ehp":175.4,"ehb":245.6,"b":[["Maggot King",1982,2,119],["Mad Angel",888,3,131],["Brutus",806,33,151]],"s":[["Ranged",34801594],["Strength",29983895],["Hitpoints",23943574]],"bk":6352,"rk":49,"c":152,"l":67,"n99":1,"ms":["Maxed Overall","99 Sailing","1k The Leviathan kills","1k Collections Logged","1k Maggot King kills","500 Shellbane Gryphon kills"],"p":"Max total level (2376), last 99 Sailing","pr":50,"ev":["Fractured Archive launch","CoX log race","Tile Race","Maggot King BOTW"]},
+    {"n":"G ewish","xp":62616329,"ehp":120.9,"ehb":84.6,"b":[["Cerberus",509,15,71],["Zulrah",346,16,138],["Doom of Mokhaiotl",330,11,89]],"s":[["Hitpoints",11380076],["Ranged",8536268],["Magic",8062489]],"bk":2334,"rk":82,"c":26,"l":95,"n99":2,"ms":["99 Strength","99 Hitpoints","500 Cerberus kills","100 Doom of Mokhaiotl kills"],"p":"Infernal cape","pr":45},
+    {"n":"gim justinv2","xp":188512147,"ehp":399.9,"ehb":367.6,"b":[["Kraken",1305,2,60],["Alchemical Hydra",1225,4,67],["Vardorvis",924,17,116]],"s":[["Strength",31087841],["Ranged",27828290],["Hitpoints",25511638]],"bk":11813,"rk":59,"c":933,"l":344,"n99":6,"ms":["99 Fletching","99 Fishing","99 Herblore","99 Smithing","99 Mining","99 Cooking"],"p":"Dragon full helm","pr":60},
+    {"n":"GIM Luke BTW","xp":108694181,"ehp":128,"ehb":230.1,"b":[["Nex",810,2,85],["Vardorvis",622,22,116],["Phosani's Nightmare",393,17,97]],"s":[["Ranged",26289001],["Strength",20044393],["Hitpoints",18718121]],"bk":5508,"rk":156,"c":176,"l":99,"n99":0,"ms":["1k Zulrah kills","1k Vardorvis kills","700 Collections Logged","500 Corporeal Beast kills","500 Nex kills","500 Abyssal Sire kills"],"p":"Obligator","pr":31,"ev":["Fractured Archive launch","Gielinor Wars","Summer Bingo","Maggot King BOTW"]},
+    {"n":"GIM Mark BTW","xp":116510354,"ehp":87.1,"ehb":260,"b":[["Nex",1290,1,85],["Giant Mole",1177,3,118],["The Leviathan",669,11,91]],"s":[["Ranged",33378851],["Strength",22183801],["Hitpoints",21725258]],"bk":6361,"rk":169,"c":37,"l":91,"n99":1,"ms":["Maxed Overall","99 Sailing","1k Giant Mole kills","1k Nex kills","1k The Leviathan kills","500 Corporeal Beast kills"],"p":"Tumeken's shadow","pr":38,"ev":["Fractured Archive launch","Gielinor Wars","Summer Bingo","Maggot King BOTW"]},
+    {"n":"Gim Slybear","xp":108075279,"ehp":183.6,"ehb":259.4,"b":[["Kraken",961,4,60],["Araxxor",704,11,100],["The Corrupted Gauntlet",622,3,132]],"s":[["Hitpoints",18914224],["Ranged",17338753],["Strength",14504733]],"bk":6239,"rk":171,"c":0,"l":143,"n99":4,"ms":["99 Magic","99 Strength","99 Hitpoints","99 Ranged","500 Araxxor kills","500 Kraken kills"],"ev":["Gielinor Wars","Summer Bingo","Maggot King BOTW"]},
+    {"n":"GImpy Chris","xp":15005048,"ehp":13.9,"ehb":17.8,"b":[["The Corrupted Gauntlet",70,22,132],["Phantom Muspah",63,44,108],["Zulrah",48,95,138]],"s":[["Ranged",4324931],["Hitpoints",3276526],["Strength",2749715]],"bk":265,"rk":5,"c":0,"l":16,"n99":2,"ms":["99 Ranged","99 Hitpoints"],"p":"Infernal cape","pr":31},
+    {"n":"Gimpy Dec","xp":51917044,"ehp":43.4,"ehb":143.7,"b":[["The Fractured Archive",313,12,110],["Maggot King",296,52,119],["Mad Angel",202,17,131]],"s":[["Ranged",13701966],["Strength",11103170],["Hitpoints",10352570]],"bk":1848,"rk":58,"c":5,"l":40,"n99":2,"ms":["200m Overall Exp.","99 Defence","99 Attack","500 Vardorvis kills","100 The Fractured Archive kills"],"p":"Horn of Bran","pr":46,"ev":["Fractured Archive launch","Maggot King BOTW","Purp Walk"]},
+    {"n":"GM Gabe","xp":170288256,"ehp":411.4,"ehb":38.1,"b":[["Tempoross",1001,1,55],["Wintertodt",571,3,60],["Araxxor",145,48,100]],"s":[["Herblore",12378850],["Farming",12169970],["Crafting",12146806]],"bk":1942,"rk":83,"c":0,"l":113,"n99":8,"ms":["200m Overall Exp.","99 Thieving","99 Smithing","99 Fletching","99 Crafting","99 Farming"]},
+    {"n":"gohas","xp":53200522,"ehp":73.3,"ehb":170.8,"b":[["Duke Sucellus",890,10,119],["The Leviathan",576,14,91],["Maggot King",484,32,119]],"s":[["Ranged",14205922],["Strength",12357787],["Hitpoints",10721031]],"bk":3206,"rk":64,"c":20,"l":64,"n99":0,"ms":["1k The Leviathan kills","1k Duke Sucellus kills","100 Lunar Chests","100m Ranged","10 Sol Heredit kills","10 Mimic kills"],"ev":["Fractured Archive launch"]},
+    {"n":"Gravy Larry","xp":54614691,"ehp":118.8,"ehb":61.7,"b":[["Sarachnis",445,8,123],["Giant Mole",237,13,118],["Zalcano",181,9,78]],"s":[["Sailing",6050812],["Strength",5950775],["Hitpoints",4480277]],"bk":2338,"rk":23,"c":657,"l":115,"n99":3,"ms":["99 Fletching","99 Sailing","99 Defence","900 Collections Logged","500 Thermonuclear Smoke Devil kills","100 Lunar Chests"],"ev":["Gielinor Wars","Tile Race","Winter Bingo"]},
+    {"n":"Gurplelint","xp":14588258,"ehp":29.3,"ehb":37.5,"b":[["Brutus",591,44,151],["Maggot King",105,88,119],["Shellbane Gryphon",74,56,106]],"s":[["Hitpoints",3101845],["Magic",2514542],["Mining",2442868]],"bk":1046,"rk":58,"c":40,"l":27,"n99":0,"ms":["500 Brutus kills"],"ev":["Maggot King BOTW"]},
+    {"n":"h a l l a x","xp":25950163,"ehp":13.1,"ehb":72.5,"b":[["The Leviathan",322,19,91],["Maggot King",145,79,119],["The Fractured Archive",115,58,110]],"s":[["Ranged",12187147],["Hitpoints",6178891],["Strength",4505991]],"bk":1281,"rk":18,"c":1,"l":26,"n99":0,"ms":["200m Overall Exp.","500 Maggot King kills","500 Araxxor kills","500 Cerberus kills","500 Kraken kills","100 The Fractured Archive kills"]},
+    {"n":"hardstuck gp","xp":2222746,"ehp":7.9,"ehb":4.1,"b":[["Abyssal Sire",88,46,75],["Doom of Mokhaiotl",41,51,89],["Duke Sucellus",12,100,119]],"s":[["Ranged",753698],["Strength",549833],["Hitpoints",458448]],"bk":141,"rk":0,"c":0,"l":7,"n99":0,"ms":[]},
+    {"n":"Hemii","xp":590277,"ehp":0.9,"ehb":0.6,"b":[["The Fractured Archive",2,104,110]],"s":[["Smithing",138480],["Ranged",86436],["Thieving",80000]],"bk":2,"rk":0,"c":0,"l":3,"n99":0,"ms":["100 Brutus kills"]},
+    {"n":"hero698","xp":59906514,"ehp":146.6,"ehb":123.9,"b":[["Yama",733,6,127],["Abyssal Sire",694,8,75],["Alchemical Hydra",217,27,67]],"s":[["Ranged",14494736],["Hitpoints",11056633],["Strength",9360787]],"bk":2405,"rk":93,"c":171,"l":90,"n99":1,"ms":["99 Defence","500 Collections Logged","500 Abyssal Sire kills","500 Yama kills","100 Doom of Mokhaiotl kills","100 Brutus kills"],"p":"Oathplate legs","pr":38,"ev":["Fractured Archive launch","CoX log race","Tile Race","Maggot King BOTW"]},
+    {"n":"Hey hi","xp":60700654,"ehp":130.7,"ehb":89.5,"b":[["Brutus",814,32,151],["Maggot King",255,60,119],["Mad Angel",220,16,131]],"s":[["Strength",12984759],["Ranged",9170659],["Hitpoints",8920770]],"bk":1998,"rk":8,"c":28,"l":46,"n99":2,"ms":["99 Fishing","99 Sailing","500 Brutus kills","100 The Fractured Archive kills","100 Lunar Chests"],"ev":["Fractured Archive launch","Maggot King BOTW"]},
+    {"n":"Hillpup","xp":74072691,"ehp":170.8,"ehb":150.8,"b":[["Yama",802,4,127],["Scurrius",760,4,94],["Brutus",384,63,151]],"s":[["Woodcutting",16302202],["Hitpoints",10084109],["Strength",9155957]],"bk":4125,"rk":128,"c":215,"l":49,"n99":1,"ms":["Maxed Overall","99 Sailing","1k Giant Mole kills","500 K'ril Tsutsaroth kills","500 Yama kills","500 Scurrius kills"],"p":"Twisted bow","pr":79,"ev":["Maggot King BOTW","Winter Bingo"]},
+    {"n":"Himmingway","xp":15340127,"ehp":64.1,"ehb":28.6,"b":[["Araxxor",387,20,100],["Alchemical Hydra",251,24,67],["Yama",116,59,127]],"s":[["Farming",3470234],["Attack",2148239],["Hitpoints",1959360]],"bk":869,"rk":4,"c":0,"l":5,"n99":3,"ms":["99 Farming","99 Hitpoints","99 Ranged","500 Araxxor kills","500 Cerberus kills","50 Hespori kills"]},
+    {"n":"hot chokomo","xp":91835781,"ehp":262.3,"ehb":160.9,"b":[["Vardorvis",896,18,116],["Giant Mole",831,5,118],["Cerberus",667,13,71]],"s":[["Ranged",23575009],["Hitpoints",15952588],["Strength",12712378]],"bk":6528,"rk":19,"c":1015,"l":159,"n99":3,"ms":["99 Slayer","99 Defence","99 Fletching","Base 90 Stats","1k Dagannoth Rex kills","1k Vardorvis kills"],"p":"Infernal cape","pr":207,"ev":["Summer Bingo","Winter Bingo"]},
+    {"n":"hot guy jeff","xp":148906493,"ehp":389.7,"ehb":382.2,"b":[["Brutus",955,28,151],["Araxxor",729,10,100],["Kraken",613,9,60]],"s":[["Ranged",32189499],["Hitpoints",26553672],["Strength",15690260]],"bk":8152,"rk":387,"c":622,"l":285,"n99":8,"ms":["200m Overall Exp.","99 Magic","99 Defence","99 Thieving","99 Farming","99 Attack"],"p":"Tumeken's shadow","pr":145,"ev":["Fractured Archive launch","Gielinor Wars","Summer Bingo","Maggot King BOTW"]},
+    {"n":"How Ya Doing","xp":54135583,"ehp":34.5,"ehb":115.3,"b":[["Doom of Mokhaiotl",942,4,89],["Brutus",453,56,151],["The Corrupted Gauntlet",111,19,132]],"s":[["Ranged",23783980],["Hitpoints",12810948],["Strength",8645817]],"bk":2377,"rk":69,"c":3,"l":29,"n99":0,"ms":["500 Doom of Mokhaiotl kills","500 Alchemical Hydra kills","500 Phantom Muspah kills","100 Brutus kills","50m Ranged","50m Hitpoints"],"p":"Little nightmare","pr":28,"ev":["Summer Bingo","Winter Bingo"]},
+    {"n":"I can split","xp":33796464,"ehp":61.5,"ehb":67.6,"b":[["Brutus",737,37,151],["Kraken",238,24,60],["Maggot King",198,66,119]],"s":[["Ranged",6224500],["Strength",5789661],["Hitpoints",5683913]],"bk":1938,"rk":77,"c":36,"l":42,"n99":0,"ms":["1.2k Collections Logged","500 Phosani's Nightmare kills","500 Brutus kills"],"p":"Twisted bow","pr":30,"ev":["Fractured Archive launch","Gielinor Wars","Maggot King BOTW","Purp Walk"]},
+    {"n":"ifemixi","xp":95170533,"ehp":181.7,"ehb":258.9,"b":[["Spindel",1179,2,57],["Artio",713,7,41],["The Royal Titans",619,3,105]],"s":[["Ranged",19480927],["Strength",19347437],["Hitpoints",14863381]],"bk":4948,"rk":252,"c":128,"l":81,"n99":2,"ms":["99 Runecrafting","99 Sailing","Base 90 Stats","1k Spindel kills","1k Zulrah kills","900 Collections Logged"],"p":"Bludgeon spine - Abyssal bludgeon complete","pr":32,"ev":["Fractured Archive launch","Purp Walk"]},
+    {"n":"im tomriddle","xp":150201629,"ehp":380.4,"ehb":200.1,"b":[["Duke Sucellus",1609,3,119],["Yama",753,5,127],["Vardorvis",521,26,116]],"s":[["Hitpoints",22514419],["Ranged",21673395],["Strength",19538795]],"bk":4268,"rk":187,"c":54,"l":110,"n99":9,"ms":["Maxed Overall","99 Woodcutting","99 Fishing","99 Fletching","99 Runecrafting","99 Mining"],"p":"Max total level (2376)","pr":60,"ev":["Winter Bingo"]},
+    {"n":"imnotaburger","xp":40258890,"ehp":106,"ehb":5.2,"b":[["Chambers of Xeric",13,94,141],["Araxxor",11,90,100],["TzTok-Jad",3,13,49]],"s":[["Sailing",12040126],["Construction",9701444],["Crafting",3909090]],"bk":27,"rk":13,"c":0,"l":13,"n99":4,"ms":["99 Sailing","99 Crafting","99 Construction","99 Magic"]},
+    {"n":"iron arjen","xp":34972263,"ehp":115,"ehb":41.5,"b":[["Duke Sucellus",971,7,119],["Kraken",358,15,60],["Shellbane Gryphon",137,45,106]],"s":[["Attack",5331703],["Sailing",4927006],["Hitpoints",4381743]],"bk":1961,"rk":4,"c":323,"l":48,"n99":1,"ms":["Maxed Overall","99 Sailing","1k Duke Sucellus kills","50m Ranged","50m Strength","200 Clue Scrolls (Beginner)"],"p":"99 Sailing","pr":43,"ev":["Gielinor Wars"]},
+    {"n":"Iron Brake","xp":5561269,"ehp":14.2,"ehb":12.4,"b":[["Alchemical Hydra",191,31,67],["Araxxor",110,53,100],["Kraken",96,44,60]],"s":[["Ranged",1188516],["Hitpoints",722620],["Strength",711232]],"bk":479,"rk":0,"c":8,"l":12,"n99":0,"ms":[]},
+    {"n":"Iron Frisky","xp":75022482,"ehp":130.5,"ehb":134,"b":[["The Royal Titans",811,2,105],["Vardorvis",585,23,116],["Duke Sucellus",477,18,119]],"s":[["Strength",16518714],["Hitpoints",11934510],["Ranged",9307139]],"bk":4281,"rk":13,"c":125,"l":115,"n99":1,"ms":["Maxed Overall","99 Sailing","1k The Royal Titans kills","900 Collections Logged","500 Vardorvis kills","500 The Whisperer kills"],"p":"Soulreaper axe (last piece Eye of the duke)","pr":55,"ev":["Fractured Archive launch","Tile Race","Maggot King BOTW"]},
+    {"n":"Iron Hokie","xp":7122793,"ehp":24.8,"ehb":9.1,"b":[["Duke Sucellus",124,48,119],["The Leviathan",109,38,91],["The Whisperer",28,45,86]],"s":[["Sailing",3880895],["Ranged",842239],["Woodcutting",731481]],"bk":270,"rk":0,"c":0,"l":5,"n99":1,"ms":["99 Woodcutting","500 Duke Sucellus kills"],"ev":["Winter Bingo"]},
+    {"n":"iron nkellen","xp":147910790,"ehp":240.2,"ehb":468.7,"b":[["Duke Sucellus",2132,1,119],["Vardorvis",1917,5,116],["The Whisperer",1282,2,86]],"s":[["Strength",37009760],["Hitpoints",27777594],["Ranged",22001816]],"bk":10750,"rk":214,"c":50,"l":98,"n99":0,"ms":["1k The Whisperer kills","1k Duke Sucellus kills","1k Vardorvis kills","1k Brutus kills","1k Yama kills","500 Grotesque Guardians kills"],"p":"Obligator","pr":87},
+    {"n":"Iron VickD","xp":7991018,"ehp":22.9,"ehb":12.9,"b":[["Brutus",1065,22,151],["The Leviathan",109,38,91],["Vorkath",44,69,120]],"s":[["Ranged",1564442],["Woodcutting",1237639],["Hitpoints",1076120]],"bk":1318,"rk":1,"c":5,"l":8,"n99":2,"ms":["Maxed Overall","99 Agility","99 Runecrafting","1k Brutus kills"],"p":"Max total level (2376)","pr":54,"ev":["Winter Bingo"]},
+    {"n":"IronKoffee","xp":51966764,"ehp":192,"ehb":45.9,"b":[["Amoxliatl",334,6,96],["Sarachnis",226,25,123],["Shellbane Gryphon",152,41,106]],"s":[["Sailing",8770219],["Smithing",4957515],["Agility",4220924]],"bk":1605,"rk":18,"c":843,"l":104,"n99":6,"ms":["Maxed Overall","99 Agility","99 Hunter","99 Thieving","99 Smithing","99 Prayer"],"p":"Max total level (2376)","pr":104,"ev":["Winter Bingo"]},
+    {"n":"IronMordy","xp":10922495,"ehp":50.2,"ehb":20.8,"b":[["Vardorvis",112,58,116],["Sarachnis",100,58,123],["Calvarion",86,21,66]],"s":[["Woodcutting",1533721],["Strength",1492674],["Hitpoints",1036961]],"bk":632,"rk":33,"c":2,"l":22,"n99":0,"ms":["500 Sarachnis kills"]},
+    {"n":"IronRickay","xp":117989443,"ehp":149.8,"ehb":255,"b":[["Maggot King",727,21,119],["Commander Zilyana",426,7,78],["The Leviathan",425,16,91]],"s":[["Hitpoints",26444909],["Strength",22395410],["Ranged",22127354]],"bk":3066,"rk":409,"c":8,"l":38,"n99":0,"ms":["500 Maggot King kills","500 The Leviathan kills","500 Commander Zilyana kills","500 The Royal Titans kills","100 The Fractured Archive kills","100 Brutus kills"],"ev":["Fractured Archive launch"]},
+    {"n":"IronSquallly","xp":45914351,"ehp":97.4,"ehb":34.5,"b":[["Yama",292,27,127],["Vardorvis",212,46,116],["Shellbane Gryphon",168,37,106]],"s":[["Ranged",10500460],["Hitpoints",8156644],["Magic",6012927]],"bk":973,"rk":5,"c":127,"l":65,"n99":1,"ms":["99 Prayer","1k Artio kills","500 Araxxor kills","500 Thermonuclear Smoke Devil kills","500 Commander Zilyana kills","500 Abyssal Sire kills"],"p":"Tumeken's shadow","pr":128},
+    {"n":"Itz Kon","xp":93241209,"ehp":125.1,"ehb":284.2,"b":[["Kraken",905,5,60],["Thermonuclear Smoke Devil",269,11,62],["Theatre of Blood",209,6,104]],"s":[["Strength",22800030],["Hitpoints",16258623],["Ranged",13154303]],"bk":3726,"rk":586,"c":32,"l":77,"n99":3,"ms":["99 Prayer","99 Crafting","99 Smithing","1k Kraken kills","500 Nex kills","500 Chambers of Xeric kills"],"p":"Radiant oathplate unlocked","pr":77,"ev":["Fractured Archive launch","CoX log race","Gielinor Wars","Tile Race","Purp Walk","Winter Bingo"]},
+    {"n":"jadsune miku","xp":58835492,"ehp":67.7,"ehb":225.9,"b":[["Mad Angel",831,5,131],["The Leviathan",678,9,91],["Duke Sucellus",597,16,119]],"s":[["Strength",15732634],["Hitpoints",12295327],["Ranged",9694969]],"bk":5755,"rk":52,"c":105,"l":71,"n99":5,"ms":["99 Construction","99 Hunter","99 Prayer","99 Cooking","99 Herblore","1k The Leviathan kills"],"p":"Eldritch orb","pr":32,"ev":["Gielinor Wars","Tile Race","Summer Bingo","Maggot King BOTW"]},
+    {"n":"Jakarot","xp":78470131,"ehp":252.8,"ehb":33.9,"b":[["Vorkath",320,5,120],["Cerberus",224,29,71],["Duke Sucellus",197,34,119]],"s":[["Strength",10093709],["Construction",9811116],["Hitpoints",7954613]],"bk":1395,"rk":15,"c":18,"l":54,"n99":6,"ms":["99 Fishing","99 Hunter","99 Thieving","99 Mining","99 Construction","99 Sailing"],"p":"Dizana's quiver (Colosseum completed)","pr":70,"ev":["Summer Bingo","Winter Bingo"]},
+    {"n":"james945848","xp":59559305,"ehp":78,"ehb":109,"b":[["Vardorvis",2397,2,116],["Shellbane Gryphon",470,16,106],["Brutus",407,58,151]],"s":[["Strength",17879635],["Ranged",16692936],["Hitpoints",12108462]],"bk":5265,"rk":0,"c":202,"l":76,"n99":0,"ms":["1k Dagannoth Rex kills","1k Dagannoth Supreme kills","1k Vardorvis kills","500 Shellbane Gryphon kills","100 Brutus kills","50m Hitpoints"],"p":"Dizana's quiver (Colosseum completed)","pr":54},
+    {"n":"jbgorilla","xp":50381532,"ehp":3.4,"ehb":163.3,"b":[["Maggot King",803,14,119],["Phosani's Nightmare",294,22,97],["Vardorvis",286,41,116]],"s":[["Strength",17305621],["Ranged",13206845],["Hitpoints",12699475]],"bk":2507,"rk":49,"c":6,"l":20,"n99":0,"ms":["1k Vardorvis kills","500 Collections Logged","500 Phosani's Nightmare kills","500 Maggot King kills","500 Yama kills","100 The Fractured Archive kills"],"ev":["Fractured Archive launch","Maggot King BOTW"]},
+    {"n":"Je ss","xp":63119098,"ehp":28.1,"ehb":219.5,"b":[["Doom of Mokhaiotl",390,9,89],["Sarachnis",310,16,123],["Kraken",304,21,60]],"s":[["Ranged",19279575],["Strength",16586524],["Hitpoints",14677160]],"bk":3503,"rk":299,"c":0,"l":36,"n99":1,"ms":["Maxed Overall","99 Sailing","1k Theatre of Blood kills","1k Grotesque Guardians kills","1k Vorkath kills","500 Doom of Mokhaiotl kills"],"p":"Zorya's tome","pr":78,"ev":["Fractured Archive launch","Gielinor Wars","Maggot King BOTW","Winter Bingo"]},
+    {"n":"jibbuh","xp":154609248,"ehp":311.6,"ehb":375.6,"b":[["Duke Sucellus",1062,5,119],["General Graardor",542,3,74],["The Whisperer",408,14,86]],"s":[["Strength",30073626],["Hitpoints",26355011],["Ranged",24990152]],"bk":6609,"rk":508,"c":987,"l":307,"n99":3,"ms":["99 Cooking","99 Crafting","99 Farming","1k Duke Sucellus kills","900 Collections Logged","500 Commander Zilyana kills"]},
+    {"n":"jkl kalja","xp":69759531,"ehp":142.4,"ehb":174.7,"b":[["Giant Mole",5758,1,118],["Shellbane Gryphon",1092,10,106],["Amoxliatl",566,3,96]],"s":[["Sailing",14860568],["Hitpoints",11946602],["Strength",10078302]],"bk":10994,"rk":10,"c":0,"l":48,"n99":1,"ms":["Maxed Overall","99 Sailing","5k Giant Mole kills","1k Amoxliatl kills","1k Collections Logged","1k The Leviathan kills"],"p":"Baby mole","pr":27,"ev":["Summer Bingo","Maggot King BOTW","Purp Walk","Winter Bingo"]},
+    {"n":"Jo e y","xp":49736053,"ehp":104.5,"ehb":262.7,"b":[["Maggot King",1425,3,119],["The Fractured Archive",538,1,110],["Phosani's Nightmare",192,35,97]],"s":[["Ranged",28450196],["Woodcutting",5594666],["Magic",5283404]],"bk":2447,"rk":114,"c":0,"l":37,"n99":0,"ms":["1k Maggot King kills","900 Collections Logged","500 The Fractured Archive kills"],"ev":["Fractured Archive launch","Maggot King BOTW"]},
+    {"n":"jslashk","xp":63761607,"ehp":143.1,"ehb":313.3,"b":[["The Royal Titans",1952,1,105],["Duke Sucellus",1728,2,119],["Thermonuclear Smoke Devil",1624,3,62]],"s":[["Magic",15237132],["Sailing",12576528],["Attack",11826163]],"bk":10687,"rk":121,"c":632,"l":194,"n99":1,"ms":["200m Strength","Maxed Overall","99 Sailing","5k Thermonuclear Smoke Devil kills","1.2k Collections Logged","1k Duke Sucellus kills"],"p":"Imbued heart","pr":45,"ev":["Fractured Archive launch","CoX log race","Tile Race","Summer Bingo","Maggot King BOTW","Winter Bingo"]},
+    {"n":"kapistan","xp":38885562,"ehp":76.1,"ehb":83.9,"b":[["Vetion",153,2,41],["Scurrius",152,19,94],["Theatre of Blood",149,11,104]],"s":[["Strength",10769680],["Construction",8659859],["Sailing",5769229]],"bk":709,"rk":229,"c":0,"l":27,"n99":1,"ms":["99 Construction"],"ev":["Winter Bingo"]},
+    {"n":"Ken Dawgg","xp":175993526,"ehp":336.1,"ehb":428.4,"b":[["Araxxor",1571,4,100],["Shellbane Gryphon",1323,8,106],["Maggot King",934,10,119]],"s":[["Strength",41934194],["Ranged",34026721],["Hitpoints",30547129]],"bk":10318,"rk":304,"c":281,"l":121,"n99":7,"ms":["99 Fishing","99 Sailing","99 Firemaking","99 Fletching","99 Agility","99 Construction"],"p":"3rd age bow","pr":214,"ev":["Fractured Archive launch","Summer Bingo","Maggot King BOTW","Winter Bingo"]},
+    {"n":"Ken Dawggg","xp":9801373,"ehp":27.7,"ehb":19.2,"b":[["Doom of Mokhaiotl",288,15,89],["Yama",86,73,127],["Lunar Chests",1,45,50]],"s":[["Ranged",3580104],["Mining",2618453],["Hitpoints",1597375]],"bk":375,"rk":0,"c":0,"l":13,"n99":0,"ms":["100 Doom of Mokhaiotl kills"]},
+    {"n":"kero kero","xp":217046698,"ehp":354.5,"ehb":520.2,"b":[["Sarachnis",1392,2,123],["Phosani's Nightmare",832,6,97],["Maggot King",707,22,119]],"s":[["Strength",45516246],["Hitpoints",37546326],["Ranged",36198959]],"bk":9764,"rk":456,"c":898,"l":217,"n99":0,"ms":["1k Phosani's Nightmare kills","1k Thermonuclear Smoke Devil kills","1k Collections Logged","500 Corporeal Beast kills","500 The Royal Titans kills","500 Calvar'ion kills"],"p":"Smol heredit","pr":48,"ev":["Fractured Archive launch","CoX log race","Gielinor Wars","Tile Race","Summer Bingo","Maggot King BOTW","Purp Walk","Winter Bingo"]},
+    {"n":"Keunic uwu","xp":98257922,"ehp":281,"ehb":110.4,"b":[["Brutus",466,54,151],["Araxxor",418,19,100],["The Leviathan",298,21,91]],"s":[["Ranged",16965972],["Strength",10648562],["Hitpoints",9159485]],"bk":3104,"rk":125,"c":627,"l":299,"n99":13,"ms":["Maxed Overall","99 Herblore","99 Agility","99 Thieving","99 Smithing","99 Runecrafting"],"p":"Grandmaster combat achievements","pr":38,"ev":["Fractured Archive launch","Gielinor Wars","Summer Bingo","Maggot King BOTW","Purp Walk","Winter Bingo"]},
+    {"n":"King Egypt","xp":68019031,"ehp":245,"ehb":88.8,"b":[["Araxxor",910,6,100],["Commander Zilyana",618,5,78],["Vardorvis",360,34,116]],"s":[["Hitpoints",8691420],["Strength",8673452],["Ranged",8217398]],"bk":2949,"rk":6,"c":15,"l":105,"n99":3,"ms":["200m Overall Exp.","99 Defence","99 Slayer","99 Attack","1k Zulrah kills","500 Commander Zilyana kills"]},
+    {"n":"Kingdom Clan","xp":0,"ehp":0,"ehb":0,"b":[],"s":[],"bk":0,"rk":0,"c":0,"l":0,"n99":0,"ms":[]},
+    {"n":"koffee23","xp":0,"ehp":0,"ehb":0,"b":[],"s":[],"bk":0,"rk":0,"c":0,"l":0,"n99":0,"ms":[]},
+    {"n":"Kong Gun","xp":102305652,"ehp":261,"ehb":218.9,"b":[["Brutus",1435,15,151],["The Leviathan",1209,3,91],["Abyssal Sire",643,10,75]],"s":[["Ranged",20106919],["Hitpoints",13947238],["Sailing",10039198]],"bk":5619,"rk":239,"c":7,"l":81,"n99":7,"ms":["Maxed Overall","99 Agility","99 Smithing","99 Fishing","99 Hunter","99 Fletching"],"ev":["Fractured Archive launch","Gielinor Wars","Summer Bingo","Maggot King BOTW"]},
+    {"n":"kruppp","xp":40783644,"ehp":126,"ehb":42.9,"b":[["Kraken",275,23,60],["Alchemical Hydra",197,30,67],["Araxxor",188,41,100]],"s":[["Sailing",11860687],["Strength",3586605],["Hitpoints",3396734]],"bk":1479,"rk":45,"c":199,"l":135,"n99":1,"ms":["99 Sailing","500 Alchemical Hydra kills","100 Brutus kills"],"p":"3rd age longsword","pr":147,"ev":["Purp Walk"]},
+    {"n":"kspr","xp":23651922,"ehp":43.5,"ehb":80.2,"b":[["Duke Sucellus",734,12,119],["Brutus",730,38,151],["Alchemical Hydra",425,14,67]],"s":[["Strength",7969839],["Hitpoints",4379291],["Ranged",3505255]],"bk":3732,"rk":13,"c":9,"l":33,"n99":0,"ms":["1k Duke Sucellus kills","500 Vardorvis kills","500 Brutus kills","50m Strength","50m Ranged"],"p":"Dizana's quiver","pr":52,"ev":["Gielinor Wars","Summer Bingo","Winter Bingo"]},
+    {"n":"kuz cat","xp":87283049,"ehp":301.5,"ehb":143.1,"b":[["The Corrupted Gauntlet",329,10,132],["Zulrah",324,21,138],["Kraken",309,19,60]],"s":[["Ranged",20739971],["Hitpoints",13564335],["Farming",8066332]],"bk":3107,"rk":107,"c":103,"l":163,"n99":4,"ms":["99 Strength","99 Hitpoints","99 Ranged","99 Farming","200 The Corrupted Gauntlet kills","100 Doom of Mokhaiotl kills"],"p":"Avernic treads","pr":29,"ev":["CoX log race"]},
+    {"n":"L ewish","xp":98675875,"ehp":132.7,"ehb":300.7,"b":[["Brutus",1000,24,151],["Cerberus",689,12,71],["Sarachnis",501,5,123]],"s":[["Strength",21090318],["Ranged",18328791],["Hitpoints",17698582]],"bk":8284,"rk":226,"c":214,"l":62,"n99":1,"ms":["Maxed Overall","99 Sailing","1k The Whisperer kills","1k King Black Dragon kills","1k Brutus kills","1k Thermonuclear Smoke Devil kills"],"p":"Elder venator fang","pr":61,"ev":["Fractured Archive launch","Gielinor Wars","Tile Race","Summer Bingo","Purp Walk","Winter Bingo"]},
+    {"n":"Laza r","xp":40540231,"ehp":133.4,"ehb":42,"b":[["Artio",223,13,41],["Spindel",191,11,57],["Giant Mole",161,19,118]],"s":[["Ranged",7096958],["Hitpoints",5870514],["Strength",4296232]],"bk":1723,"rk":0,"c":27,"l":36,"n99":2,"ms":["99 Defence","99 Herblore","1k Alchemical Hydra kills","1k Spindel kills","500 Shellbane Gryphon kills"]},
+    {"n":"Leap Frog","xp":37452534,"ehp":146.1,"ehb":58.4,"b":[["Brutus",2219,11,151],["Scurrius",328,9,94],["Duke Sucellus",184,37,119]],"s":[["Sailing",12720920],["Runecrafting",7217837],["Strength",5354585]],"bk":3074,"rk":24,"c":0,"l":31,"n99":2,"ms":["Maxed Overall","99 Runecrafting","99 Sailing","1k Brutus kills"],"p":"Max total level (2376), last 99 Runecraft","pr":56,"ev":["Summer Bingo","Winter Bingo"]},
+    {"n":"lil speak","xp":97065999,"ehp":142.5,"ehb":186.9,"b":[["Brutus",929,30,151],["The Leviathan",795,5,91],["Abyssal Sire",464,17,75]],"s":[["Ranged",19088005],["Strength",17797044],["Hitpoints",14769494]],"bk":4855,"rk":220,"c":350,"l":204,"n99":2,"ms":["99 Woodcutting","99 Herblore","1k Araxxor kills","500 Collections Logged","500 Brutus kills","100 Theatre of Blood (HM) kills"],"ev":["Fractured Archive launch"]},
+    {"n":"Lilit h","xp":52785572,"ehp":292.9,"ehb":24.7,"b":[["The Royal Titans",308,10,105],["Calvarion",74,24,66],["Hespori",48,8,112]],"s":[["Farming",8736437],["Mining",5505960],["Ranged",5504650]],"bk":641,"rk":31,"c":2,"l":73,"n99":1,"ms":["99 Farming","500 The Royal Titans kills","50 Hespori kills"]},
+    {"n":"lounyaz","xp":0,"ehp":0,"ehb":0,"b":[],"s":[],"bk":0,"rk":0,"c":0,"l":0,"n99":0,"ms":[]},
+    {"n":"Loyel","xp":44474064,"ehp":84.6,"ehb":93.7,"b":[["Vardorvis",1103,15,116],["Dagannoth Supreme",150,15,90],["Dagannoth Prime",148,17,91]],"s":[["Ranged",11915710],["Hitpoints",8401121],["Strength",8381643]],"bk":2159,"rk":153,"c":5,"l":30,"n99":1,"ms":["99 Mining","1k Chambers of Xeric kills","1k Vardorvis kills","500 Collections Logged","500 Abyssal Sire kills","100 Tombs of Amascut (Expert Mode) kills"]},
+    {"n":"lron Paladin","xp":164504250,"ehp":413,"ehb":462.6,"b":[["Shellbane Gryphon",1240,9,106],["Giant Mole",989,4,118],["Maggot King",789,15,119]],"s":[["Strength",32703570],["Hitpoints",18516521],["Defence",16137206]],"bk":14072,"rk":241,"c":969,"l":82,"n99":1,"ms":["200m Hitpoints","200m Ranged","Maxed Overall","99 Sailing","1k Duke Sucellus kills","1k Zalcano kills"],"ev":["Fractured Archive launch","CoX log race","Gielinor Wars","Tile Race","Summer Bingo","Maggot King BOTW","Winter Bingo"]},
+    {"n":"lron Warrior","xp":47244259,"ehp":107.1,"ehb":64,"b":[["Callisto",296,3,58],["Vorkath",168,25,120],["Duke Sucellus",161,43,119]],"s":[["Ranged",12203417],["Hitpoints",7096725],["Strength",5692368]],"bk":1825,"rk":76,"c":4,"l":119,"n99":1,"ms":["Maxed Overall","99 Sailing","1.1k Collections Logged","1k Callisto kills","500 Nex kills","500m Overall Exp."],"ev":["CoX log race","Summer Bingo","Winter Bingo"]},
+    {"n":"lronbrothers","xp":4871772,"ehp":36.8,"ehb":0,"b":[["Tempoross",1,55,55]],"s":[["Fishing",3017136],["Mining",1427391],["Crafting",354904]],"bk":1,"rk":0,"c":0,"l":5,"n99":1,"ms":["99 Mining"]},
+    {"n":"maidensminge","xp":67203291,"ehp":86.6,"ehb":168.7,"b":[["Maggot King",892,12,119],["Phosani's Nightmare",231,29,97],["The Fractured Archive",195,28,110]],"s":[["Ranged",16718377],["Strength",15234440],["Hitpoints",14439885]],"bk":1727,"rk":148,"c":0,"l":44,"n99":7,"ms":["Maxed Overall","99 Runecrafting","99 Sailing","99 Prayer","99 Agility","99 Thieving"]},
+    {"n":"mandolorion","xp":76585085,"ehp":114.4,"ehb":221.5,"b":[["Abyssal Sire",1192,1,75],["Zulrah",801,6,138],["The Corrupted Gauntlet",605,4,132]],"s":[["Ranged",12682272],["Hitpoints",12578197],["Attack",9098012]],"bk":4307,"rk":171,"c":138,"l":174,"n99":5,"ms":["99 Attack","99 Ranged","99 Hitpoints","99 Strength","99 Farming","1k Abyssal Sire kills"]},
+    {"n":"Maszn","xp":167844788,"ehp":315,"ehb":285.2,"b":[["Brutus",2247,10,151],["Vardorvis",1929,4,116],["Giant Mole",1867,2,118]],"s":[["Strength",31036676],["Hitpoints",21546353],["Sailing",20324997]],"bk":11338,"rk":68,"c":65,"l":307,"n99":7,"ms":["99 Fishing","99 Fletching","99 Sailing","99 Firemaking","99 Mining","99 Herblore"],"ev":["Tile Race","Summer Bingo","Purp Walk"]},
+    {"n":"mdskllz","xp":1304392,"ehp":0.5,"ehb":5.9,"b":[["The Leviathan",37,58,91],["Phantom Muspah",18,79,108],["General Graardor",16,55,74]],"s":[["Ranged",496114],["Hitpoints",353340],["Magic",192217]],"bk":113,"rk":8,"c":0,"l":0,"n99":0,"ms":[],"ev":["Winter Bingo"]},
+    {"n":"miami price","xp":11389320,"ehp":13.9,"ehb":41.7,"b":[["Cerberus",129,48,71],["Vorkath",85,48,120],["The Hueycoatl",73,31,107]],"s":[["Hitpoints",2613341],["Ranged",2447285],["Strength",2164582]],"bk":569,"rk":78,"c":14,"l":12,"n99":3,"ms":["200m Overall Exp.","99 Magic","99 Defence","99 Slayer","500 Collections Logged","100 Hespori kills"],"p":"Dizana's quiver (Colosseum completed)","pr":48,"ev":["Purp Walk","Winter Bingo"]},
+    {"n":"MlTSU","xp":168254077,"ehp":164.7,"ehb":298.7,"b":[["Doom of Mokhaiotl",880,5,89],["Brutus",638,41,151],["Vardorvis",359,35,116]],"s":[["Ranged",36996296],["Hitpoints",35848929],["Strength",29718281]],"bk":5216,"rk":396,"c":1,"l":169,"n99":7,"ms":["200m Overall Exp.","99 Prayer","99 Defence","99 Magic","99 Attack","99 Ranged"],"ev":["Fractured Archive launch"]},
+    {"n":"Mudmur","xp":32895075,"ehp":64.6,"ehb":69,"b":[["Brutus",747,36,151],["The Fractured Archive",195,28,110],["Zulrah",121,57,138]],"s":[["Sailing",12927102],["Ranged",8337997],["Strength",5426412]],"bk":1285,"rk":9,"c":0,"l":37,"n99":1,"ms":["Maxed Overall","99 Sailing","1k Sarachnis kills","500 Brutus kills","100 The Fractured Archive kills"],"ev":["Fractured Archive launch","Maggot King BOTW"]},
+    {"n":"Murk Maker","xp":78187843,"ehp":126.8,"ehb":274.9,"b":[["Shellbane Gryphon",3856,2,106],["Brutus",3310,5,151],["Phosani's Nightmare",751,8,97]],"s":[["Strength",22204935],["Hitpoints",14247355],["Ranged",11127612]],"bk":11415,"rk":128,"c":252,"l":129,"n99":1,"ms":["Maxed Overall","99 Sailing","1.1k Collections Logged","1k Sarachnis kills","1k Barrows Chests","1k Brutus kills"],"p":"Soulreaper axe","pr":46,"ev":["Tile Race","Summer Bingo","Maggot King BOTW","Purp Walk","Winter Bingo"]},
+    {"n":"nathanxzy","xp":69014579,"ehp":71.4,"ehb":200,"b":[["Doom of Mokhaiotl",999,3,89],["Maggot King",589,28,119],["Phosani's Nightmare",266,26,97]],"s":[["Strength",19299766],["Ranged",16671122],["Hitpoints",14948218]],"bk":2350,"rk":89,"c":3,"l":45,"n99":0,"ms":["1k Doom of Mokhaiotl kills","500 Maggot King kills","100 Sol Heredit kills","100 The Fractured Archive kills","100m Strength","100m Hitpoints"]},
+    {"n":"Neospooned","xp":372445,"ehp":0.7,"ehb":0,"b":[],"s":[["Thieving",80000],["Herblore",75000],["Farming",75000]],"bk":0,"rk":0,"c":0,"l":0,"n99":0,"ms":[]},
+    {"n":"nkellen","xp":0,"ehp":0,"ehb":0,"b":[],"s":[],"bk":0,"rk":0,"c":0,"l":0,"n99":0,"ms":[]},
+    {"n":"NOTAMS","xp":32561588,"ehp":72,"ehb":80.2,"b":[["Vardorvis",291,40,116],["Yama",238,35,127],["Maggot King",156,77,119]],"s":[["Strength",7080207],["Ranged",5883943],["Hitpoints",5704788]],"bk":1075,"rk":30,"c":13,"l":47,"n99":0,"ms":["500 Yama kills","100 Tombs of Amascut (Expert Mode) kills","100 The Fractured Archive kills"]},
+    {"n":"nutellanjam","xp":0,"ehp":0,"ehb":0,"b":[],"s":[],"bk":0,"rk":0,"c":0,"l":0,"n99":0,"ms":[]},
+    {"n":"nyx avatar","xp":100544602,"ehp":137.2,"ehb":549.4,"b":[["Maggot King",2528,1,119],["Vardorvis",1317,10,116],["Duke Sucellus",907,9,119]],"s":[["Attack",33484193],["Ranged",17772763],["Magic",16683768]],"bk":9106,"rk":444,"c":281,"l":107,"n99":0,"ms":["200m Ranged","200m Hitpoints","1.1k Collections Logged","1k Phosani's Nightmare kills","1k Chambers of Xeric (CM) kills","1k Maggot King kills"],"p":"Ancestral robe top","pr":173,"ev":["Fractured Archive launch","CoX log race","Gielinor Wars","Summer Bingo","Maggot King BOTW"]},
+    {"n":"Oceansider","xp":258734407,"ehp":570.8,"ehb":261.8,"b":[["Wintertodt",1321,2,60],["Cerberus",997,4,71],["Duke Sucellus",823,11,119]],"s":[["Firemaking",34435403],["Woodcutting",24789616],["Farming",23047492]],"bk":10712,"rk":165,"c":379,"l":208,"n99":10,"ms":["99 Prayer","99 Defence","99 Fishing","99 Smithing","99 Construction","99 Slayer"],"ev":["Summer Bingo"]},
+    {"n":"old ghosty","xp":90656073,"ehp":145.5,"ehb":250.3,"b":[["Abyssal Sire",477,16,75],["Commander Zilyana",400,9,78],["Phantom Muspah",364,10,108]],"s":[["Ranged",23234915],["Strength",17989377],["Hitpoints",17501830]],"bk":4492,"rk":359,"c":99,"l":76,"n99":1,"ms":["99 Herblore","1k Commander Zilyana kills","1k Yama kills","700 Collections Logged","500 Phantom Muspah kills","500 Abyssal Sire kills"],"ev":["Tile Race"]},
+    {"n":"Olilywah","xp":5139548,"ehp":23.2,"ehb":10.2,"b":[["Brutus",957,27,151],["Cerberus",160,38,71],["Duke Sucellus",121,50,119]],"s":[["Runecrafting",1082130],["Attack",898279],["Hitpoints",644349]],"bk":1259,"rk":0,"c":11,"l":21,"n99":1,"ms":["99 Attack","500 Brutus kills"],"ev":["Summer Bingo"]},
+    {"n":"omegasad","xp":0,"ehp":0,"ehb":0,"b":[],"s":[],"bk":0,"rk":0,"c":0,"l":0,"n99":0,"ms":[]},
+    {"n":"Ooskabible","xp":27966846,"ehp":70.5,"ehb":99.9,"b":[["Brutus",374,66,151],["Shellbane Gryphon",369,20,106],["Cerberus",343,23,71]],"s":[["Hitpoints",5074846],["Ranged",4896588],["Strength",4089944]],"bk":3203,"rk":159,"c":78,"l":66,"n99":0,"ms":["500 Collections Logged","500 Cerberus kills","500 Abyssal Sire kills","500 Thermonuclear Smoke Devil kills","100 Chambers of Xeric kills","100 Brutus kills"],"p":"Twisted bow","pr":89,"ev":["CoX log race","Gielinor Wars"]},
+    {"n":"Openfront210","xp":123118674,"ehp":131.3,"ehb":564.1,"b":[["Theatre of Blood",626,1,104],["ToB: Hard Mode",587,1,41],["The Fractured Archive",259,19,110]],"s":[["Hitpoints",36107592],["Ranged",29556809],["Strength",13479048]],"bk":3327,"rk":1317,"c":6,"l":78,"n99":1,"ms":["200m Strength","99 Slayer","500 Yama kills","100 The Fractured Archive kills","10 Sol Heredit kills","10 TzKal-Zuk kills"],"ev":["Fractured Archive launch","Gielinor Wars","Tile Race","Summer Bingo","Maggot King BOTW"]},
+    {"n":"pahk","xp":15623467,"ehp":48.6,"ehb":22.2,"b":[["Vardorvis",365,33,116],["Scurrius",98,29,94],["Sarachnis",57,77,123]],"s":[["Mining",4816087],["Ranged",2769128],["Hitpoints",2303944]],"bk":708,"rk":12,"c":45,"l":16,"n99":1,"ms":["99 Slayer","500 Vardorvis kills","100 Hespori kills","100 Clue Scrolls (Elite)"],"p":"Infernal cape","pr":232,"ev":["Maggot King BOTW","Purp Walk","Winter Bingo"]},
+    {"n":"Papa Choko","xp":2095386,"ehp":4.6,"ehb":2.7,"b":[["Chambers of Xeric",4,121,141],["The Corrupted Gauntlet",4,86,132],["ToA: Expert",3,109,141]],"s":[["Attack",427472],["Hitpoints",372064],["Magic",247843]],"bk":11,"rk":7,"c":0,"l":2,"n99":0,"ms":[]},
+    {"n":"phat ygshc","xp":8824528,"ehp":13,"ehb":30.2,"b":[["Yama",109,64,127],["Araxxor",78,60,100],["Chambers of Xeric",73,30,141]],"s":[["Magic",2188683],["Hitpoints",1975130],["Strength",1891324]],"bk":312,"rk":75,"c":0,"l":17,"n99":0,"ms":["500 Chambers of Xeric kills"]},
+    {"n":"pinksaffron","xp":179653037,"ehp":230,"ehb":339.1,"b":[["Brutus",1088,19,151],["Maggot King",1004,8,119],["The Leviathan",748,8,91]],"s":[["Ranged",39777388],["Hitpoints",31487520],["Strength",28810116]],"bk":8185,"rk":316,"c":197,"l":167,"n99":6,"ms":["99 Crafting","99 Firemaking","99 Sailing","99 Prayer","99 Fletching","99 Construction"],"p":"Twisted bow + Olmlet","pr":125,"ev":["Fractured Archive launch","CoX log race","Gielinor Wars","Tile Race","Summer Bingo","Maggot King BOTW","Purp Walk","Winter Bingo"]},
+    {"n":"plattsby03","xp":119915706,"ehp":68.5,"ehb":362.1,"b":[["Maggot King",1296,5,119],["King Black Dragon",436,5,104],["Grotesque Guardians",409,6,90]],"s":[["Strength",31361187],["Hitpoints",27990162],["Ranged",27687947]],"bk":6236,"rk":582,"c":133,"l":125,"n99":0,"ms":["1k Maggot King kills","1k Collections Logged","1k Vorkath kills","1k King Black Dragon kills","500 Scurrius kills","500 Abyssal Sire kills"],"p":"Icthlarin's shroud (tier 3) - 1000 log slots","pr":37,"ev":["Fractured Archive launch","CoX log race","Gielinor Wars","Tile Race","Summer Bingo","Maggot King BOTW","Purp Walk","Winter Bingo"]},
+    {"n":"Pluses","xp":242536841,"ehp":665.1,"ehb":232.4,"b":[["Araxxor",4906,1,100],["CoX: Challenge Mode",172,5,110],["Alchemical Hydra",150,34,67]],"s":[["Strength",37816158],["Hitpoints",23249095],["Ranged",19463581]],"bk":6391,"rk":226,"c":0,"l":96,"n99":13,"ms":["200m Overall Exp.","99 Sailing","99 Crafting","99 Mining","99 Woodcutting","99 Firemaking"]},
+    {"n":"PrEP for Cox","xp":56999321,"ehp":241.1,"ehb":78.2,"b":[["Kraken",661,8,60],["Cerberus",297,27,71],["The Corrupted Gauntlet",288,11,132]],"s":[["Ranged",9130775],["Hitpoints",8216341],["Farming",6633271]],"bk":2236,"rk":29,"c":45,"l":58,"n99":4,"ms":["99 Farming","99 Strength","99 Ranged","99 Hitpoints","500 Kraken kills","500 Shellbane Gryphon kills"],"p":"Enhanced crystal weapon seed","pr":171},
+    {"n":"Pricington","xp":30172687,"ehp":122.2,"ehb":74.3,"b":[["Zulrah",191,43,138],["Yama",129,53,127],["Chambers of Xeric",108,19,141]],"s":[["Mining",7704234],["Ranged",3976521],["Hitpoints",3872911]],"bk":1110,"rk":168,"c":327,"l":109,"n99":1,"ms":["99 Defence","100 Chambers of Xeric kills","1k Clue Scrolls (All)"],"p":"Prince black dragon","pr":21,"ev":["Winter Bingo"]},
+    {"n":"protrax","xp":96243518,"ehp":37.2,"ehb":358.2,"b":[["The Leviathan",3277,1,91],["The Whisperer",467,11,86],["Araxxor",343,27,100]],"s":[["Ranged",37207921],["Hitpoints",22535228],["Strength",22454053]],"bk":6104,"rk":385,"c":0,"l":59,"n99":0,"ms":["1k The Leviathan kills","500 The Whisperer kills","100 The Fractured Archive kills","100 Theatre of Blood (HM) kills","100 Theatre of Blood kills","100 Brutus kills"],"p":"Radiant oathplate","pr":25,"ev":["Fractured Archive launch"]},
+    {"n":"Rakupenda","xp":276008775,"ehp":1507.7,"ehb":825.2,"b":[["Phosani's Nightmare",4262,1,97],["Mad Angel",3193,1,131],["The Hueycoatl",1365,1,107]],"s":[["Prayer",80374664],["Herblore",33038999],["Cooking",32143765]],"bk":16598,"rk":8,"c":878,"l":79,"n99":0,"ms":["200m Prayer","200m Herblore","200m Strength","1k Mad Angel kills","1k Phosani's Nightmare kills","1k The Hueycoatl kills"],"p":"Inquisitor's mace","pr":174,"ev":["Summer Bingo","Maggot King BOTW","Winter Bingo"]},
+    {"n":"Rams03","xp":20509011,"ehp":62.6,"ehb":20.2,"b":[["Duke Sucellus",264,27,119],["Vorkath",257,9,120],["Scurrius",84,32,94]],"s":[["Defence",5119383],["Hitpoints",3080104],["Fishing",2808759]],"bk":728,"rk":10,"c":106,"l":57,"n99":1,"ms":["99 Defence","500 Duke Sucellus kills"],"ev":["Gielinor Wars","Winter Bingo"]},
+    {"n":"retern","xp":63951194,"ehp":26.5,"ehb":177.7,"b":[["The Leviathan",1746,2,91],["Vardorvis",463,28,116],["Grotesque Guardians",333,8,90]],"s":[["Ranged",29492875],["Hitpoints",14526441],["Strength",11040476]],"bk":3783,"rk":9,"c":120,"l":70,"n99":1,"ms":["Maxed Overall","99 Sailing","1k The Leviathan kills","1k Vardorvis kills","500 Grotesque Guardians kills","500 Thermonuclear Smoke Devil kills"],"ev":["Fractured Archive launch"]},
+    {"n":"RRTz","xp":91562087,"ehp":216.6,"ehb":161.9,"b":[["Brutus",1582,14,151],["Shellbane Gryphon",231,27,106],["Sarachnis",209,29,123]],"s":[["Strength",15659657],["Hitpoints",12147686],["Ranged",11731724]],"bk":3973,"rk":254,"c":143,"l":159,"n99":10,"ms":["99 Hunter","99 Smithing","99 Mining","99 Farming","99 Herblore","99 Firemaking"],"ev":["CoX log race"]},
+    {"n":"Saaya","xp":3389356,"ehp":2.5,"ehb":9.1,"b":[["ToA: Expert",21,58,141],["CoX: Challenge Mode",6,82,110],["Skotizo",3,56,77]],"s":[["Ranged",1298041],["Hitpoints",831243],["Strength",466786]],"bk":30,"rk":27,"c":13,"l":8,"n99":0,"ms":[]},
+    {"n":"schmanzo","xp":26522043,"ehp":19.4,"ehb":58.9,"b":[["Zulrah",276,24,138],["Amoxliatl",150,13,96],["Cerberus",144,45,71]],"s":[["Ranged",8140247],["Hitpoints",4662054],["Strength",4368558]],"bk":1334,"rk":1,"c":23,"l":16,"n99":0,"ms":["100 The Fractured Archive kills"],"ev":["Fractured Archive launch","Maggot King BOTW","Winter Bingo"]},
+    {"n":"Scyluss","xp":153520358,"ehp":459.3,"ehb":23.9,"b":[["Tempoross",917,2,55],["Kraken",785,6,60],["Wintertodt",486,5,60]],"s":[["Hunter",11385724],["Firemaking",10826425],["Herblore",10391744]],"bk":2880,"rk":30,"c":98,"l":115,"n99":7,"ms":["200m Overall Exp.","99 Herblore","99 Hunter","99 Smithing","99 Crafting","99 Construction"]},
+    {"n":"sea nn","xp":11460512,"ehp":35.3,"ehb":22.8,"b":[["The Fractured Archive",61,77,110],["Yama",26,99,127],["Phosani's Nightmare",15,84,97]],"s":[["Sailing",4989602],["Ranged",3339448],["Hitpoints",1540645]],"bk":126,"rk":7,"c":0,"l":27,"n99":0,"ms":[],"p":"Fractured Archive first completion (team of 6, 28:15.00)","pr":49,"ev":["Fractured Archive launch"]},
+    {"n":"Sig Man","xp":143553106,"ehp":87.3,"ehb":299.8,"b":[["Brutus",1435,15,151],["Yama",1227,1,127],["Duke Sucellus",692,13,119]],"s":[["Strength",42313246],["Hitpoints",31967558],["Ranged",27877067]],"bk":7764,"rk":193,"c":326,"l":94,"n99":0,"ms":["1k Dagannoth Rex kills","1k Yama kills","1k Vorkath kills","1k Brutus kills","1k Duke Sucellus kills","1k Collections Logged"],"p":"Imbued heart","pr":270,"ev":["Fractured Archive launch","Gielinor Wars","Tile Race","Summer Bingo","Maggot King BOTW","Winter Bingo"]},
+    {"n":"SimpleJuice","xp":196359152,"ehp":408.3,"ehb":299.6,"b":[["Kraken",4091,1,60],["Araxxor",2276,2,100],["Shellbane Gryphon",2044,7,106]],"s":[["Hitpoints",33087398],["Strength",30051056],["Ranged",27983291]],"bk":13918,"rk":227,"c":752,"l":262,"n99":5,"ms":["Maxed Overall","99 Thieving","99 Woodcutting","99 Fletching","99 Agility","99 Hunter"],"p":"Lil' creator","pr":27,"ev":["Tile Race","Summer Bingo","Purp Walk"]},
+    {"n":"skateboardge","xp":205637387,"ehp":152.7,"ehb":508,"b":[["Vardorvis",1506,7,116],["Sarachnis",825,4,123],["Nex",806,3,85]],"s":[["Strength",60958135],["Ranged",41999980],["Hitpoints",41791282]],"bk":10678,"rk":470,"c":445,"l":156,"n99":1,"ms":["Maxed Overall","99 Sailing","1k Sarachnis kills","1k Abyssal Sire kills","1k Nex kills","900 Collections Logged"],"p":"Obligator","pr":56,"ev":["Fractured Archive launch","Gielinor Wars","Tile Race","Summer Bingo","Maggot King BOTW","Purp Walk"]},
+    {"n":"soggycrunch","xp":24679070,"ehp":78.5,"ehb":35.7,"b":[["Araxxor",368,25,100],["Vorkath",277,8,120],["Brutus",213,84,151]],"s":[["Woodcutting",4377741],["Fletching",4206327],["Fishing",3765163]],"bk":1325,"rk":14,"c":5,"l":26,"n99":2,"ms":["99 Ranged","99 Strength","100 Brutus kills"],"ev":["Gielinor Wars","Summer Bingo","Winter Bingo"]},
+    {"n":"Sotetsig","xp":4623283,"ehp":4.3,"ehb":1.4,"b":[["The Whisperer",10,59,86],["Vardorvis",8,97,116],["Duke Sucellus",3,110,119]],"s":[["Ranged",1656944],["Hitpoints",884930],["Attack",445164]],"bk":26,"rk":2,"c":0,"l":7,"n99":0,"ms":[]},
+    {"n":"Spoon LJ","xp":108286369,"ehp":144.2,"ehb":260.2,"b":[["Sarachnis",1874,1,123],["Doom of Mokhaiotl",1068,2,89],["The Leviathan",780,6,91]],"s":[["Ranged",26892407],["Hitpoints",18460856],["Strength",17954713]],"bk":7204,"rk":73,"c":30,"l":69,"n99":7,"ms":["Maxed Overall","99 Runecrafting","99 Sailing","99 Agility","99 Smithing","99 Construction"],"p":"Max total level (2376), last 99 Runecraft","pr":61,"ev":["Fractured Archive launch","Tile Race"]},
+    {"n":"st34kwtf","xp":58240043,"ehp":104.1,"ehb":121.9,"b":[["The Leviathan",529,15,91],["Brutus",287,73,151],["Vorkath",253,10,120]],"s":[["Ranged",11145904],["Hitpoints",7878783],["Strength",7741810]],"bk":3020,"rk":124,"c":43,"l":69,"n99":2,"ms":["99 Cooking","99 Prayer","1k Sarachnis kills","700 Collections Logged","500 The Leviathan kills","500 Theatre of Blood kills"],"ev":["Fractured Archive launch","Gielinor Wars","Tile Race","Summer Bingo","Purp Walk","Winter Bingo"]},
+    {"n":"STEAKWTF","xp":1605904,"ehp":23.3,"ehb":0,"b":[],"s":[["Agility",634843],["Farming",208033],["Magic",127625]],"bk":0,"rk":0,"c":0,"l":11,"n99":0,"ms":[]},
+    {"n":"Str8","xp":82375848,"ehp":139.7,"ehb":251.2,"b":[["Callisto",745,1,58],["Vardorvis",718,21,116],["Brutus",300,70,151]],"s":[["Ranged",18400643],["Strength",17988155],["Hitpoints",15759854]],"bk":3979,"rk":410,"c":105,"l":66,"n99":0,"ms":["1k Callisto kills","1k Giant Mole kills","1k Chambers of Xeric kills","500 Chambers of Xeric (CM) kills","100 The Fractured Archive kills","100 Brutus kills"],"p":"Radiant (Yama)","pr":56,"ev":["Fractured Archive launch","CoX log race","Maggot King BOTW","Purp Walk","Winter Bingo"]},
+    {"n":"strongbob90","xp":79204954,"ehp":132,"ehb":232.8,"b":[["Brutus",3466,2,151],["Thermonuclear Smoke Devil",1519,4,62],["K'ril Tsutsaroth",1188,2,80]],"s":[["Hitpoints",14390589],["Ranged",14102950],["Strength",7835944]],"bk":12617,"rk":109,"c":376,"l":125,"n99":4,"ms":["200m Overall Exp.","99 Defence","99 Attack","99 Strength","99 Slayer","1k Grotesque Guardians kills"],"p":"Hydra's claw","pr":29,"ev":["Maggot King BOTW","Winter Bingo"]},
+    {"n":"Tacious","xp":180311,"ehp":0.9,"ehb":0.2,"b":[["Brutus",20,125,151],["The Royal Titans",6,91,105]],"s":[["Sailing",67058],["Strength",43794],["Smithing",20200]],"bk":26,"rk":0,"c":0,"l":5,"n99":0,"ms":[]},
+    {"n":"TacoAboutMe","xp":58595413,"ehp":81.1,"ehb":153.7,"b":[["Brutus",2406,9,151],["Vardorvis",533,25,116],["Yama",474,15,127]],"s":[["Strength",11069513],["Hitpoints",10300549],["Ranged",9268685]],"bk":4803,"rk":148,"c":44,"l":69,"n99":4,"ms":["99 Hunter","99 Thieving","99 Smithing","99 Sailing","1k Brutus kills","500 Vardorvis kills"],"p":"Elder venator fang","pr":24,"ev":["Fractured Archive launch","CoX log race","Gielinor Wars","Maggot King BOTW"]},
+    {"n":"tanto","xp":10617953,"ehp":4.3,"ehb":38.2,"b":[["The Fractured Archive",128,49,110],["Vetion",43,18,41],["Chambers of Xeric",2,131,141]],"s":[["Ranged",5737475],["Hitpoints",2553100],["Strength",1910922]],"bk":173,"rk":2,"c":0,"l":2,"n99":0,"ms":["100 The Fractured Archive kills"]},
+    {"n":"tekiewekie","xp":210343202,"ehp":455.8,"ehb":351.4,"b":[["Brutus",4600,1,151],["Vardorvis",2654,1,116],["The Whisperer",1251,3,86]],"s":[["Strength",32038896],["Hitpoints",25225457],["Ranged",22768943]],"bk":12979,"rk":224,"c":422,"l":276,"n99":12,"ms":["Maxed Overall","99 Sailing","99 Mining","99 Runecrafting","99 Herblore","99 Smithing"],"p":"Colosseum completed (PB 35:23)","pr":108,"ev":["Gielinor Wars","Tile Race","Summer Bingo","Maggot King BOTW","Purp Walk","Winter Bingo"]},
+    {"n":"TheeManatee","xp":292470243,"ehp":1011.8,"ehb":414.9,"b":[["Commander Zilyana",1804,1,78],["Abyssal Sire",842,5,75],["Cerberus",782,7,71]],"s":[["Ranged",48396998],["Hitpoints",42962227],["Magic",28561149]],"bk":11552,"rk":387,"c":661,"l":375,"n99":12,"ms":["200m Overall Exp.","99 Mining","99 Defence","99 Attack","99 Herblore","99 Slayer"],"ev":["Gielinor Wars","Tile Race","Summer Bingo"]},
+    {"n":"TheManatee","xp":1181,"ehp":0,"ehb":0,"b":[],"s":[["Defence",291],["Hitpoints",260],["Attack",245]],"bk":0,"rk":0,"c":2,"l":0,"n99":0,"ms":[]},
+    {"n":"Thermal","xp":1755216,"ehp":1,"ehb":11.2,"b":[["Duke Sucellus",175,39,119],["Vorkath",110,39,120],["King Black Dragon",51,30,104]],"s":[["Strength",837808],["Hitpoints",427250],["Defence",142290]],"bk":383,"rk":6,"c":0,"l":6,"n99":0,"ms":[],"ev":["Summer Bingo"]},
+    {"n":"throat queen","xp":14475099,"ehp":20.4,"ehb":83.9,"b":[["Brutus",3349,4,151],["Shellbane Gryphon",556,14,106],["K'ril Tsutsaroth",504,5,80]],"s":[["Ranged",3944295],["Defence",2820108],["Attack",2494880]],"bk":6205,"rk":1,"c":83,"l":31,"n99":0,"ms":["200m Hitpoints","5k Thermonuclear Smoke Devil kills","1k Shellbane Gryphon kills","1k K'ril Tsutsaroth kills","1k Brutus kills","500 The Whisperer kills"],"p":"Wisp","pr":20},
+    {"n":"Thrunkul","xp":30105700,"ehp":34.6,"ehb":63.1,"b":[["Abyssal Sire",1048,2,75],["Maggot King",949,9,119],["Duke Sucellus",30,81,119]],"s":[["Strength",9156991],["Hitpoints",5905178],["Magic",3771924]],"bk":2129,"rk":25,"c":22,"l":25,"n99":1,"ms":["99 Cooking","1k Abyssal Sire kills","500 Maggot King kills","500 Kalphite Queen kills","100 Brutus kills","50m Strength"],"ev":["Maggot King BOTW"]},
+    {"n":"tick auditor","xp":8841616,"ehp":11.4,"ehb":19.9,"b":[["Brutus",505,49,151],["Maggot King",89,91,119],["Araxxor",57,69,100]],"s":[["Strength",2331478],["Ranged",2017587],["Hitpoints",1992073]],"bk":750,"rk":23,"c":0,"l":14,"n99":0,"ms":["500 Araxxor kills","500 Brutus kills","50m Ranged"],"ev":["Fractured Archive launch","Maggot King BOTW"]},
+    {"n":"tick burger","xp":145672620,"ehp":351.2,"ehb":457.6,"b":[["Vardorvis",1303,11,116],["Alchemical Hydra",1249,3,67],["Cerberus",1164,3,71]],"s":[["Ranged",31347677],["Hitpoints",26079826],["Strength",20788000]],"bk":9293,"rk":351,"c":71,"l":161,"n99":3,"ms":["200m Overall Exp.","99 Defence","99 Farming","99 Slayer","2k The Corrupted Gauntlet kills","1k Vardorvis kills"],"p":"Olmlet","pr":63,"ev":["Fractured Archive launch","CoX log race","Gielinor Wars","Tile Race","Summer Bingo","Maggot King BOTW"]},
+    {"n":"Tickla","xp":85741329,"ehp":118.9,"ehb":243.5,"b":[["Doom of Mokhaiotl",861,6,89],["Brutus",599,43,151],["The Fractured Archive",202,27,110]],"s":[["Ranged",29132035],["Hitpoints",16932714],["Strength",11208494]],"bk":3394,"rk":268,"c":786,"l":51,"n99":1,"ms":["99 Farming","500 Brutus kills","500 Calvar'ion kills","500 Doom of Mokhaiotl kills","100 The Fractured Archive kills","100 Tombs of Amascut kills"],"p":"Ranger boots","pr":89,"ev":["Fractured Archive launch","Gielinor Wars","Summer Bingo","Maggot King BOTW","Winter Bingo"]},
+    {"n":"tickmonald","xp":14940893,"ehp":11.3,"ehb":4,"b":[["King Black Dragon",75,23,104],["Chaos Fanatic",25,9,47],["Crazy Archaeologist",25,8,42]],"s":[["Attack",6278541],["Hitpoints",3103975],["Strength",2509286]],"bk":212,"rk":1,"c":0,"l":13,"n99":2,"ms":["99 Hitpoints","99 Strength"]},
+    {"n":"Ticks Late","xp":123666081,"ehp":375.8,"ehb":242.9,"b":[["Zulrah",745,7,138],["Cerberus",724,9,71],["Doom of Mokhaiotl",653,7,89]],"s":[["Ranged",24202789],["Hitpoints",18554713],["Strength",11760181]],"bk":5737,"rk":40,"c":177,"l":218,"n99":6,"ms":["200m Overall Exp.","99 Construction","99 Attack","99 Magic","99 Strength","99 Ranged"]},
+    {"n":"ticks lost","xp":512697,"ehp":0.2,"ehb":0.1,"b":[["Callisto",2,55,58],["Barrows Chests",1,106,123],["Dagannoth Rex",1,83,88]],"s":[["Magic",215474],["Ranged",134126],["Hitpoints",100743]],"bk":5,"rk":0,"c":0,"l":0,"n99":0,"ms":[]},
+    {"n":"Triple Dad","xp":64364523,"ehp":76.4,"ehb":127.4,"b":[["Duke Sucellus",1333,4,119],["Vardorvis",957,16,116],["The Leviathan",313,20,91]],"s":[["Ranged",11736328],["Hitpoints",11313353],["Strength",9404907]],"bk":4267,"rk":62,"c":52,"l":84,"n99":3,"ms":["200m Overall Exp.","99 Defence","99 Farming","99 Magic","1k Duke Sucellus kills","500 Vardorvis kills"],"p":"Lil' zik","pr":24},
+    {"n":"Try2Hard4You","xp":88499443,"ehp":464,"ehb":95.1,"b":[["Alchemical Hydra",1052,5,67],["The Corrupted Gauntlet",269,12,132],["Abyssal Sire",253,29,75]],"s":[["Smithing",8535293],["Prayer",8201098],["Runecrafting",7624352]],"bk":2307,"rk":17,"c":46,"l":70,"n99":11,"ms":["99 Runecrafting","99 Fishing","99 Smithing","99 Thieving","99 Prayer","99 Herblore"]},
+    {"n":"ty apricate","xp":73438569,"ehp":140.8,"ehb":128.9,"b":[["Vardorvis",1709,6,116],["Cerberus",692,11,71],["Araxxor",440,16,100]],"s":[["Strength",11408398],["Construction",10409571],["Hitpoints",9399650]],"bk":5657,"rk":2,"c":201,"l":137,"n99":2,"ms":["99 Woodcutting","99 Construction","1k Vorkath kills","1k Vardorvis kills","500 Collections Logged","500 Araxxor kills"],"ev":["Gielinor Wars","Summer Bingo","Maggot King BOTW","Winter Bingo"]},
+    {"n":"ty phon","xp":98319349,"ehp":167.7,"ehb":179.8,"b":[["Yama",833,3,127],["Maggot King",751,19,119],["Cerberus",424,17,71]],"s":[["Strength",21026867],["Hitpoints",18942203],["Ranged",12489485]],"bk":3963,"rk":121,"c":77,"l":86,"n99":4,"ms":["200m Overall Exp.","99 Farming","99 Attack","99 Defence","99 Magic","500 Collections Logged"],"p":"Infernal cape","pr":148},
+    {"n":"TyraelzMight","xp":45563974,"ehp":72.7,"ehb":47.1,"b":[["Wintertodt",189,9,60],["Brutus",155,89,151],["Cerberus",129,48,71]],"s":[["Ranged",8670060],["Sailing",8117456],["Hitpoints",5507374]],"bk":797,"rk":106,"c":13,"l":34,"n99":2,"ms":["99 Firemaking","99 Defence","500 Wintertodt kills","100 Brutus kills","100 Chambers of Xeric kills"]},
+    {"n":"Ugh I Dunno","xp":71015377,"ehp":113.6,"ehb":203.4,"b":[["Sarachnis",1020,3,123],["The Leviathan",672,10,91],["Abyssal Sire",423,20,75]],"s":[["Ranged",19272207],["Hitpoints",13953002],["Strength",10739667]],"bk":5166,"rk":160,"c":581,"l":200,"n99":1,"ms":["Maxed Overall","99 Sailing","1k Sarachnis kills","900 Collections Logged","500 The Leviathan kills","500 Vorkath kills"],"p":"Tumeken's shadow","pr":44,"ev":["Fractured Archive launch","CoX log race","Tile Race","Summer Bingo","Maggot King BOTW"]},
+    {"n":"Untalented","xp":69154741,"ehp":153.6,"ehb":70.6,"b":[["Yama",171,43,127],["Maggot King",163,76,119],["Sarachnis",156,39,123]],"s":[["Ranged",15895426],["Sailing",10841363],["Hitpoints",9410135]],"bk":923,"rk":80,"c":0,"l":46,"n99":0,"ms":["Base 90 Stats","700 Collections Logged","100m Strength","50m Magic"],"p":"Tumeken's shadow","pr":21,"ev":["Fractured Archive launch","Winter Bingo"]},
+    {"n":"Veli Iron","xp":0,"ehp":0,"ehb":0.7,"b":[["Sol Heredit",2,31,65]],"s":[],"bk":2,"rk":0,"c":0,"l":0,"n99":0,"ms":[]},
+    {"n":"Vilocon","xp":37819324,"ehp":141.5,"ehb":69.4,"b":[["General Graardor",227,10,74],["Phantom Muspah",185,17,108],["Chambers of Xeric",71,32,141]],"s":[["Ranged",4553268],["Hitpoints",4469195],["Strength",3542048]],"bk":724,"rk":166,"c":124,"l":96,"n99":4,"ms":["99 Herblore","99 Crafting","99 Cooking","99 Attack","700 Collections Logged","500 Phantom Muspah kills"],"ev":["CoX log race"]},
+    {"n":"vlceroy","xp":28919219,"ehp":19.1,"ehb":99.2,"b":[["Theatre of Blood",262,4,104],["Brutus",184,87,151],["Maggot King",170,73,119]],"s":[["Strength",10464870],["Hitpoints",6620630],["Ranged",4342980]],"bk":672,"rk":289,"c":3,"l":20,"n99":0,"ms":["100 Theatre of Blood kills","100 Brutus kills","50m Hitpoints"],"ev":["Maggot King BOTW","Purp Walk"]},
+    {"n":"vt6","xp":11375792,"ehp":38.9,"ehb":0.2,"b":[["Yama",4,118,127]],"s":[["Sailing",8957750],["Magic",1227854],["Hitpoints",755926]],"bk":4,"rk":0,"c":0,"l":4,"n99":1,"ms":["Maxed Overall","99 Sailing"]},
+    {"n":"wa yne","xp":12865481,"ehp":11.3,"ehb":40.9,"b":[["Phantom Muspah",839,1,108],["Araxxor",375,23,100],["The Hueycoatl",30,62,107]],"s":[["Ranged",7002691],["Hitpoints",3020659],["Magic",1227465]],"bk":1271,"rk":5,"c":71,"l":22,"n99":0,"ms":["700 Collections Logged"]},
+    {"n":"WaifuAss","xp":109655625,"ehp":201.8,"ehb":38,"b":[["Brutus",1010,23,151],["King Black Dragon",110,18,104],["Wintertodt",108,18,60]],"s":[["Prayer",11076445],["Hitpoints",10814034],["Cooking",8904301]],"bk":2034,"rk":56,"c":261,"l":211,"n99":9,"ms":["200m Overall Exp.","99 Cooking","99 Magic","99 Construction","99 Prayer","99 Ranged"],"ev":["Summer Bingo","Purp Walk"]},
+    {"n":"why live tbh","xp":36544214,"ehp":23.4,"ehb":98.5,"b":[["Scurrius",435,5,94],["Zulrah",234,34,138],["Brutus",200,85,151]],"s":[["Strength",13578862],["Hitpoints",8157326],["Ranged",4912357]],"bk":2177,"rk":147,"c":2,"l":28,"n99":0,"ms":["1k Zulrah kills","500 Scurrius kills","100 Brutus kills"],"p":"Solo Theatre of Blood, 0 deaths","pr":112,"ev":["Fractured Archive launch","Gielinor Wars","Tile Race","Summer Bingo","Winter Bingo"]},
+    {"n":"wooonka","xp":15713080,"ehp":19.5,"ehb":41,"b":[["The Fractured Archive",143,40,110],["The Royal Titans",8,89,105]],"s":[["Ranged",5824560],["Hitpoints",3087211],["Strength",3012498]],"bk":151,"rk":0,"c":0,"l":10,"n99":0,"ms":["100 The Fractured Archive kills"],"ev":["Fractured Archive launch"]},
+    {"n":"XM1014","xp":77336479,"ehp":297,"ehb":99.9,"b":[["Zulrah",625,10,138],["Alchemical Hydra",596,11,67],["Abyssal Sire",311,26,75]],"s":[["Sailing",13019190],["Cooking",8916430],["Strength",8500411]],"bk":2744,"rk":97,"c":168,"l":140,"n99":5,"ms":["200m Overall Exp.","99 Farming","99 Magic","99 Woodcutting","99 Sailing","99 Cooking"],"p":"Hydra's claw","pr":28,"ev":["Maggot King BOTW"]},
+    {"n":"xNaturalIcex","xp":21770508,"ehp":38.4,"ehb":68.7,"b":[["Artio",1504,2,41],["Brutus",954,29,151],["Sarachnis",401,11,123]],"s":[["Sailing",4660058],["Hitpoints",3662376],["Magic",3528174]],"bk":4607,"rk":3,"c":192,"l":50,"n99":0,"ms":["Maxed Overall","1k Artio kills","500 Sarachnis kills","500 Brutus kills","500 Alchemical Hydra kills","500 Clue Scrolls (All)"]},
+    {"n":"yoyorinkles","xp":74012321,"ehp":163.6,"ehb":167.7,"b":[["Brutus",583,45,151],["Yama",462,17,127],["Kraken",419,13,60]],"s":[["Strength",11403799],["Hitpoints",11363628],["Ranged",10903350]],"bk":3866,"rk":171,"c":56,"l":114,"n99":2,"ms":["200m Overall Exp.","99 Woodcutting","99 Slayer","500 Brutus kills","500 Alchemical Hydra kills","500 Thermonuclear Smoke Devil kills"],"p":"Yami","pr":34,"ev":["Summer Bingo","Winter Bingo"]},
+    {"n":"Yuki Chiba","xp":505235921,"ehp":397.8,"ehb":1178.9,"b":[["Wintertodt",3560,1,60],["The Whisperer",3161,1,86],["Zulrah",2534,1,138]],"s":[["Farming",113605683],["Firemaking",85010702],["Ranged",77162762]],"bk":24808,"rk":940,"c":347,"l":107,"n99":0,"ms":["200m Hitpoints","200m Ranged","200m Strength","5k Cerberus kills","1k Vorkath kills","1k The Corrupted Gauntlet kills"]},
+    {"n":"yum eggs","xp":50746810,"ehp":81.1,"ehb":116.8,"b":[["Commander Zilyana",543,6,78],["Yama",483,13,127],["Brutus",389,62,151]],"s":[["Strength",11805068],["Hitpoints",7797709],["Ranged",7148786]],"bk":2943,"rk":121,"c":29,"l":52,"n99":3,"ms":["200m Overall Exp.","99 Farming","99 Defence","99 Slayer","1k Yama kills","500 Commander Zilyana kills"],"p":"Infernal cape","pr":74,"ev":["Gielinor Wars","Summer Bingo"]},
+    {"n":"Yunki","xp":43360194,"ehp":103,"ehb":143.9,"b":[["Calvarion",3189,1,66],["Vardorvis",784,19,116],["Commander Zilyana",421,8,78]],"s":[["Strength",12851576],["Hitpoints",7043555],["Ranged",5742757]],"bk":5893,"rk":26,"c":3,"l":52,"n99":1,"ms":["99 Herblore","1k Calvar'ion kills","1k Vardorvis kills","500 Dagannoth Rex kills","500 Phantom Muspah kills","500 Commander Zilyana kills"],"p":"Ultor vestige","pr":37,"ev":["Maggot King BOTW"]},
+    {"n":"yuzugreentea","xp":128509125,"ehp":118.7,"ehb":325.8,"b":[["Brutus",2484,8,151],["Scurrius",2042,1,94],["Maggot King",749,20,119]],"s":[["Strength",31847665],["Ranged",30898471],["Hitpoints",28519036]],"bk":8557,"rk":49,"c":405,"l":99,"n99":0,"ms":["1.1k Collections Logged","1k Giant Mole kills","1k Scurrius kills","1k Brutus kills","500 Maggot King kills","500 The Leviathan kills"],"p":"Spectral sigil","pr":84,"ev":["Fractured Archive launch","Gielinor Wars","Maggot King BOTW"]},
+    {"n":"zedes2","xp":92116852,"ehp":62.1,"ehb":133.5,"b":[["Abyssal Sire",347,23,75],["Nex",305,5,85],["King Black Dragon",239,11,104]],"s":[["Strength",25482439],["Hitpoints",22157509],["Defence",11629110]],"bk":2570,"rk":232,"c":142,"l":77,"n99":0,"ms":["500 Collections Logged","500 King Black Dragon kills","50m Hitpoints","50m Strength"],"ev":["Gielinor Wars","Summer Bingo","Purp Walk","Winter Bingo"]},
+    {"n":"Ziti Sauce","xp":182284759,"ehp":315.3,"ehb":584.6,"b":[["Shellbane Gryphon",2553,5,106],["Thermonuclear Smoke Devil",2155,2,62],["Brutus",1777,13,151]],"s":[["Strength",38178167],["Hitpoints",34022887],["Ranged",32966454]],"bk":16570,"rk":330,"c":1388,"l":151,"n99":0,"ms":["200m Hitpoints","200m Strength","5k Thermonuclear Smoke Devil kills","1k Barrows Chests","1k Doom of Mokhaiotl kills","1k Shellbane Gryphon kills"],"p":"Spectral sigil","pr":84,"ev":["Fractured Archive launch","Summer Bingo","Maggot King BOTW","Winter Bingo"]},
+    {"n":"Zuppo","xp":117770124,"ehp":199.7,"ehb":299.3,"b":[["Vardorvis",1321,9,116],["Yama",613,9,127],["Duke Sucellus",598,15,119]],"s":[["Strength",27790141],["Hitpoints",22214778],["Ranged",15305801]],"bk":7083,"rk":159,"c":494,"l":145,"n99":1,"ms":["Maxed Overall","99 Sailing","1.1k Collections Logged","1k Yama kills","1k Vardorvis kills","500 Zalcano kills"],"p":"Obligator","pr":30,"ev":["Fractured Archive launch","CoX log race","Tile Race","Summer Bingo","Maggot King BOTW"]}
+  ],
+  bossAward: ["Shellbane Gryphon","Doomnazz",8628],
+  /*END GEN*/
   numbers: [
     [214, "Members"], ["15.2B", "XP gained"], ["34,650", "Hours bossed (EHB)"], ["31,177", "Hours skilled (EHP)"],
     ["16,873", "New collection log slots"], ["29,861", "Clues completed"], ["4,103", "Posts in the drops channel"], ["33,741", "Reactions on those posts"],
-    [35, "Accounts maxed"], [458, "99s reached"], [16, "Skills taken to 200M XP"], [21, "Accounts past 500M XP"]
+    [35, "Accounts maxed"], [450, "99s reached"], [16, "Skills taken to 200M XP"], [21, "Accounts past 500M XP"]
   ],
   moments: [
     {r: 270, d: "22 May", who: "Sig Man", what: "Imbued heart", how: "The most reacted post of the year", img: "1507372489104429106.jpg"},
@@ -356,27 +857,28 @@ const DATA = {
     ["Obligator", "Zuppo", "21 Nov", null, "1573816671976554548.jpg", "", "obl"],
     ["Tumeken's shadow", "Untalented", "24 Jan", 1006302588, "1465916243436503101.jpg", ""]
   ],
+  // Each month: [month, posts, 99s, maxed accounts, top posts by reactions [what, reactions]].
+  // 99s and maxes are WOM achievements; top posts are the month's most-reacted game posts.
   months: [
-    ["Jan", 401, ["Pahk's Infernal cape opens the year", "Bluexy pulls a 3rd age druidic staff from a Mimic", "Sig Man received the Blorva kit", "Ten members max, the most of any month", "Winter Bingo: Golden Goopers win"]],
-    ["Feb", 372, ["kruppp's 3rd age longsword, 1.78B, the year's biggest drop", "skateboardge's Scythe of vitur", "Purp Walk"]],
-    ["Mar", 373, ["Hot Chokomo's Infernal cape", "IronKoffee maxes and gets an Infernal cape in the same month", "c ollapse finishes the Moons of Peril log"]],
-    ["Apr", 183, ["Doom of Mokhaiotl logs start getting finished", "iron nkellen's Tumeken's shadow", "Sig Man's Olmlet"]],
-    ["May", 184, ["Sig Man's Imbued heart, the most reacted post of the year", "z onked's Twisted bow two days later", "Radiant oathplate for Motionism and PinkSaffron"]],
-    ["Jun", 338, ["Ken Dawgg's 3rd age bow", "Dobnak's Scythe of vitur", "Maggot King Boss of the Week"]],
-    ["Jul", 357, ["Four Colosseum quivers in two weeks", "Epio's Scythe of vitur", "Summer Bingo: Wet Arm blacks out the board"]],
-    ["Aug", 325, ["Two Twisted bows on the same day: Alex Edler and A5OX", "Frustrating maxes with Sailing as the last 99", "Tile race"]],
-    ["Sep", 491, ["5 September: three Twisted bows and a Tumeken's shadow in one day", "c ollapse's Tumeken's shadow (236 reactions)", "Rakupenda's Dom, pet 68 of 71", "Gielinor Wars"]],
-    ["Oct", 598, ["c ollapse's two Twisted bows, 40 minutes apart", "Four Radiant oathplates", "The Fractured Archive launches on the 20th"]],
-    ["Nov", 481, ["The Obligator flood", "Orion pets for L ewish, AJ 0, PinkSaffron and Ziti Sauce", "c ollapse completes the Tombs of Amascut log"]]
+    ["Jan", 401, 50, 10, [["Pahk's Infernal cape", 232], ["Sig Man's Blorva kit", 196], ["Bluexy's 3rd age druidic staff", 93]]],
+    ["Feb", 372, 46, 4, [["nkellen's Infernal cape", 168], ["kruppp's 3rd age longsword", 147], ["Buanuh's Elder maul", 129]]],
+    ["Mar", 373, 26, 4, [["Hot Chokomo's Infernal cape", 207], ["Iron Paladin's dusk mystic robe bottom", 163], ["IronKoffee maxes", 104]]],
+    ["Apr", 183, 49, 4, [["c ollapse's Dragon warhammer", 89], ["c ollapse's Enhanced crystal weapon seed", 81], ["Tickla's Tumeken's guardian", 65]]],
+    ["May", 184, 26, 1, [["Sig Man's Imbued heart", 270], ["z onked's Twisted bow", 252], ["PrEP for Cox's Enhanced crystal weapon seed", 171]]],
+    ["Jun", 338, 44, 2, [["Ken Dawgg's 3rd age bow", 214], ["Nyx Avatar's Ancestral robe top", 173], ["tekiewekie completes the Colosseum", 108]]],
+    ["Jul", 357, 48, 4, [["Iron Warrior's Dizana's quiver", 238], ["Epio's Scythe of vitur", 214], ["emo faze's Tumeken's shadow", 192]]],
+    ["Aug", 325, 60, 2, [["A5OX's Twisted bow", 191], ["TY-PHON's Infernal cape", 148], ["Epio's Twisted bow", 120]]],
+    ["Sep", 491, 46, 2, [["c ollapse's Tumeken's shadow", 236], ["PinkSaffron's Twisted bow and Olmlet", 125], ["black saffy's Tumeken's shadow", 124]]],
+    ["Oct", 598, 30, 1, [["c ollapse's back-to-back Twisted bows", 164], ["Bwanuh's Obligator", 148], ["Epio's Obligator", 102]]],
+    ["Nov", 481, 25, 1, [["iron nkellen's Obligator", 87], ["CheezGG's 3rd age platebody", 66], ["c ollapse's Tumeken's shadow", 61]]]
   ],
   archive: [["15.6k", "Clan Archive kills"], [212, "In the launch competition"], [23, "Obligators"], [7, "Horns of Bran"], [7, "Ascension crossbows"], [7, "Orion pets"]],
   walls: [
-    {t: "Infernal capes", names: ["Pahk", "Yum eggs", "Sol63", "Gimpy Chris", "Hot Chokomo", "IronKoffee", "VICEROY", "djfowler", "Jakarot", "meowga7", "TY-PHON", "G ewish", "Ugh I Dunno"]},
+    {t: "Infernal capes", names: ["Pahk", "Yum eggs", "nkellen", "Gimpy Chris", "Hot Chokomo", "IronKoffee", "VICEROY", "djfowler", "Jakarot", "meowga7", "TY-PHON", "G ewish", "Ugh I Dunno"]},
     {t: "Colosseum quivers", names: ["Miami Price", "Hot Chokomo", "Not Kappy", "meowga7", "Jakarot", "James945848", "AJ0ng", "Iron Warrior", "kspr", "How ya doing", "DPFractal"]},
     {t: "Radiant oathplate", names: ["Str8", "Motionism", "PinkSaffron", "Crakced", "Itz Kon", "Epio", "ProTrax", "hero698", "Sig Man", "cladcoma", "dezmezz"]},
     {t: "Maxed this year", names: ["skateboardge", "Zuppo", "Iron Frisky", "lron Paladin", "Je ss", "Ugh I Dunno", "L ewish", "lron Warrior", "Hillpup", "xNaturalIcex", "fidough", "vt6", "SimpleJuice", "iron arjen", "jslashk", "Iron VickD", "Murk Maker", "IronKoffee", "maidensminge", "duln", "GIM Mark BTW", "dezmezz", "retern", "im tomriddle", "AJ O", "jkl kalja", "bitmann", "Mudmur", "BenKenobi", "Keunic uwu", "Frustrating", "Leap Frog", "Spoon LJ", "tekiewekie", "Kong Gun"]},
-    {t: "200M in a skill", names: ["throat queen · HP", "nyx avatar · HP", "Rakupenda · Str", "Yuki Chiba · Str", "Openfront210 · Str", "lron Paladin · Range", "lron Paladin · HP", "jslashk · Str", "nyx avatar · Range", "Rakupenda · Herb", "Ziti Sauce · Str", "Rakupenda · Prayer", "Ziti Sauce · HP", "Bubba Gage · Str", "Yuki Chiba · Range", "Yuki Chiba · HP"]},
-    {t: "Soulreaper axes", names: ["Sig Man", "Murk Maker", "Spunch Bob", "iron nkellen", "Iron Frisky"]}
+    {t: "200M in a skill", names: ["throat queen · HP", "nyx avatar · HP", "Rakupenda · Str", "Yuki Chiba · Str", "Openfront210 · Str", "lron Paladin · Range", "lron Paladin · HP", "jslashk · Str", "nyx avatar · Range", "Rakupenda · Herb", "Ziti Sauce · Str", "Rakupenda · Prayer", "Ziti Sauce · HP", "Bubba Gage · Str", "Yuki Chiba · Range", "Yuki Chiba · HP"]}
   ],
   pets: [["Cheeto","Jal-nib-rek"],["Murk Maker","Noon"],["Buanuh","Pet dagannoth rex"],["Buanuh","Tzrek-jad"],["Dickmonald","Pet smoke devil"],["Ashoo","Pet k'ril tsutsaroth"],["Rakupenda","Soup"],["Ashoo","Pet kree'arra"],["Buanuh","Prince black dragon"],["DrSwag","Scurry"],["fainted","Yami"],["L ewish","Beaver"],["xvirginmaryx","Beef"],["Hemiii","Beef"],["Ziti Sauce","Abyssal orphan"],["Ashoo","Pet general graardor"],["c ollapse","Tiny tempor"],["Rakupenda","Little nightmare"],["strongbob90","Pet k'ril tsutsaroth"],["Ashoo","Soup"],["Ashoo","Vorki"],["Pricington","Prince black dragon"],["Iron Paladin","Nid"],["Yoyorinkles","Yami"],["PinkSaffron","Lil'viathan"],["Ashoo","Callisto cub"],["Tickla","Tumeken's guardian"],["c ollapse","Youngllef"],["Yunki","Butch"],["x9NaturalIcex","Pet snakeling"],["Ken Dawgg","Pet kree'arra"],["Bubba Gage","Pet kree'arra"],["Sig Man","Olmlet"],["Ashoo","Muphin"],["Rakupenda","Huberte"],["Motionism","Nid"],["Rakupenda","Pet general graardor"],["Ashoo","Pet dark core"],["Iron Paladin","Hellpuppy"],["z onked","Ikkle hydra"],["Buanuh","Phoenix"],["c ollapse","Kalphite princess"],["Nyx Avatar","Maggot marquess"],["Dickmonald","Dom"],["throat queen","Wisp"],["Ziti Sauce","Nid"],["Jakarot","Baron"],["Buanuh","Wisp"],["ST34KUTF","Quetzin"],["jslashk","Bran"],["Jkl Kalja","Baby mole"],["Ashoo","Maggot marquess"],["Tickla","Pet zilyana"],["meowga7","Butch"],["Rakupenda","Mr. McGroot"],["Ashoo","Aggy"],["Alex Edler","Olmlet"],["chase pets","Aggy"],["Daddy Murk","Little nightmare"],["Ashoo","Mr McGroot"],["Rakupenda","Aggy"],["AJ0ng","Olmlet"],["Ziti Sauce","Lil' creator"],["Alex Edler","Moxi"],["kspr","Kalphite princess"],["Rakupenda","Dom"],["A5OX","Pet k'ril tsutsaroth"],["Frustrating","Olmlet"],["Hot Chokomo","Pet dagannoth supreme"],["Fearless Ram","Rock golem"],["black saffy","Baby mole"],["Triple Dad","Lil' zik"],["Hot Chokomo","Pet dagannoth prime"],["Fearless Ram","Pet k'ril tsutsaroth"],["tick burger","Olmlet"],["Je ss","Orion"],["Failz Iron","Orion"],["How ya doing","Little nightmare"],["Plattsby03","Orion"],["kero kero","Smol heredit"],["L ewish","Orion"],["elnoir","Vorki"],["toadge","Pet chaos elemental"],["AJ 0","Orion"],["PinkSaffron","Orion"],["Iron Paladin","Wisp"],["Ziti Sauce","Orion"],["SimpleJuice","Lil' creator"],["tick burger","Giant squirrel"]],
   boards: [
@@ -387,18 +889,21 @@ const DATA = {
     ["Clues", "clue_scrolls_all", "", [["Ziti Sauce",1388],["hot chokomo",1015],["jibbuh",987],["lron Paladin",969],["gim justinv2",933]]],
     ["Sailing XP", "sailing", "xp", [["Rakupenda",28192405],["Maszn",20324997],["jkl kalja",14860568],["Pluses",13064349],["AJ O",13061565]]],
     ["Fractured Archive", "the_fractured_archive", "kc", [["Jo e y",538],["Ziti Sauce",466],["AJ O",444],["Bubba Gage",420],["Ditty",414]]],
-    ["Doom of Mokhaiotl", "doom_of_mokhaiotl", "kc", [["c_ollapse",1563],["Spoon LJ",1068],["nathanxzy",999],["How Ya Doing",942],["MlTSU",880]]],
-    ["Yama", "yama", "kc", [["Sig Man",1227],["c_ollapse",948],["ty phon",833],["Hillpup",802],["im tomriddle",753]]]
+    ["ToA Expert", "tombs_of_amascut_expert", "kc", [["c_ollapse",411],["plattsby03",379],["Colt Ford",217],["Tickla",194],["maidensminge",148]]]
   ],
+  // Drops channel posts by hour, US Eastern (index 0 = midnight).
+  hours: [86,76,43,32,43,21,26,60,116,180,188,254,215,277,258,263,261,249,247,298,256,219,246,189],
+  clock: [["7 pm", "Busiest hour: 298 posts landed between 7 and 8"], ["Friday", "Busiest day of the week, with 682 posts"],
+          ["16 Oct", "Busiest single day: 104 posts, including a long debate about bolts at Maggot King"], ["301", "Posts made between midnight and 6 am"]],
   // Final standings read from each bingo's own site. "of" is the most points the board could give.
   bingos: [
     {name: "Winter Bingo", when: "January", site: "https://kingdom-bingo.netlify.app/", of: 1199, players: 69,
-     teams: [["Golden Goopers", 497, "14 tiles"], ["Six Seven Snipers", 367, "11 tiles"], ["WAP", 212, "7 tiles"]],
+     teams: [["Golden Goopers", 497, "14 tiles", "#F2AA24"], ["Six Seven Snipers", 367, "11 tiles", "#178C51"], ["WAP", 212, "7 tiles", "#6887CE"]],
      facts: ["32 of 36 tiles claimed. Nobody landed Huberte, a wave 12 unique, a Torva piece or the Phosani's tile.",
              "Six Seven Snipers took the board's biggest tile, an Enhanced crystal weapon seed (56 points), plus Scurry (50).",
              "Golden Goopers' 2x Mutagen (54) helped them pull away."]},
     {name: "Summer Bingo", when: "9 – 12 July", site: "https://kingdom-summer-bingo.netlify.app/", of: 813, players: 66,
-     teams: [["Wet Arm", 813, "Blackout · 25/25"], ["Plankers Prolateriat", 699, "23 tiles · 7 lines"], ["Tekie's Tickeaters", 288, "12 tiles · 1 line"]],
+     teams: [["Wet Arm", 813, "Blackout · 25/25", "#22c55e"], ["Plankers Prolateriat", 699, "23 tiles · 7 lines", "#ef4444"], ["Tekie's Tickeaters", 288, "12 tiles · 1 line", "#3b82f6"]],
      facts: ["Wet Arm cleared all 25 tiles and all 10 rows and columns for a perfect 813.",
              "199 drops logged by 58 players in three days. skateboardge logged the most (10).",
              "Most-logged items: Unsired (16), Venator shards (15) and Vestige rolls from Duke (12)."]}
@@ -411,7 +916,11 @@ const DATA = {
 };
 // --------------------
 
+document.documentElement.classList.add("js");
 const $ = id => document.getElementById(id);
+const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+// Wiki image for an item or pet name, or "" when there isn't one.
+const ICON = n => { const u = DATA.icons[n] || DATA.icons[n.split(" + ")[0]]; return u ? `<img class="ico" src="${u}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">` : ""; };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const who = n => `<a class="p" href="player.html?name=${encodeURIComponent(n)}">${esc(n)}</a>`;
 const fmt = n => typeof n === "number" ? n.toLocaleString() : n;
@@ -430,7 +939,7 @@ $("moments-list").innerHTML = DATA.moments.map(m => `<article class="mo">${shotB
 $("collage").innerHTML = DATA.collage.map(([it, p, d, v, f, size, kind]) =>
   `<button class="tile${size ? " " + size : ""}${kind ? " " + kind : ""}" type="button" data-shot="${esc(f)}" data-alt="${esc(`${p}, ${it}`)}" aria-label="${esc(`${p}, ${it}${v ? ", " + short(v) : ""}. View screenshot`)}">
     <img src="${SHOT(f)}" alt="" loading="lazy" decoding="async">
-    <span class="tc"><b>${esc(it)}</b><small>${esc(`${p} · ${d}`)}</small></span>
+    <span class="tc"><b>${esc(it)}</b><small>${esc(`${p} · ${d}`)}</small>${ICON(it)}</span>
   </button>`).join("");
 
 // Screenshot viewer: one <dialog>, opened by any screenshot button; Esc, the close button or a click outside closes it.
@@ -459,7 +968,32 @@ $("collage").innerHTML = DATA.collage.map(([it, p, d, v, f, size, kind]) =>
   $("bars").querySelectorAll(".bar").forEach(b => { b.addEventListener("mouseenter", () => show(b)); b.addEventListener("focus", () => show(b)); b.addEventListener("mouseleave", hide); b.addEventListener("blur", hide); });
 })();
 const FULL = {Jan:"January",Feb:"February",Mar:"March",Apr:"April",May:"May",Jun:"June",Jul:"July",Aug:"August",Sep:"September",Oct:"October",Nov:"November"};
-$("months-list").innerHTML = DATA.months.map(([m, n, h]) => `<div class="mon"><h3>${FULL[m]}<small>${n} posts</small></h3><ul>${h.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>`).join("");
+// Month cards: the same facts for every month, so no month depends on which screenshots were read.
+$("months-list").innerHTML = DATA.months.map(([m, n, s99, mx, top]) => {
+  const ev = DATA.events.filter(([d]) => d.endsWith(" " + m));
+  return `<div class="mon"><h3>${FULL[m]}<small>${n} posts</small></h3>
+    <div class="mlab mtl">Most reacted</div>
+    <ol class="mtop">${top.map(([t, r]) => `<li><span>${esc(t)}</span><span class="mr">♥ ${r}</span></li>`).join("")}</ol>
+    <div class="mst"><span><b>${s99}</b> 99s</span><span><b>${mx}</b> maxed</span></div>
+    ${ev.map(([, t, c]) => `<div class="mev">${esc(t)} · ${c} joined</div>`).join("")}</div>`; }).join("");
+
+// Posts by hour: same single-series bar style as the month chart, busiest hour labelled.
+$("cfacts").innerHTML = DATA.clock.map(([v, l]) => `<div><b>${esc(v)}</b><small>${esc(l)}</small></div>`).join("");
+(function hourChart(){
+  const H = DATA.hours, max = Math.max(...H);
+  const lab = h => h === 0 ? "12a" : h === 12 ? "12p" : h < 12 ? h + "a" : (h - 12) + "p";
+  const long = h => `${h % 12 || 12} ${h < 12 ? "am" : "pm"}`;
+  $("hbars").innerHTML = H.map((n, h) => { const p = (n / max * 100).toFixed(1) + "%";
+    return `<div class="bar${n === max ? " top" : ""}" tabindex="0" data-h="${h}" data-n="${n}" style="--h:${p}"><i style="height:${p}"></i></div>`; }).join("");
+  $("hmx").innerHTML = H.map((_, h) => `<span>${h % 3 === 0 ? lab(h) : ""}</span>`).join("");
+  const tip = $("htip"), box = $("hchart");
+  const show = b => { const r = b.getBoundingClientRect(), c = box.getBoundingClientRect(), h = +b.dataset.h;
+    tip.innerHTML = `${long(h)}–${long((h + 1) % 24)} · <b>${b.dataset.n}</b> posts`;
+    tip.style.left = Math.min(Math.max(r.left - c.left + r.width / 2, 70), c.width - 70) + "px";
+    tip.style.top = (r.bottom - c.top - b.querySelector("i").offsetHeight - 8) + "px"; tip.style.opacity = 1; };
+  const hide = () => tip.style.opacity = 0;
+  $("hbars").querySelectorAll(".bar").forEach(b => { b.addEventListener("mouseenter", () => show(b)); b.addEventListener("focus", () => show(b)); b.addEventListener("mouseleave", hide); b.addEventListener("blur", hide); });
+})();
 
 $("fnums").innerHTML = DATA.archive.map(([v, l]) => `<div><b>${fmt(v)}</b><small>${esc(l)}</small></div>`).join("");
 
@@ -468,28 +1002,231 @@ $("walls").innerHTML = DATA.walls.map(w => `<div class="wall"><h3><b>${w.names.l
 
 let petsShown = 30;
 function pets(){
-  $("petgrid").innerHTML = DATA.pets.slice(0, petsShown).map(([p, pet]) => `<div class="pet"><span>${esc(pet)}</span><span>${esc(p)}</span></div>`).join("");
+  $("petgrid").innerHTML = DATA.pets.slice(0, petsShown).map(([p, pet], i) => `<div class="pet" style="--rot:${((i * 37) % 7) - 3}deg">${ICON(pet)}<span>${esc(pet)}</span><span>${esc(p)}</span></div>`).join("");
   const left = DATA.pets.length - petsShown;
   $("petmore").hidden = left <= 0; $("petmore").textContent = `Show all ${DATA.pets.length} pets`;
 }
 $("petmore").onclick = () => { petsShown = DATA.pets.length; pets(); };
 pets();
 
+// ToB counts regular and hard mode together; it slots in before ToA Expert.
+if (DATA.tobBoard) DATA.boards.splice(DATA.boards.findIndex(b => b[0] === "ToA Expert"), 0, ["ToB + hard mode", "tob", "kc", DATA.tobBoard]);
 $("boards-list").innerHTML = DATA.boards.map(([t, k, u, rows]) => `<div class="board"><h3>${esc(t)}<small>${u === "kc" ? "kills" : u === "h" ? "hours" : u === "xp" ? "xp" : ""}</small></h3>
   <ol>${rows.map(([p, v], i) => `<li><span class="n">${i + 1}</span>${who(p)}<span class="v">${u === "xp" ? short(v) : v.toLocaleString()}</span></li>`).join("")}</ol></div>`).join("");
+
+// Bosses: one series, so one neutral bar colour; the most-killed boss gets the accent.
+if (DATA.bosses) {
+$("bossall").innerHTML = `Between us, we killed <b>${DATA.bossKills.toLocaleString()}</b> bosses this year.`;
+(function(){ const max = DATA.bosses[0][1];
+  $("blist").innerHTML = DATA.bosses.map(([b, k, p, kk], i) => `<li><span class="n">${i + 1}</span>
+    <span class="bn">${ICON(b)}<span class="bnt">${esc(b)}<span class="bt">Top: ${esc(p)} · ${kk.toLocaleString()}</span></span></span>
+    <span class="bb" role="img" aria-label="${esc(b)}: ${k} kills"><i style="width:${(k / max * 100).toFixed(1)}%"></i></span>
+    <span class="bv">${k.toLocaleString()}</span></li>`).join(""); })();
+
+$("raids-list").innerHTML = DATA.raids.map(r => `<article class="raid">${ICON(r.icon)}<div class="mlab">${esc(r.short)}</div><h3>${esc(r.name)}</h3>
+  <div class="rk">${r.kc.toLocaleString()}<small>raids completed</small></div>
+  <dl>${r.rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl></article>`).join("");
+} else { $("bosses").hidden = true; $("raids").hidden = true; }
 
 // Bingo cards: standings as bars measured against the board's maximum, so a blackout fills the bar.
 $("bingos").innerHTML = DATA.bingos.map(b => `<article class="bg">
   <div class="bgh"><div><div class="mlab">${esc(b.when)} · ${b.players} players</div><h3>${esc(b.name)}</h3></div>
     <a class="bglink" href="${esc(b.site)}" target="_blank" rel="noopener">Board ↗</a></div>
-  <ol class="stand">${b.teams.map(([t, p, s], i) => `<li class="${i === 0 ? "win" : ""}">
-    <div class="sl"><span class="sn">${i === 0 ? "🏆 " : ""}${esc(t)}</span><span class="sp">${p.toLocaleString()} <small>/ ${b.of.toLocaleString()}</small></span></div>
+  <ol class="stand">${b.teams.map(([t, p, s, col], i) => `<li class="${i === 0 ? "win" : ""}" style="--team:${col}">
+    <div class="sl"><span class="sn"><span class="tdot" aria-hidden="true"></span>${i === 0 ? "🏆 " : ""}${esc(t)}</span><span class="sp">${p.toLocaleString()} <small>/ ${b.of.toLocaleString()}</small></span></div>
     <div class="sbar" role="img" aria-label="${esc(t)}: ${p} of ${b.of} points"><i style="width:${(p / b.of * 100).toFixed(1)}%"></i></div>
     <div class="ss">${esc(s)}</div></li>`).join("")}</ol>
   <ul class="bgf">${b.facts.map(f => `<li>${esc(f)}</li>`).join("")}</ul>
 </article>`).join("");
 
 $("events-list").innerHTML = DATA.events.map(([d, t, c]) => `<div class="ev"><span class="d">${esc(d)}</span><span class="t">${esc(t)}</span><span class="c">${c} joined</span></div>`).join("");
+
+// ---- Count-up: animates "15.2B", "34,650", 214 etc. from zero, keeping the format. ----
+function countUp(el, ms = 1200){
+  const txt = el.dataset.v ?? el.textContent; el.dataset.v = txt;
+  const m = txt.match(/^([^\d]*)([\d,]*\.?\d+)(.*)$/); if (!m || RM) { el.textContent = txt; return; }
+  const [, pre, num, suf] = m, target = parseFloat(num.replace(/,/g, "")), dec = (num.split(".")[1] || "").length, commas = num.includes(",");
+  const t0 = performance.now();
+  (function step(t){ const k = Math.min(1, (t - t0) / ms), e = 1 - Math.pow(1 - k, 3), v = target * e;
+    const s = dec ? v.toFixed(dec) : Math.round(v).toString();
+    el.textContent = pre + (commas ? Number(s).toLocaleString(undefined, {minimumFractionDigits: dec, maximumFractionDigits: dec}) : s) + suf;
+    if (k < 1) requestAnimationFrame(step); })(t0);
+}
+
+// ---- Confetti: a short burst in the clan colours, used for the rarest drops and the story. ----
+function confetti(x = innerWidth / 2, y = innerHeight / 3, n = 140){
+  if (RM) return;
+  const c = $("confetti"), g = c.getContext("2d"), dpr = devicePixelRatio || 1;
+  c.width = innerWidth * dpr; c.height = innerHeight * dpr; g.scale(dpr, dpr);
+  const cols = ["#d8b25a", "#ec4899", "#7c3aed", "#22c55e", "#0ea5e9", "#f97316", "#fff"];
+  const ps = Array.from({length: n}, () => { const a = Math.random() * Math.PI * 2, s = 4 + Math.random() * 9;
+    return {x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 6, w: 6 + Math.random() * 6, h: 4 + Math.random() * 4, r: Math.random() * 6, vr: (Math.random() - .5) * .4, c: cols[n * Math.random() % cols.length | 0], life: 0}; });
+  const t0 = performance.now();
+  (function frame(t){ g.clearRect(0, 0, innerWidth, innerHeight); let alive = false;
+    for (const p of ps) { p.vy += .32; p.vx *= .985; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+      if (p.y < innerHeight + 20) alive = true;
+      g.save(); g.translate(p.x, p.y); g.rotate(p.r); g.globalAlpha = Math.max(0, 1 - (t - t0) / 2600); g.fillStyle = p.c; g.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); g.restore(); }
+    if (alive && t - t0 < 2600) requestAnimationFrame(frame); else g.clearRect(0, 0, innerWidth, innerHeight); })(t0);
+}
+// The rarest screenshots get a burst when opened.
+document.addEventListener("click", e => { const b = e.target.closest("[data-shot]"); if (b && /Twisted bow|Obligator|3rd age|Tumeken|Scythe/.test(b.dataset.alt)) confetti(e.clientX, e.clientY, 90); });
+
+// ---- Section colours, chapter numbers and hooks. ----
+const CHAPTERS = {
+  you: ["#ec4899", "Starring: you"], awards: ["#eab308", "And the award goes to…"], numbers: ["#d8b25a", "The big picture"],
+  moments: ["#f472b6", "The posts that broke the 🔥 button"], drops: ["#f6c453", "Spoons were had"], months: ["#22c55e", "Eleven months of loot"],
+  clock: ["#60a5fa", "We did not sleep"], archive: ["#a78bfa", "The raid that ate November"], capes: ["#fb923c", "Flex zone"],
+  pets: ["#2dd4bf", "Funny feelings"], boards: ["#38bdf8", "The sweatiest of us"], bosses: ["#ef4444", "Nothing was safe"],
+  raids: ["#c084fc", "Purple or bust"], bingo: ["#14b8a6", "Rows, columns and one blackout"], events: ["#facc15", "Showing up together"]
+};
+let chapN = 0;
+document.querySelectorAll("main > .sec").forEach(s => { const c = CHAPTERS[s.id]; if (!c || s.hidden) return;
+  s.style.setProperty("--acc", c[0]);
+  s.querySelector(".sech").insertAdjacentHTML("afterbegin", `<span class="chap" aria-hidden="true">${String(++chapN).padStart(2, "0")}</span><span class="hook">${esc(c[1])}</span>`); });
+
+// ---- Scroll reveal: sections rise in, charts grow, headline numbers count up. ----
+document.querySelectorAll("main > .sec").forEach(s => s.setAttribute("data-in", ""));
+document.querySelectorAll(".nums b").forEach((b, i) => { b.classList.add("cnt"); b.style.setProperty("--acc", ["#f6d58b", "#f9a8d4", "#c4b5fd", "#86efac", "#7dd3fc", "#fdba74"][i % 6]); });
+const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; const el = e.target; el.classList.add("in"); io.unobserve(el);
+  if (el.id === "numbers") el.querySelectorAll(".nums b").forEach((b, i) => setTimeout(() => countUp(b), i * 70));
+  if (el.id === "clock") el.querySelectorAll(".cfacts b").forEach(b => countUp(b, 900));
+  // A small burst over each bingo winner's bar once it has filled.
+  if (el.classList.contains("stand")) setTimeout(() => { const w = el.querySelector(".win .sbar"); if (!w) return; const r = w.getBoundingClientRect();
+    if (r.top > 0 && r.top < innerHeight) confetti(r.left + r.width * .85, r.top, 45); }, 900);
+}), {threshold: .12, rootMargin: "0px 0px -8% 0px"});
+document.querySelectorAll("[data-in], .bars, .blist, .stand").forEach(el => io.observe(el));
+
+// ---- Clan awards ----
+const GRAD = ["linear-gradient(135deg,#7c3aed,#ec4899)", "linear-gradient(135deg,#f97316,#ef4444)", "linear-gradient(135deg,#0ea5e9,#22c55e)",
+  "linear-gradient(135deg,#eab308,#f97316)", "linear-gradient(135deg,#14b8a6,#0ea5e9)", "linear-gradient(135deg,#ec4899,#f97316)",
+  "linear-gradient(135deg,#1e3a8a,#7c3aed)", "linear-gradient(135deg,#22c55e,#14b8a6)"];
+// The boss award goes to the single biggest one-boss total of the year.
+if (DATA.bossAward) { const [b, p, k] = DATA.bossAward; DATA.awards.push([b, "Boss obsessed", p, `${k.toLocaleString()} ${b} kills`]); }
+$("awards-list").innerHTML = DATA.awards.map(([e, t, n, s], i) => `<div class="aw" style="--abg:${GRAD[i % GRAD.length]}"><div class="ae" aria-hidden="true">${ICON(e)}</div><div class="at">${esc(t)}</div><div class="an">${esc(n)}</div><div class="as">${esc(s)}</div></div>`).join("");
+
+// ---- Your 2026: look up a member and build their card. Data is each current member's WOM gains for 1 Jan – 30 Nov. ----
+(function you(){
+  const M = DATA.members, key = s => String(s).toLowerCase().replace(/[\s_-]+/g, " ").trim();
+  const idx = new Map(M.map(m => [key(m.n), m]));
+  $("members").innerHTML = M.map(m => `<option value="${esc(m.n)}">`).join("");
+  const rank = (f, v) => 1 + M.filter(m => f(m) > v).length;
+  const sum = f => M.reduce((s, m) => s + f(m), 0);
+  const TOT = {xp: sum(m => m.xp), bk: sum(m => m.bk), c: sum(m => m.c)}, AVG = {xp: TOT.xp / M.length};
+  const pct = r => Math.max(1, Math.ceil(r / M.length * 100));
+  // The title is whatever the member is most standout at compared with the clan: the category where they rank highest.
+  // Ties go to the broader category first (boss hours, skilling hours, XP, raids, clues, log slots, then a single boss).
+  // A single boss only counts with 100+ kills, at least 15 members killing it, and not a skilling boss.
+  const SKILLING_BOSS = /^(Wintertodt|Tempoross|Zalcano|Guardians of the Rift)$/;
+  function title(m){
+    if (m.xp <= 0 && m.ehb <= 0) return ["Taking it easy", "No XP or boss kills tracked this year"];
+    const c = [];
+    const add = (v, f, pri, t, what) => { if (v > 0) c.push([rank(f, v), pri, t, what]); };
+    add(m.ehb, x => x.ehb, 1, "Boss hunter", "hours bossed");
+    add(m.ehp, x => x.ehp, 2, "Skiller", "hours skilled");
+    add(m.xp, x => x.xp, 3, "XP machine", "XP gained");
+    add(m.rk, x => x.rk, 4, "Raid enjoyer", "raids");
+    add(m.c, x => x.c, 5, "Clue goblin", "clues");
+    add(m.l, x => x.l, 6, "Collector", "new log slots");
+    for (const [b, k, r, n] of m.b) if (k >= 100 && n >= 15 && !SKILLING_BOSS.test(b)) c.push([r, 7, `${b} menace`, `${b} kills`]);
+    const [r, , t, what] = c.sort((a, b) => a[0] - b[0] || a[1] - b[1])[0];
+    // Outside the top half, a "machine"/"menace" title would be a stretch, so it says where their year went instead.
+    const AREA = {"hours bossed": "bossing", "hours skilled": "skilling", "XP gained": "training", raids: "raids", clues: "clues", "new log slots": "your collection log"};
+    if (pct(r) > 50) return ["Taking it steady", `Most of your year went into ${AREA[what] || what.replace(/ kills$/, "")}`];
+    return [t, r <= 10 ? `#${r} in the clan for ${what}` : `Top ${pct(r)}% for ${what}`];
+  }  const days = h => h >= 48 ? `${(h / 24).toFixed(h >= 240 ? 0 : 1)} days` : `${Math.round(h)} hours`;
+  const BG = [["#7c3aed", "#ec4899"], ["#f97316", "#ef4444"], ["#0ea5e9", "#22c55e"], ["#eab308", "#ec4899"], ["#14b8a6", "#7c3aed"], ["#ef4444", "#7c3aed"]];
+  function show(m, push){
+    const [a, b] = BG[[...m.n].reduce((s, c) => s + c.charCodeAt(0), 0) % BG.length];
+    const [tt, why] = title(m);
+    const rx = rank(x => x.xp, m.xp), rb = rank(x => x.ehb, m.ehb), rp = rank(x => x.ehp, m.ehp), best = Math.min(rx, rb, rp);
+    const k = key(m.n), pets = DATA.pets.filter(([p]) => key(p) === k).map(([, pet]) => pet), drops = DATA.collage.filter(([, p]) => key(p) === k).map(([it]) => it);
+    const card = $("ycard"); card.hidden = false; card.style.setProperty("--ybg", `linear-gradient(140deg,${a},${b})`);
+    const cell = (v, l) => `<div><b>${v}</b><small>${l}</small></div>`;
+    const list = (t, items) => items.length ? `<div class="ylist"><div class="ylt">${t}</div><ol>${items.join("")}</ol></div>` : "";
+    // Clan comparisons: only the ones that say something.
+    const vs = [];
+    if (k === "ziti sauce") vs.push(`Times Bubba Gage was thanked: <b>over 9000</b>`);
+    if (m.bk > 0) vs.push(`You did <b>${(m.bk / TOT.bk * 100).toFixed(m.bk / TOT.bk >= .01 ? 1 : 2)}%</b> of all Kingdom boss kills`);
+    if (m.xp > AVG.xp * 1.2) vs.push(`<b>${(m.xp / AVG.xp).toFixed(1)}×</b> the average member's XP`);
+    if (m.c > 0 && pct(rank(x => x.c, m.c)) <= 25) vs.push(`Top <b>${pct(rank(x => x.c, m.c))}%</b> for clue scrolls`);
+    if (m.ehb >= 24) vs.push(`${Math.round(m.ehb).toLocaleString()} hours bossed is <b>${days(m.ehb)}</b> straight`);
+    else if (m.ehp >= 24) vs.push(`${Math.round(m.ehp).toLocaleString()} hours skilled is <b>${days(m.ehp)}</b> straight`);
+    card.innerHTML = `<span class="blob" style="width:260px;height:260px;right:-80px;top:-90px;background:${b}"></span><span class="blob" style="width:200px;height:200px;left:-60px;bottom:-80px;background:#fff;opacity:.18"></span>
+      <div class="yk">Kingdom · Your 2026</div><div class="yn">${esc(m.n)}</div><div class="yp">${esc(tt)}</div><div class="ywhy">${esc(why)}</div>
+      <div class="ygrid">
+        ${cell(short(m.xp), `XP gained · <em>#${rx}</em> of ${M.length}`)}
+        ${cell(Math.round(m.ehb).toLocaleString(), `hours bossed · <em>#${rb}</em>`)}
+        ${cell(Math.round(m.ehp).toLocaleString(), `hours skilled · <em>#${rp}</em>`)}
+        ${cell(m.bk.toLocaleString(), "boss kills")}
+        ${cell(m.c.toLocaleString(), "clues completed")}
+        ${cell(m.l.toLocaleString(), "new log slots")}
+        ${cell(m.n99.toLocaleString(), m.n99 === 1 ? "new 99" : "new 99s")}
+        ${cell(m.rk.toLocaleString(), "raids completed")}
+        ${cell(`#${best}`, best <= 10 ? "best clan rank 🏆" : "best clan rank")}
+      </div>
+      ${vs.length ? `<ul class="yvs">${vs.map(v => `<li>${v}</li>`).join("")}</ul>` : ""}
+      <div class="ylists">
+        ${list("Top bosses", m.b.map(([n, k, r, cnt]) => `<li>${ICON(n)}<span>${esc(n)}</span><b>${k.toLocaleString()}</b><small class="yr">#${r}</small></li>`))}
+        ${list("Top skills", m.s.map(([n, x]) => `<li><span>${esc(n)}</span><b>${short(x)} xp</b></li>`))}
+      </div>
+      ${m.ms.length ? `<div class="ylt">Milestones this year</div><div class="ychips">${m.ms.map(x => `<span>${esc(x)}</span>`).join("")}</div>` : ""}
+      ${pets.length || drops.length ? `<div class="ylt">Your highlights</div><div class="ychips">${[...drops, ...pets].map(x => `<span class="hl">${ICON(x)}${esc(x)}</span>`).join("")}</div>` : ""}
+      ${m.ev ? `<div class="ylt">Clan events you joined · ${m.ev.length}</div><div class="ychips">${m.ev.map(x => `<span>${esc(x)}</span>`).join("")}</div>` : ""}
+      ${m.p ? `<div class="ypost">Your most-reacted post: <b>${esc(m.p)}</b> · ♥ ${m.pr}</div>` : ""}
+      <div class="yfoot"><span>kingdomosrs.com/recap-2026</span><button type="button" id="yshare">Copy link</button></div>`;
+    $("yshare").onclick = async () => { const u = location.origin + location.pathname + "?me=" + encodeURIComponent(m.n) + "#you";
+      try { await navigator.clipboard.writeText(u); $("yshare").textContent = "Copied!"; } catch { prompt("Copy this link:", u); } };
+    card.querySelectorAll(".ygrid b").forEach((x, i) => setTimeout(() => countUp(x, 900), 150 + i * 60));
+    if (push) history.replaceState(null, "", "?me=" + encodeURIComponent(m.n) + "#you");
+    if (best <= 10) { const r = card.getBoundingClientRect(); confetti(r.left + r.width / 2, Math.max(80, r.top + 60), 120); }
+  }
+  $("find").onsubmit = e => { e.preventDefault(); const q = key($("me").value); if (!q) return;
+    const m = idx.get(q) || M.find(x => key(x.n).startsWith(q)) || M.find(x => key(x.n).includes(q));
+    if (!m) { $("findmsg").textContent = "Couldn't find that name among current members on Wise Old Man. Try the name you use in game."; $("ycard").hidden = true; return; }
+    $("findmsg").textContent = ""; $("me").value = m.n; show(m, true); };
+  const q = new URLSearchParams(location.search).get("me");
+  if (q) { $("me").value = q; $("find").requestSubmit(); }
+})();
+
+// ---- The story: full-screen slides, tap right/left (or arrow keys) to move, auto-advances. ----
+(function story(){
+  const val = v => typeof v === "function" ? v() : v;
+  const S = DATA.story.filter(s => DATA.bosses || typeof s.big !== "function"), root = $("story"), slides = $("slides"), bars = $("sbars"), DUR = 5600;
+  slides.innerHTML = S.map((s, i) => `<section class="slide" style="background:${s.bg}" aria-hidden="true">
+      <span class="blob" style="width:300px;height:300px;right:-110px;top:-60px;background:${s.blob || "#fff"}"></span>
+      <span class="blob" style="width:240px;height:240px;left:-90px;bottom:-60px;background:#000;opacity:.25"></span>
+      <div class="sk">${esc(s.k)}</div><div class="sb${s.small ? " small" : ""}" ${s.count ? "data-count" : ""}>${esc(val(s.big))}</div>
+      ${s.sub ? `<div class="ss">${esc(val(s.sub))}</div>` : ""}${s.img ? `<div class="simg"><img src="${SHOT(s.img)}" alt="" loading="lazy"></div>` : ""}
+      ${i === S.length - 1 ? `<button class="sgo" type="button" id="sgo">Find your 2026 →</button>` : ""}</section>`).join("");
+  bars.innerHTML = S.map(() => "<span><i></i></span>").join("");
+  const els = [...slides.children], fills = [...bars.querySelectorAll("i")];
+  // elapsed counts only while not held, so holding a finger down pauses the slide like a story app.
+  let cur = -1, elapsed = 0, prev = 0, raf = 0, last = null, held = false, holdT = 0, wasHold = false;
+  function go(i){
+    if (i < 0) i = 0; if (i >= S.length) return close();
+    els.forEach((el, j) => { el.classList.toggle("on", j === i); el.setAttribute("aria-hidden", j !== i); });
+    fills.forEach((f, j) => f.style.width = j < i ? "100%" : "0");
+    cur = i; elapsed = 0;
+    const big = els[i].querySelector("[data-count]"); if (big) countUp(big, 1300);
+    if (S[i].confetti) setTimeout(() => confetti(innerWidth / 2, innerHeight * .35, 160), 450);
+  }
+  function tick(t){ if (!held) elapsed += Math.min(100, t - prev); prev = t;
+    const k = Math.min(1, elapsed / DUR); fills[cur].style.width = (k * 100) + "%"; if (k >= 1) go(cur + 1);
+    if (!root.hidden) raf = requestAnimationFrame(tick); }
+  function open(){ last = document.activeElement; root.hidden = false; document.body.style.overflow = "hidden"; go(0); cancelAnimationFrame(raf); prev = performance.now(); raf = requestAnimationFrame(tick); $("sx").focus(); }
+  function close(){ root.hidden = true; cancelAnimationFrame(raf); document.body.style.overflow = ""; last?.focus?.(); }
+  $("play").onclick = open;
+  root.addEventListener("pointerdown", e => { if (e.target.closest(".sx,.sgo")) return; holdT = performance.now(); held = true; root.classList.add("held"); });
+  addEventListener("pointerup", () => { if (!held) return; held = false; root.classList.remove("held"); wasHold = performance.now() - holdT > 250; });
+  addEventListener("pointercancel", () => { held = false; root.classList.remove("held"); });
+  const tap = d => () => { if (wasHold) { wasHold = false; return; } go(cur + d); };
+  $("snext").onclick = tap(1); $("sprev").onclick = tap(-1); $("sx").onclick = close;
+  slides.addEventListener("click", e => { if (e.target.id === "sgo") { close(); $("you").scrollIntoView({behavior: RM ? "auto" : "smooth"}); setTimeout(() => $("me").focus({preventScroll: true}), 600); } });
+  document.addEventListener("keydown", e => { if (root.hidden) return;
+    if (e.key === "Escape") close(); else if (e.key === "ArrowRight" || e.key === " ") { e.preventDefault(); go(cur + 1); } else if (e.key === "ArrowLeft") go(cur - 1); });
+  let sx0 = null; root.addEventListener("touchstart", e => sx0 = e.touches[0].clientY, {passive: true});
+  root.addEventListener("touchend", e => { if (sx0 !== null && e.changedTouches[0].clientY - sx0 > 110) close(); sx0 = null; });
+})();
 </script>
 </body>
 </html>
