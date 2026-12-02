@@ -1596,7 +1596,7 @@ $("quotes-list").innerHTML = DATA.quotes.map(([q, who, about, r], i) => `<figure
         ${list("Top skills", m.s.map(([n, x]) => `<li><span>${esc(n)}</span><b>${short(x)} xp</b></li>`))}
       </div>
       ${m.ms.length ? `<div class="ylt">Milestones this year</div><div class="ychips">${m.ms.map(x => `<span>${esc(x)}</span>`).join("")}</div>` : ""}
-      ${pets.length || drops.length ? `<div class="ylt">Your highlights</div><div class="ychips">${[...drops, ...pets].map(x => `<span class="hl">${ICON(x)}${esc(x)}</span>`).join("")}</div>` : ""}
+      ${pets.length || drops.length ? `<div class="ylt">Your highlights</div><div class="ychips">${rondaches(k, [...drops, ...pets]).map(x => `<span class="hl">${ICON(x)}${esc(x)}</span>`).join("")}</div>` : ""}
       ${m.ev ? `<div class="ylt">Clan events you joined · ${m.ev.length}</div><div class="ychips">${m.ev.map(x => `<span>${esc(x)}</span>`).join("")}</div>` : ""}
       ${m.p ? `<div class="ypost">Your most-reacted post: <b>${esc(m.p)}</b> · ♥ ${m.pr}</div>` : ""}
       <div class="yfoot"><span>kingdomosrs.com/recap-2026</span><button type="button" id="yshare">Copy link</button></div>`;
@@ -1607,6 +1607,8 @@ $("quotes-list").innerHTML = DATA.quotes.map(([q, who, about, r], i) => `<figure
     if (push) history.replaceState(null, "", "?me=" + encodeURIComponent(m.n) + "#you");
     if (best <= 10) { const r = card.getBoundingClientRect(); confetti(r.left + r.width / 2, Math.max(80, r.top + 60), 120); }
   }
+  // Easter egg: Ditty's highlights get 20 more Rondaches (the Horn of Bran took five of them in real life).
+  const rondaches = (k, items) => k === "ditty" ? [...items, ...Array(20).fill("Rondache")] : items;
   // ---- A member's own story: the same player as the clan story, built from their numbers. Slides with nothing to say are left out.
   const SC = [["#c6f432", "#14210a", "#3d2bff"], ["#3d2bff", "#f3f0ff", "#ff5fa2"], ["#ff4d2e", "#fff4ee", "#ffb020"], ["#0fd6c2", "#002420", "#f3f0ff"], ["#ffb020", "#2a1600", "#ff4d2e"], ["#ff5fa2", "#2a0016", "#ffd23f"], ["#17120f", "#ff7a45", "#3a2a20"], ["#e8e3ff", "#2a1f66", "#c9bfff"]];
   const chipsOf = items => `<div class="schips">${items.map((x, i) => `<span style="animation-delay:${.3 + i * .08}s">${ICON(x)}${esc(x)}</span>`).join("")}</div>`;
@@ -1632,7 +1634,7 @@ $("quotes-list").innerHTML = DATA.quotes.map(([q, who, about, r], i) => `<figure
       sub: `${m.bd ? `Best of it: ${m.bd[0]} (${short2(m.bd[1])}).` : ""}${m.sp ? ` Across your ${m.dp} ${m.dp === 1 ? "post" : "posts"}, the clan gave you ${m.sp} 🥄.` : ""}`, ...col()});
     else if (m.sp) S.push({k: "The spoon index", big: m.sp.toLocaleString(), u: "🥄 on your drops", count: 1, sub: `Across ${m.dp} ${m.dp === 1 ? "post" : "posts"}.`, fall: "🥄", ...col()});
     if (pets.length || drops.length) S.push({t: "custom", k: "Your highlights", big: !pets.length ? "Big drops" : !drops.length ? (pets.length === 1 ? "A pet!" : `${pets.length} pets!`) : pets.length === 1 ? "Loot and a pet" : `Loot and ${pets.length} pets`,
-      sub: "Straight from the drops channel.", html: chipsOf([...drops.slice(0, 6), ...pets].slice(0, 10)), confetti: pets.length ? 1 : 0, ...col()});
+      sub: "Straight from the drops channel.", html: chipsOf(rondaches(k, [...drops.slice(0, 6), ...pets].slice(0, 10))), confetti: pets.length ? 1 : 0, ...col()});
     if (m.ms.length) S.push({t: "custom", k: "Milestones", big: m.ms.length === 1 ? "One for the books" : `${m.ms.length} for the books`, html: chipsOf(m.ms.slice(0, 8)), ...col()});
     S.push({t: "reveal", k: "Your Kingdom personality", q: "So who were you in 2026?", ans: {icon: pk === "menace" ? tt.replace(/ menace$/, "") : P[1], big: tt, text: why}, bg: P[3], ink: P[4], confetti: 1});
     const g = [[m.xp, short(m.xp), "XP"], [Math.round(m.ehb), Math.round(m.ehb).toLocaleString(), "hours bossed"], [m.bk, m.bk.toLocaleString(), "boss kills"], [m.c, m.c.toLocaleString(), "clues"], [m.rk, m.rk.toLocaleString(), "raids"]].filter(([n]) => n > 0).slice(0, 4);
