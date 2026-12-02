@@ -107,6 +107,27 @@ a.pl:hover{text-decoration:underline;text-underline-offset:3px}
 .seg button:hover{color:#fff}
 .seg button[aria-pressed="true"]{color:#fff;border-bottom-color:#fff}
 
+/* 2026 recap card: drop screenshots drifting behind, blurred and dimmed, like the top of the recap page. */
+.recap{position:relative;display:block;margin-top:40px;min-height:230px;border-radius:18px;overflow:hidden;border:1px solid var(--line2);background:#0c0c0c;color:#fff;text-decoration:none;isolation:isolate;transition:border-color .2s}
+.recap:hover,.recap:focus-visible{border-color:#6b5a2e}
+.recap:focus-visible{outline:2px solid #f6d58b;outline-offset:3px}
+.rcwall{position:absolute;inset:-30px -8%;z-index:-1;display:grid;align-content:center;gap:8px;transform:rotate(-5deg);opacity:.32;filter:blur(2.5px) saturate(1.1);pointer-events:none}
+.rcwall::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,8,8,.85) 0%,rgba(8,8,8,.45) 55%,rgba(8,8,8,.1) 100%)}
+.rcrow{overflow:hidden}
+.rctrk{display:flex;width:max-content;animation:rcmarq var(--d,110s) linear infinite}
+.rcrow:nth-child(even) .rctrk{animation-direction:reverse}
+.rctrk img{display:block;height:96px;width:auto;margin-right:8px;border-radius:8px}
+@keyframes rcmarq{to{transform:translateX(-50%)}}
+.rcbody{position:relative;padding:30px 32px}
+.rcbody .k{font:500 11px/1.4 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.rcbody .y{display:block;margin-top:6px;font:700 clamp(72px,12vw,112px)/.85 var(--sans);letter-spacing:-.07em;width:max-content;padding:0 .12em .06em 0;
+  background:linear-gradient(100deg,#fff 0%,#f6d58b 30%,#ec4899 62%,#7c3aed 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:rcshine 9s ease-in-out infinite alternate}
+@keyframes rcshine{to{background-position:100% 0}}
+.rcbody p{max-width:440px;margin:14px 0 0;font-size:15px;color:#d6d6d6}
+.rcbody .go{display:inline-block;margin-top:16px;padding:9px 18px;border-radius:999px;background:linear-gradient(90deg,#7c3aed,#ec4899 55%,#f97316);font:600 14px/1 var(--sans);color:#fff}
+.recap:hover .go{filter:brightness(1.1)}
+@media(max-width:600px){.recap{margin-top:28px}.rcbody{padding:24px 20px}.rctrk img{height:72px}}
+
 footer{text-align:center;padding:28px 20px;color:var(--dim);font:12px/1 var(--mono);letter-spacing:.04em;border-top:1px solid var(--line)}
 
 /* One quiet entrance for the page; content swaps without animation */
@@ -143,6 +164,15 @@ body::after{content:"";position:fixed;inset:0;z-index:100;pointer-events:none;op
 </header>
 
 <main>
+  <a class="recap" href="recap-2026.html">
+    <div class="rcwall" id="rcwall" aria-hidden="true"></div>
+    <div class="rcbody">
+      <div class="k">Kingdom · Year in review</div>
+      <b class="y">2026</b>
+      <p>Twelve Twisted bows, 129.7B of loot posted and one very busy drops channel. Find your own year in it.</p>
+      <span class="go">See the 2026 recap →</span>
+    </div>
+  </a>
   <section class="sec">
     <div class="sech"><h2>Recent activity</h2></div>
     <div class="cols">
@@ -179,6 +209,14 @@ const CONFIG = {
 document.getElementById("clanName").textContent = CONFIG.clanName;
 document.title = CONFIG.clanName + " | OSRS";
 document.getElementById("apply").href = CONFIG.discord;
+
+// 2026 recap card: drop screenshot thumbnails from the recap, dealt into three drifting rows (each twice over to loop).
+(function(){
+  const ids = ["1464798022654492834","1525161040026009762","1556348012664459398","1459667410482106429","1525094687097094144","1513247024785653820","1492424222356537515","1566878163600932966","1567579628204458095","1544810202514071583","1567012322898219190","1465141617488035872","1572064033518002176","1573817653494288484","1559274983778156655","1564141832705679422","1511615661565153400","1533211150060355705","1570979196455616553","1466141364256506104","1535753534367080538","1567393531851706469","1476088980951797936","1468068644851290122","1546178711429058650","1457954298536132741","1567736092076019793","1534727696339177652","1475548997455319051","1551939385224732673","1505641372018016256","1560133672550539308","1486207837708357872","1530691305964048466","1477835415061925918","1516548093494169750"];
+  const rows = [[], [], []]; ids.forEach((id, i) => rows[i % 3].push(id));
+  document.getElementById("rcwall").innerHTML = rows.map((r, i) => { const one = r.map(id => `<img src="img/recap-2026/wall/t/${id}.jpg" alt="" loading="lazy" decoding="async">`).join("");
+    return `<div class="rcrow"><div class="rctrk" style="--d:${90 + i * 20}s">${one}${one}</div></div>`; }).join("");
+})();
 
 // Sample data, shown if live data can't be loaded
 const SAMPLE = {
