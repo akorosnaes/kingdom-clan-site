@@ -294,9 +294,7 @@ a.p:hover{text-decoration:underline;text-underline-offset:4px}
 .byek{font:600 12px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
 .byeh{margin:14px 0 0;font:800 clamp(40px,7vw,72px)/.95 var(--sans);letter-spacing:-.05em}
 .byep{margin:14px 0 0;max-width:44ch;color:var(--mute);font-size:17px;line-height:1.5}
-.bye .cta{justify-content:center}
-.byeasof{margin:26px 0 0;font:500 11px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
-.yvsf{display:flex;gap:8px;margin-top:8px;max-width:420px}
+.bye .cta{justify-content:center}.yvsf{display:flex;gap:8px;margin-top:8px;max-width:420px}
 .yvsf input{flex:1;min-width:0;padding:10px 14px;border-radius:999px;border:0;background:rgba(0,0,0,.26);color:#fff;font:600 14px/1.2 var(--sans)}
 .yvsf input::placeholder{color:rgba(255,255,255,.6)}
 .yvsf input:focus{outline:2px solid #fff;outline-offset:1px}
@@ -838,9 +836,7 @@ main{animation-delay:.1s}
     <div class="byek">Kingdom · 2026</div>
     <p class="byeh">That's our year.</p>
     <p class="byep">Thanks for every drop, every 🥄 and every gz in the channel. See you in 2027.</p>
-    <div class="cta"><button class="play" id="byeplay" type="button"><span class="pl" aria-hidden="true">▶</span> Play the 2026 story</button><a class="findme" href="#you">Find your 2026 →</a><a class="findme" href="#">Back to top ↑</a></div>
-    <p class="byeasof" id="byeasof"></p>
-  </section>
+    <div class="cta"><button class="play" id="byeplay" type="button"><span class="pl" aria-hidden="true">▶</span> Play the 2026 story</button><a class="findme" href="#you">Find your 2026 →</a><a class="findme" href="#">Back to top ↑</a></div>  </section>
 
 </main>
 
@@ -878,7 +874,11 @@ const DATA = {
     {t: "photo", k: "Most reacted post of the year", big: "Sig Man's Imbued heart", sub: "270 reactions. 1,366 superiors and 57.4M XP in.", img: "1507372489104429106.jpg", bg: "#ff5fa2", ink: "#2a0016", acc: "#ff8cc0", shapes: "c"},
     {t: "photo", k: "Luckiest 40 minutes", big: "2 Twisted bows", sub: "c_ollapse, October. Back to back.", img: "1560788703306326028.jpg", bg: "#f2e8d5", ink: "#3a2410", acc: "#ffd23f", shapes: "r", confetti: 1},
     {t: "quote", k: "Quote of the year", quote: "anyone need that", sub: "Chalked, posting Bwanuh's first Obligator. 148 reactions.", bg: "#e8e3ff", ink: "#2a1f66", acc: "#d4cbff", shapes: "c"},
-    {t: "stat", k: "The Fractured Archive", big: "26", u: "Obligators", count: 1, sub: "In the six weeks after it opened. 212 of us signed up for the launch.", icon: "Obligator", bg: "#7b2cff", ink: "#ffffff", acc: "#9757ff", shapes: "c"},
+    // All four raids on one slide, most kills first. The Archive's 15.6k is the clan total from the Archive section.
+    // Archive purples: 26 Obligators, 22 Horns of Bran, 21 Ascension crossbows, 17 Zorya's tomes (no pets or Rondaches).
+    {t: "list", k: "Raids", big: "42k+", u: "raids across all four", rows: () => [[15600, "The Fractured Archive", "Obligator", "86 purples posted"],
+      ...DATA.raids.map(r => [r.kc, r.name, r.icon, `${(r.rows.find(([l]) => l === "Purples posted") || [, "0"])[1]} purples posted`])]
+      .sort((a, b) => b[0] - a[0]).map(([kc, n, ic, note]) => [n, (kc / 1e3).toFixed(1) + "k", ic, note]), bg: "#7b2cff", ink: "#ffffff", acc: "#9757ff"},
     {t: "stat", k: "Summer Bingo", big: "813/813", small: 1, sub: "Wet Arm blacked out the whole board.", bg: "#0fd6c2", ink: "#002420", acc: "#64f2e4", shapes: "b", confetti: 1},
     {t: "stat", k: "Loot posted", big: () => short2(DATA.loot.total), u: "going by the screenshots", sub: () => `${DATA.loot.top[0][0]} posted ${short2(DATA.loot.top[0][1])} of it.`, icon: "Coins", bg: "#14210a", ink: "#c6f432", acc: "#22350f", shapes: "c"},
     {t: "end", k: "That was 2026", big: "Now find yours.", sub: "Your XP, your top boss, your Kingdom personality.", bg: "#ff4d2e", ink: "#fff4ee", acc: "#ff7a5c", shapes: "rc", btns: [["you", "Find your 2026 →"]]}
@@ -1269,9 +1269,7 @@ const who = n => `<a class="p" href="player.html?name=${encodeURIComponent(n)}">
 const fmt = n => typeof n === "number" ? n.toLocaleString() : n;
 const short = n => n >= 1e9 ? (n / 1e9).toFixed(2) + "B" : n >= 1e6 ? Math.round(n / 1e6) + "M" : n.toLocaleString();
 
-$("asof").textContent = DATA.asOf;
-$("byeasof").textContent = `Numbers ${DATA.asOf.charAt(0).toLowerCase() + DATA.asOf.slice(1)}, from Wise Old Man and the drops channel.`;
-$("byeplay").onclick = () => $("play").click();
+$("asof").textContent = DATA.asOf;$("byeplay").onclick = () => $("play").click();
 $("nums").innerHTML = DATA.numbers.map(([v, l]) => `<div><b>${fmt(v)}</b><small>${esc(l)}</small></div>`).join("");
 
 const SHOT = f => "img/recap-2026/" + f;
