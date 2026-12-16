@@ -229,7 +229,9 @@ a.p:hover{text-decoration:underline;text-underline-offset:4px}
 .slide .sgrid div{padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--sink) 13%,transparent)}
 .slide .sgrid b{display:block;font:900 26px/1 var(--sans);letter-spacing:-.04em}
 .slide .sgrid small{display:block;margin-top:4px;font:700 12px/1.2 var(--sans)}
-.slide .sraid div{padding:14px 14px 16px;animation:sin .5s ease both}
+/* Each raid's box shows its boss, fading to dark at the bottom so the white text reads on any slide colour */
+.slide .sraid div{padding:14px 14px 16px;animation:sin .5s ease both;min-height:150px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.9);
+  background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.25) 50%,rgba(0,0,0,.85) 100%),var(--rbg) center/cover no-repeat,#000}
 .slide .sraid div:nth-child(2){animation-delay:.08s}.slide .sraid div:nth-child(3){animation-delay:.16s}.slide .sraid div:nth-child(4){animation-delay:.24s}
 .slide .sraid .ico{display:block;width:48px;height:48px;margin-bottom:10px}
 .slide .sraid b{font-size:32px}
@@ -263,24 +265,29 @@ a.p:hover{text-decoration:underline;text-underline-offset:4px}
 /* Easter egg picture on a member's card: fades in a moment after the card. */
 .yegg{display:block;width:100%;max-width:485px;height:auto;margin:20px auto 4px;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.35);animation:yegg 1.4s ease 1.2s both}
 @keyframes yegg{from{opacity:0;transform:translateY(10px) scale(.97)}}
-.ycard::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--ybg)}
-.ycard .blob{position:absolute;z-index:-1;border-radius:50%;filter:blur(50px);opacity:.6}
+/* Dark card with the member's top boss across the top (--yh), fading into the card, and a glow in that boss's colour (--yt) at the bottom. */
+.ycard{--yc:#0b0d10}
+.ycard::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(ellipse 90% 45% at 100% 100%,color-mix(in srgb,var(--yt,#2a3a4a) 55%,transparent),transparent 75%),var(--yc)}
+.yhero{position:absolute;z-index:-1;top:0;left:0;right:0;aspect-ratio:1000/480;min-height:300px;background:var(--yh) 75% center/cover no-repeat;pointer-events:none}
+.ycard .ygrid div,.ycard .yp{-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.yhero::after{content:"";position:absolute;inset:-1px;background:linear-gradient(90deg,rgba(11,13,16,.88) 0%,rgba(11,13,16,.4) 42%,rgba(11,13,16,0) 68%),linear-gradient(180deg,rgba(11,13,16,0) 50%,var(--yc) 100%)}
+@media(max-width:560px){.yhero{background-position:88% center}.yhero::after{background:linear-gradient(90deg,rgba(11,13,16,.75) 0%,rgba(11,13,16,.2) 50%,rgba(11,13,16,0) 75%),linear-gradient(180deg,rgba(11,13,16,0) 45%,var(--yc) 100%)}}
 .yk{font:600 12px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;opacity:.85}
 .yn{margin-top:10px;font:800 clamp(38px,7vw,64px)/.95 var(--sans);letter-spacing:-.05em;word-break:break-word}
 .ywhy{margin-top:8px;font-size:14px;font-weight:600;opacity:.92}
 .ylist .yr{font:600 11px/1 var(--mono);opacity:.75;min-width:30px;text-align:right}
 .ylist .ye{font-weight:600;font-size:12px;opacity:.75}
-.yp{display:inline-block;margin-top:14px;padding:7px 14px;border-radius:999px;background:rgba(0,0,0,.28);font:700 14px/1 var(--sans)}
+.yp{display:inline-block;margin-top:14px;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);font:700 14px/1 var(--sans)}
 .ygrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
-.ygrid div{background:rgba(0,0,0,.24);border-radius:14px;padding:14px 14px 12px;min-width:0}
+.ygrid div{background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);border-radius:14px;padding:14px 14px 12px;min-width:0}
 .ygrid b{display:block;font:800 clamp(22px,3.2vw,30px)/1.05 var(--sans);letter-spacing:-.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ygrid small{display:block;margin-top:6px;font-size:12px;line-height:1.3;opacity:.9}
 .ygrid em{font-style:normal;font-weight:700}
 .yvs{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:6px}
-.yvs li{background:rgba(255,255,255,.14);border-radius:12px;padding:10px 14px;font-size:15px}
+.yvs li{background:rgba(255,255,255,.07);border-radius:12px;padding:10px 14px;font-size:15px}
 .yvs b{font-weight:800}
 .ylists{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-.ylist{background:rgba(0,0,0,.24);border-radius:14px;padding:12px 14px;min-width:0}
+.ylist{background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);border-radius:14px;padding:12px 14px;min-width:0}
 .ylt{margin-top:16px;font:600 11px/1.2 var(--mono);letter-spacing:.14em;text-transform:uppercase;opacity:.85}
 .ylist .ylt{margin-top:0}
 .yplay{position:relative;margin-top:14px;border:0;border-radius:999px;padding:13px 22px;background:#fff;color:#000;font:800 15px/1 var(--sans);cursor:pointer;box-shadow:0 10px 24px -10px rgba(0,0,0,.5)}
@@ -291,14 +298,14 @@ a.p:hover{text-decoration:underline;text-underline-offset:4px}
 .ylist li b{font-weight:800;white-space:nowrap}
 .ylist .ico{width:26px;height:26px}
 .ychips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.ychips span{display:inline-flex;align-items:center;gap:6px;background:rgba(0,0,0,.26);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600}
+.ychips span{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600}
 .ychips .hl{background:rgba(255,255,255,.2)}
 .ychips .ico{width:22px;height:22px}
 @media(max-width:560px){.ylists{grid-template-columns:1fr}}
-.ypost{margin-top:12px;background:rgba(0,0,0,.24);border-radius:14px;padding:14px;font-size:14px}
+.ypost{margin-top:12px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);border-radius:14px;padding:14px;font-size:14px}
 .ypost b{font-weight:700}
 .yraids{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:8px}
-.yraids div{background:rgba(0,0,0,.24);border-radius:14px;padding:12px 14px;min-width:0}
+.yraids div{background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);border-radius:14px;padding:12px 14px;min-width:0}
 .yraids div.z{opacity:.55}
 .yraids div.rbg{min-height:118px;display:flex;flex-direction:column;justify-content:flex-end;text-shadow:0 1px 3px rgba(0,0,0,.9);
   background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.25) 50%,rgba(0,0,0,.85) 100%),var(--rbg) center/cover no-repeat,#000}
@@ -312,12 +319,12 @@ a.p:hover{text-decoration:underline;text-underline-offset:4px}
 .byeh{margin:14px 0 0;font:800 clamp(40px,7vw,72px)/.95 var(--sans);letter-spacing:-.05em}
 .byep{margin:14px 0 0;max-width:44ch;color:var(--mute);font-size:17px;line-height:1.5}
 .bye .cta{justify-content:center}.yvsf{display:flex;gap:8px;margin-top:8px;max-width:420px}
-.yvsf input{flex:1;min-width:0;padding:10px 14px;border-radius:999px;border:0;background:rgba(0,0,0,.26);color:#fff;font:600 14px/1.2 var(--sans)}
+.yvsf input{flex:1;min-width:0;padding:10px 14px;border-radius:999px;border:0;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);color:#fff;font:600 14px/1.2 var(--sans)}
 .yvsf input::placeholder{color:rgba(255,255,255,.6)}
 .yvsf input:focus{outline:2px solid #fff;outline-offset:1px}
 .yvsf button{border:0;border-radius:999px;padding:0 16px;background:#fff;color:#000;font:700 13px/1 var(--sans);cursor:pointer}
 .yvsmsg{margin:8px 0 0;font-size:13px;opacity:.9}
-.ycmp{margin-top:10px;background:rgba(0,0,0,.24);border-radius:14px;padding:12px 14px;animation:pop .4s ease both}
+.ycmp{margin-top:10px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);border-radius:14px;padding:12px 14px;animation:pop .4s ease both}
 .ych{display:flex;justify-content:space-between;gap:10px}
 .ycr{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px}
 .ych{padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.2);font:800 15px/1.2 var(--sans)}
@@ -1625,13 +1632,23 @@ $("quotes-list").innerHTML = DATA.quotes.map(([q, who, about, r], i) => `<figure
   const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November"];
   const EHB = e => e >= 10 ? Math.round(e).toLocaleString() : e.toFixed(1); // hours, whole once it's 10+
   const days = h => h >= 48 ? `${(h / 24).toFixed(h >= 240 ? 0 : 1)} days` : `${Math.round(h)} hours`;
-  const BG = [["#7c3aed", "#ec4899"], ["#f97316", "#ef4444"], ["#0ea5e9", "#22c55e"], ["#eab308", "#ec4899"], ["#14b8a6", "#7c3aed"], ["#ef4444", "#7c3aed"]];
+  // The card's backdrop is the member's top boss (most hours, m.b[0]): a picture in img/recap-2026/bosses/ and a glow colour to match.
+  // Raids use the raid art; members with no boss kills get Lumbridge Castle.
+  const HERO = {"Phosani's Nightmare": ["phosanis-nightmare", "#4b2a6b"], "The Corrupted Gauntlet": ["corrupted-gauntlet", "#6b1118"], "Yama": ["yama", "#7a2a0a"], "Vardorvis": ["vardorvis", "#5a1a1a"],
+    "Araxxor": ["araxxor", "#29452a"], "Doom of Mokhaiotl": ["doom-of-mokhaiotl", "#6b4410"], "Brutus": ["brutus", "#5a3a20"], "Duke Sucellus": ["duke-sucellus", "#1f4a48"], "The Leviathan": ["the-leviathan", "#123f55"],
+    "Vorkath": ["vorkath", "#1f4a5e"], "Alchemical Hydra": ["alchemical-hydra", "#3f4a14"], "The Whisperer": ["the-whisperer", "#3a1f5e"], "Maggot King": ["maggot-king", "#4a4a1a"], "The Royal Titans": ["the-royal-titans", "#5a2a3a"],
+    "Lunar Chests": ["lunar-chests", "#3a1a3e"], "TzTok-Jad": ["tztok-jad", "#7a2a0a"], "Zulrah": ["zulrah", "#1f4a2a"], "Nex": ["nex", "#3a1f5e"], "Giant Mole": ["giant-mole", "#4a3a20"], "Corporeal Beast": ["corporeal-beast", "#1f3a4a"],
+    "Tempoross": ["tempoross", "#123f55"], "King Black Dragon": ["king-black-dragon", "#3a1a1a"], "Barrows Chests": ["barrows-chests", "#2f3a2a"], "Sol Heredit": ["sol-heredit", "#6b4a10"], "Phantom Muspah": ["phantom-muspah", "#1f3a5e"],
+    "Artio": ["artio", "#3a2a1a"], "Calvarion": ["calvarion", "#2a3a2a"],
+    "Chambers of Xeric": ["raid-cox", "#1d4a1a"], "CoX: Challenge Mode": ["raid-cox", "#1d4a1a"], "Theatre of Blood": ["raid-tob", "#6b1118"], "ToB: Hard Mode": ["raid-tob", "#6b1118"],
+    "Tombs of Amascut": ["raid-toa", "#7a4a10"], "ToA: Expert": ["raid-toa", "#7a4a10"], "The Fractured Archive": ["raid-tfa", "#5a1a0a"]};
+  const hero = m => { const [f, tint] = HERO[m.b[0]?.[0]] || ["none", "#2a3a4a"]; return {src: `img/recap-2026/bosses/${f}.jpg`, tint}; };
   function show(m, push){
-    const [a, b] = BG[[...m.n].reduce((s, c) => s + c.charCodeAt(0), 0) % BG.length];
+    const hb = hero(m);
     const [tt, why] = title(m);
     const rx = rank(x => x.xp, m.xp), rb = rank(x => x.ehb, m.ehb), rp = rank(x => x.ehp, m.ehp), best = Math.min(rx, rb, rp);
     const k = key(m.n), pets = DATA.pets.filter(([p]) => key(p) === k).map(([, pet]) => pet), drops = firstBy([...(m.hd || []), ...DATA.collage.filter(([, p]) => key(p) === k).map(([it]) => it), ...DATA.hl.filter(([p]) => key(p) === k).map(([, it]) => it)]);
-    const card = $("ycard"); card.hidden = false; card.style.setProperty("--ybg", `linear-gradient(140deg,${a},${b})`);
+    const card = $("ycard"); card.hidden = false; card.style.setProperty("--yh", `url('${hb.src}')`); card.style.setProperty("--yt", hb.tint);
     const cell = (v, l) => `<div><b>${v}</b><small>${l}</small></div>`;
     const list = (t, items) => items.length ? `<div class="ylist"><div class="ylt">${t}</div><ol>${items.join("")}</ol></div>` : "";
     // Clan comparisons: only the ones that say something.
@@ -1646,7 +1663,7 @@ $("quotes-list").innerHTML = DATA.quotes.map(([q, who, about, r], i) => `<figure
     if (m.lv) vs.push(`You posted <b>${short2(m.lv)}</b> of loot${m.bd ? `. Best of it: <b>${esc(m.bd[0])}</b>` : ""}`);
     // Best month only means something when they posted more than once.
     if (m.bm && m.dp > 1) vs.push(`Your best month was <b>${MONTHS[m.bm[0]]}</b>, with <b>${short2(m.bm[1])}</b> of loot posted`);
-    if (m.sp) vs.push(`Your ${m.dp} ${m.dp === 1 ? "post" : "posts"} in the drops channel got <b>${m.sp.toLocaleString()} 🥄</b> in total`);    card.innerHTML = `<span class="blob" style="width:260px;height:260px;right:-80px;top:-90px;background:${b}"></span><span class="blob" style="width:200px;height:200px;left:-60px;bottom:-80px;background:#fff;opacity:.18"></span>
+    if (m.sp) vs.push(`Your ${m.dp} ${m.dp === 1 ? "post" : "posts"} in the drops channel got <b>${m.sp.toLocaleString()} 🥄</b> in total`);    card.innerHTML = `<div class="yhero" aria-hidden="true"></div>
       <div class="yk">Kingdom · Your 2026</div><div class="yn">${esc(m.n)}</div><div class="yp">${esc(badge(m, tt))}</div><div class="ywhy">${esc(why)}</div>
       <button type="button" class="yplay" id="yplay">▶ Play your 2026</button>
       <div class="ygrid">
@@ -1706,9 +1723,9 @@ $("quotes-list").innerHTML = DATA.quotes.map(([q, who, about, r], i) => `<figure
   async function cardImage(m){
     await document.fonts.ready;
     const W = 1080, P = 64, CW = W - P * 2;
-    const [a, b] = BG[[...m.n].reduce((s, c) => s + c.charCodeAt(0), 0) % BG.length];
+    const hb = hero(m), heroImg = loadImg(hb.src);
     const [tt, why] = title(m);
-    const rx = rank(x => x.xp, m.xp), rb = rank(x => x.ehb, m.ehb), rp = rank(x => x.ehp, m.ehp), best = Math.min(rx, rb, rp);
+    const rx = rank(x => x.xp, m.xp), rb = rank(x => x.ehb, m.ehb), rp = rank(x => x.ehp, m.ehp);
     const k = key(m.n), pets = DATA.pets.filter(([p]) => key(p) === k).map(([, pet]) => pet);
     const drops = firstBy([...(m.hd || []), ...DATA.collage.filter(([, p]) => key(p) === k).map(([it]) => it), ...DATA.hl.filter(([p]) => key(p) === k).map(([, it]) => it)]);
     const hl = rondaches(k, [...drops, ...counted(pets)]).slice(0, 10);
@@ -1721,7 +1738,7 @@ $("quotes-list").innerHTML = DATA.quotes.map(([q, who, about, r], i) => `<figure
     const SANS = getComputedStyle(document.body).getPropertyValue("--sans") || "sans-serif", MONO = getComputedStyle(document.body).getPropertyValue("--mono") || "monospace";
     const font = (w, s, f = SANS) => x.font = `${w} ${s}px ${f}`;
     const fit = (t, max) => { t = String(t); if (x.measureText(t).width <= max) return t; while (t.length > 1 && x.measureText(t + "…").width > max) t = t.slice(0, -1); return t + "…"; };
-    const box = (bx, by, bw, bh, r = 22, fill = "rgba(0,0,0,.24)") => { x.fillStyle = fill; x.beginPath(); x.roundRect(bx, by, bw, bh, r); x.fill(); };
+    const box = (bx, by, bw, bh, r = 22, fill = "rgba(255,255,255,.08)") => { x.fillStyle = fill; x.beginPath(); x.roundRect(bx, by, bw, bh, r); x.fill(); };
     const label = (t, lx, ly) => { font(600, 20, MONO); x.fillStyle = "rgba(255,255,255,.85)"; x.fillText(t.toUpperCase().split("").join(String.fromCharCode(8202)), lx, ly); };
     x.textBaseline = "alphabetic"; x.fillStyle = "#fff";
     let y = P + 22;
@@ -1731,7 +1748,7 @@ $("quotes-list").innerHTML = DATA.quotes.map(([q, who, about, r], i) => `<figure
     y += 22 + ns * .9; x.fillStyle = "#fff"; x.fillText(m.n, P, y);
     // Title pill and the reason for it.
     const badgeTxt = badge(m, tt); font(700, 28); const bw = x.measureText(badgeTxt).width + 44;
-    y += 30; box(P, y, bw, 54, 27, "rgba(0,0,0,.28)"); x.fillStyle = "#fff"; x.fillText(badgeTxt, P + 22, y + 37);
+    y += 30; box(P, y, bw, 54, 27, "rgba(255,255,255,.12)"); x.fillStyle = "#fff"; x.fillText(badgeTxt, P + 22, y + 37);
     y += 54 + 40; font(600, 26); x.fillStyle = "rgba(255,255,255,.92)"; x.fillText(fit(why, CW), P, y);
     // 3 × 3 stat grid, as on the card.
     const cells = [[m.bk.toLocaleString(), "boss kills"], [Math.round(m.ehb).toLocaleString(), `hours bossed · #${rb}`], [m.rk.toLocaleString(), "raids completed"],
@@ -1783,18 +1800,20 @@ $("quotes-list").innerHTML = DATA.quotes.map(([q, who, about, r], i) => `<figure
         if (imgs[h]) { const im = imgs[h], r = Math.min(30 / im.width, 30 / im.height); x.drawImage(im, tx + (30 - im.width * r) / 2, y + 11 + (30 - im.height * r) / 2, im.width * r, im.height * r); tx += 36; }
         x.fillStyle = "#fff"; x.fillText(tx0, tx, y + 34); cx += w + 12; }
       y += ch + 28; };
-    chips("Milestones this year", m.ms || [], "rgba(0,0,0,.24)");
+    chips("Milestones this year", m.ms || [], "rgba(255,255,255,.08)");
     chips("Highlights", hl, "rgba(255,255,255,.2)");
     // Footer.
     y += 12; x.fillStyle = "rgba(255,255,255,.35)"; x.fillRect(P, y, CW, 2); y += 50;
     font(600, 22, MONO); x.fillStyle = "#fff"; x.fillText("KINGDOMOSRS.COM/RECAP-2026", P, y);
     font(600, 22); x.fillStyle = "rgba(255,255,255,.85)"; const tag = "OSRS PvM & Social Clan"; x.fillText(tag, W - P - x.measureText(tag).width, y);
     const H = Math.ceil(y + P - 10);
-    // Background: the card's gradient with the same two soft blobs, then the content on top.
-    const out = document.createElement("canvas"); out.width = W; out.height = H; const o = out.getContext("2d");
-    const g = o.createLinearGradient(0, 0, W * Math.cos(Math.PI / 18), H); g.addColorStop(0, a); g.addColorStop(1, b); o.fillStyle = g; o.fillRect(0, 0, W, H);
-    o.globalAlpha = .55; o.fillStyle = b; o.beginPath(); o.arc(W - 90, 60, 300, 0, Math.PI * 2); o.fill();
-    o.globalAlpha = .18; o.fillStyle = "#fff"; o.beginPath(); o.arc(40, H - 40, 240, 0, Math.PI * 2); o.fill(); o.globalAlpha = 1;
+    // Background, as on the card: dark, the top boss across the top fading in from the left and down into the card, and a glow in its colour at the bottom.
+    const out = document.createElement("canvas"); out.width = W; out.height = H; const o = out.getContext("2d"), BGC = "#0b0d10";
+    o.fillStyle = BGC; o.fillRect(0, 0, W, H);
+    const glow = o.createRadialGradient(W, H, 0, W, H, W * .9); glow.addColorStop(0, hb.tint); glow.addColorStop(1, "rgba(11,13,16,0)"); o.globalAlpha = .55; o.fillStyle = glow; o.fillRect(0, 0, W, H); o.globalAlpha = 1;
+    const hi = await heroImg; if (hi) { const hh = W * hi.height / hi.width; o.drawImage(hi, 0, 0, W, hh);
+      const side = o.createLinearGradient(0, 0, W, 0); side.addColorStop(0, "rgba(11,13,16,.88)"); side.addColorStop(.42, "rgba(11,13,16,.4)"); side.addColorStop(.68, "rgba(11,13,16,0)"); o.fillStyle = side; o.fillRect(0, 0, W, hh);
+      const down = o.createLinearGradient(0, hh * .5, 0, hh); down.addColorStop(0, "rgba(11,13,16,0)"); down.addColorStop(1, BGC); o.fillStyle = down; o.fillRect(0, hh * .5 - 1, W, hh * .5 + 2); }
     o.drawImage(c, 0, 0, W, H, 0, 0, W, H);
     return new Promise(res => out.toBlob(res, "image/png"));
   }
@@ -1828,7 +1847,7 @@ $("quotes-list").innerHTML = DATA.quotes.map(([q, who, about, r], i) => `<figure
     const cell = (v, l) => `<div><b>${esc(v)}</b><small>${esc(l)}</small></div>`;
     if (m.rd) { const done = RAIDS.filter(([, , , a]) => m.rd[a] > 0), tot = done.reduce((s, [, , , a]) => s + m.rd[a], 0);
       S.push({t: "custom", k: "Your raids", big: tot.toLocaleString(), u: tot === 1 ? "raid" : "raids", html: `<div class="sgrid sraid">${done.map(([s, n, ic, a, b, tag]) =>
-        `<div>${ICON(ic) || ""}<b>${m.rd[a].toLocaleString()}</b><small>${esc(n)}</small>${b != null && m.rd[b] ? `<small class="sx2">${m.rd[b].toLocaleString()} ${tag}</small>` : ""}</div>`).join("")}</div>`, ...col()}); }
+        `<div style="--rbg:url('${RAID_BG(s)}')"><b>${m.rd[a].toLocaleString()}</b><small>${esc(n)}</small>${b != null && m.rd[b] ? `<small class="sx2">${m.rd[b].toLocaleString()} ${tag}</small>` : ""}</div>`).join("")}</div>`, ...col()}); }
     if ((m.rd ? 0 : m.rk) + m.c + m.l + m.n99 > 0) S.push({t: "custom", k: "The rest of it", big: "And also…", html: `<div class="sgrid">${[[m.rd ? 0 : m.rk, "raids"], [m.c, "clues"], [m.l, "new log slots"], [m.n99, m.n99 === 1 ? "new 99" : "new 99s"]].filter(([v]) => v > 0).map(([v, l]) => cell(v.toLocaleString(), l)).join("")}</div>`, ...col()});
     if (m.lv) S.push({k: "Loot you posted", big: short2(m.lv), u: "GP in the drops channel", icon: m.bd && m.bd[0],
       sub: `${m.bd ? `Best of it: ${m.bd[0]} (${short2(m.bd[1])}).` : ""}${m.sp ? ` Across your ${m.dp} ${m.dp === 1 ? "post" : "posts"}, the clan gave you ${m.sp} 🥄.` : ""}`, ...col()});
