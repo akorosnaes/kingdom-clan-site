@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Recent Data | Kingdom</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#080808">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#080808;--panel:#121212;--panel2:#1c1c1c;--line:#232323;--line2:#333;--ink:#fff;--mute:#9a9a9a;--dim:#5f5f5f;
+--sans:Geist,Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:"Geist Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scrollbar-gutter:stable}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+
+/* Nav */
+nav{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:center;gap:2px;padding:12px;border-bottom:1px solid var(--line);background:rgba(8,8,8,.88);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+nav a{color:var(--mute);text-decoration:none;padding:6px 14px;font-size:14px;font-weight:500;border-radius:6px;transition:color .15s}
+nav a:hover{color:#fff}
+nav a.on{color:#fff;background:var(--panel2)}
+nav a.navbtn{margin-left:10px;background:#5865F2;color:#fff;font-weight:600;white-space:nowrap}
+nav a.navbtn:hover{background:#4752C4}
+.navsoc{position:absolute;right:16px;top:50%;transform:translateY(-50%);display:flex;gap:2px}
+nav .navsoc a{display:grid;place-items:center;padding:7px}
+.navsoc svg,.fsoc svg{width:18px;height:18px;display:block}
+.navsoc img,.fsoc img{height:18px;width:auto;display:block;opacity:.75;transition:opacity .15s}
+.navsoc a:hover img,.fsoc a:hover img{opacity:1}
+.fsoc{display:none}
+footer a.staff{color:inherit;text-decoration:none}
+footer a.staff:hover{color:#fff}
+.fsoc a{display:grid;place-items:center;padding:8px;color:var(--mute)}
+@media(max-width:1120px){nav{justify-content:safe center;overflow-x:auto;scrollbar-width:none}.navsoc{position:static;transform:none;margin-left:8px}}
+@media(max-width:760px){nav{justify-content:safe center;overflow-x:auto;scrollbar-width:none}nav .navlogo,nav .long{display:none}nav a{white-space:nowrap;padding:6px 10px}}
+.navlogo{height:22px;width:auto;display:block;margin-right:12px}
+@media(max-width:600px){nav{gap:0;padding:10px 4px;justify-content:safe center;overflow-x:auto}nav a{padding:6px 7px;font-size:13px;white-space:nowrap}nav .navlogo,nav .long,.navsoc{display:none}.fsoc{display:flex;justify-content:center;gap:8px;margin:-12px 0 14px}nav a.navbtn{margin-left:4px}}
+
+/* Page title */
+.phero{max-width:1080px;margin:0 auto;padding:64px 20px 0}
+.phero h1{margin:0;font:600 clamp(36px,6vw,56px)/1.05 var(--sans);letter-spacing:-.04em}
+.phero p{margin:14px 0 0;font:500 12px/1.4 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+main{max-width:1080px;margin:0 auto;padding:8px 20px 72px}
+
+/* Section headers, labels, shared bits */
+.sec{margin-top:56px}
+.sech{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid var(--line2)}
+.sech h2{margin:0;font:600 clamp(22px,3vw,28px)/1.1 var(--sans);letter-spacing:-.03em}
+.sech small{font:500 12px/1 var(--mono);color:var(--mute);letter-spacing:.06em}
+.mlab{font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.rk{flex:none;display:inline-grid;place-items:center;min-width:22px;font:500 13px/1 var(--mono);color:var(--dim)}
+.rk.m1{color:#fff}
+.msg{padding:28px 0;color:var(--mute);font-size:14px}
+.ghost{background:none;border:1px solid var(--line2);border-radius:6px;color:#fff;padding:8px 16px;font:500 13px/1.2 var(--sans);cursor:pointer;transition:border-color .15s}
+.ghost:hover{border-color:#fff}
+
+footer{text-align:center;padding:28px 20px;color:var(--dim);font:12px/1 var(--mono);letter-spacing:.04em;border-top:1px solid var(--line)}
+
+/* One quiet entrance for the page */
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.phero,main{animation:fade .6s ease both}
+main{animation-delay:.1s}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+
+/* Recent data: everything TempleOSRS's recent collection log endpoint returns for the clan */
+.sum{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:28px}
+.sum div{background:var(--panel);border-radius:10px;padding:14px 16px}
+.sum small{display:block;font:500 10px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.sum b{font:600 20px/1.4 var(--sans)}
+@media(max-width:600px){.sum{grid-template-columns:1fr 1fr}}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:24px}
+.tools input[type=search]{flex:1;min-width:200px;background:var(--panel);border:1px solid var(--line2);border-radius:6px;color:#fff;padding:9px 12px;font:500 14px/1.2 var(--sans)}
+.tools label{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--mute);cursor:pointer}
+.tops{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+@media(max-width:700px){.tops{grid-template-columns:1fr}}
+.top{background:var(--panel);border-radius:10px;padding:14px 16px}
+.top ol{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:4px}
+.top li{display:flex;gap:10px;font-size:14px;cursor:pointer}
+.top li:hover span{text-decoration:underline}
+.top li b{margin-left:auto;font:500 13px/1.5 var(--mono);color:var(--mute)}
+.wrap{margin-top:24px;background:var(--panel);border-radius:10px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{padding:10px 14px;text-align:left;font:500 10px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);white-space:nowrap;cursor:pointer;user-select:none}
+th.on{color:#fff}
+td{padding:7px 14px;white-space:nowrap;vertical-align:middle}
+tbody tr:nth-child(odd){background:rgba(255,255,255,.025)}
+td.t{font:500 13px/1.2 var(--mono);color:var(--mute)}
+td.t small{display:block;color:var(--dim);font-size:11px;margin-top:2px}
+td a{color:#fff;text-decoration:none}
+td a:hover{text-decoration:underline}
+.it{display:flex;align-items:center;gap:10px}
+.ic{flex:none;width:28px;height:28px;display:grid;place-items:center}
+.ic img{max-width:28px;max-height:28px;display:block}
+.star{color:#e8b923;font-size:12px;margin-left:4px}
+td.id{font:500 12px/1 var(--mono);color:var(--dim)}
+/* Faint film grain over the whole page, so the flat black has some depth. Still, never in the way of clicks. */
+body::after{content:"";position:fixed;inset:0;z-index:100;pointer-events:none;opacity:.035;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'180'%20height%3D'180'%3E%3Cfilter%20id%3D'n'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'.85'%20numOctaves%3D'3'%20stitchTiles%3D'stitch'%2F%3E%3CfeColorMatrix%20type%3D'saturate'%20values%3D'0'%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D'100%25'%20height%3D'100%25'%20filter%3D'url(%23n)'%2F%3E%3C%2Fsvg%3E") 0 0/180px}
+</style>
+</head>
+<body>
+<nav><svg class="navlogo" viewBox="0 0 212 146" width="32" height="22" aria-hidden="true"><defs><linearGradient id="kn-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6f6f6"/><stop offset=".55" stop-color="#d9d9d9"/><stop offset="1" stop-color="#aeaeae"/></linearGradient>
+<mask id="kn-notch" maskUnits="userSpaceOnUse" x="0" y="0" width="212" height="146"><rect width="212" height="146" fill="#fff"/><circle cx="70" cy="56.5" r="22.5" fill="#000"/><circle cx="142" cy="56.5" r="22.5" fill="#000"/></mask></defs><path d="M106 1 L138 33 L142 40 L158 50 L210 31 L174 107 L38 107 L2 31 L54 50 L70 40 L74 33 Z" fill="url(#kn-fill)" mask="url(#kn-notch)"/><rect x="39" y="121" width="134" height="22" rx="1.5" fill="#b9b9b9"/></svg><a href="/">Home</a><a href="about.html">About Us</a><a href="members.html">Members</a><a href="bosses.html">Leaderboards</a><a href="events.html">Events</a><a href="bingo.html">Bingo</a><a href="draft.html"><span class="long">Bingo </span>Draft</a><a class="staffnav" href="bingo-stats.html" hidden><span class="long">Bingo </span>Stats</a><a class="navbtn" href="https://discord.gg/kingdomclan">Apply<span class="long"> on Discord</span></a><span class="navsoc"><a href="https://x.com/Kingdom_OSRS" target="_blank" rel="noopener" aria-label="Kingdom on X (Twitter)" title="X (Twitter)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a><a href="https://wiseoldman.net/groups/1152" target="_blank" rel="noopener" aria-label="Kingdom on Wise Old Man" title="Wise Old Man"><img src="wom.png" alt=""></a><a href="https://templeosrs.com/groups/overview.php?id=1710" target="_blank" rel="noopener" aria-label="Kingdom on TempleOSRS" title="TempleOSRS"><img src="temple.png" alt=""></a></span></nav>
+<script>if(/(^|;\s*)kd_staff=1/.test(document.cookie))document.querySelectorAll(".staffnav").forEach(a=>a.hidden=false)</script>
+<header class="phero">
+  <h1>Recent data</h1>
+  <p id="sub">TempleOSRS · recent collection log items</p>
+</header>
+<main>
+  <div class="sum" id="sum"></div>
+  <div class="tools">
+    <input type="search" id="q" placeholder="Filter by player or item" aria-label="Filter by player or item">
+    <label><input type="checkbox" id="notable"> Notable only</label>
+    <button class="ghost" type="button" id="csv">Download CSV</button>
+    <button class="ghost" type="button" id="json">Download JSON</button>
+    <button class="ghost" type="button" id="reload">Refresh</button>
+  </div>
+  <div class="tops">
+    <div class="top"><div class="mlab">Most items · players</div><ol id="topP"></ol></div>
+    <div class="top"><div class="mlab">Most received · items</div><ol id="topI"></ol></div>
+  </div>
+  <div class="wrap"><table>
+    <thead><tr><th data-k="t" class="on">When</th><th data-k="p">Player</th><th data-k="i">Item</th><th data-k="id">Item ID</th></tr></thead>
+    <tbody id="rows"><tr><td colspan="4" class="msg">Loading…</td></tr></tbody>
+  </table></div>
+  <p class="msg" id="src"></p>
+</main>
+<footer><span class="fsoc"><a href="https://x.com/Kingdom_OSRS" target="_blank" rel="noopener" aria-label="Kingdom on X (Twitter)" title="X (Twitter)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a><a href="https://wiseoldman.net/groups/1152" target="_blank" rel="noopener" aria-label="Kingdom on Wise Old Man" title="Wise Old Man"><img src="wom.png" alt=""></a><a href="https://templeosrs.com/groups/overview.php?id=1710" target="_blank" rel="noopener" aria-label="Kingdom on TempleOSRS" title="TempleOSRS"><img src="temple.png" alt=""></a></span>Kingdom · <a class="staff" href="admin.html">Staff</a></footer>
+
+<script>
+// Everything TempleOSRS keeps for the clan's recent collection log items. The endpoint returns at most 200 (the newest),
+// so this is roughly the last week or two. Not linked anywhere and kept out of search results.
+const GROUP = 1710, PATH = `collection-log/group_recent_items.php?group=${GROUP}&count=200`;
+const SOURCES = ["/api/temple/" + PATH, "https://templeosrs.com/api/" + PATH];
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const WIKI = "https://oldschool.runescape.wiki/images/";
+const wikiFile = n => WIKI + encodeURIComponent(n.charAt(0).toUpperCase() + n.slice(1).replace(/ /g, "_")) + ".png";
+const ago = t => { const m = Math.max(1, Math.round((Date.now() - t) / 6e4)); return m < 60 ? `${m}m ago` : m < 1440 ? `${Math.round(m / 60)}h ago` : `${Math.round(m / 1440)}d ago`; };
+const when = t => new Date(t).toLocaleString(undefined, {month: "short", day: "numeric", hour: "2-digit", minute: "2-digit"});
+let all = [], sortK = "t", sortDir = -1;
+
+async function load(){
+  $("rows").innerHTML = `<tr><td colspan="4" class="msg">Loading…</td></tr>`;
+  for (const u of SOURCES) {
+    try { const j = await (await fetch(u, {cache: "no-store"})).json();
+      if (!j || !j.data) throw new Error("no data");
+      all = Object.values(j.data).filter(x => x && x.name).map(x => ({p: x.player_name_with_capitalization || x.player, i: x.name, id: x.id, n: !!x.notable_item, t: (x.date_unix || 0) * 1000, raw: x}));
+      $("src").innerHTML = `Source: <a href="https://templeosrs.com/api/${esc(PATH)}" target="_blank" rel="noopener" style="color:#fff">templeosrs.com/api/${esc(PATH)}</a> · loaded ${new Date().toLocaleTimeString()}`;
+      return render();
+    } catch (e) { console.warn(u, e); }
+  }
+  $("rows").innerHTML = `<tr><td colspan="4" class="msg">Couldn't load the data from TempleOSRS. Try Refresh.</td></tr>`;
+}
+
+function counts(f){ const m = new Map(); for (const x of all) m.set(f(x), (m.get(f(x)) || 0) + 1); return [...m].sort((a, b) => b[1] - a[1]); }
+
+function render(){
+  const q = $("q").value.trim().toLowerCase(), onlyN = $("notable").checked;
+  const list = all.filter(x => (!onlyN || x.n) && (!q || x.p.toLowerCase().includes(q) || x.i.toLowerCase().includes(q)))
+    .sort((a, b) => { const A = a[sortK], B = b[sortK]; return (typeof A === "string" ? A.localeCompare(B) : A - B) * sortDir || b.t - a.t; });
+  const ts = all.map(x => x.t).filter(Boolean), players = new Set(all.map(x => x.p.toLowerCase()));
+  $("sum").innerHTML = [["Items", all.length], ["Players", players.size], ["Notable", all.filter(x => x.n).length],
+    ["Covers", ts.length ? `${new Date(Math.min(...ts)).toLocaleDateString(undefined, {month: "short", day: "numeric"})} – now` : "–"]]
+    .map(([l, v]) => `<div><small>${l}</small><b>${v}</b></div>`).join("");
+  const top = (id, rows) => $(id).innerHTML = rows.slice(0, 10).map(([k, n]) => `<li data-q="${esc(k)}"><span>${esc(k)}</span><b>${n}</b></li>`).join("");
+  top("topP", counts(x => x.p)); top("topI", counts(x => x.i));
+  $("rows").innerHTML = list.map(x => `<tr>
+    <td class="t">${when(x.t)}<small>${ago(x.t)}</small></td>
+    <td><a href="player.html?name=${encodeURIComponent(x.p)}">${esc(x.p)}</a></td>
+    <td><span class="it"><span class="ic"><img src="${wikiFile(x.i)}" alt="" loading="lazy" data-alt="${x.id ? `https://static.runelite.net/cache/item/icon/${x.id}.png` : ""}" onerror="if(this.dataset.alt){this.src=this.dataset.alt;this.dataset.alt=''}else this.remove()"></span>${esc(x.i)}${x.n ? `<span class="star" title="Notable item">★</span>` : ""}</span></td>
+    <td class="id">${x.id ?? ""}</td></tr>`).join("") || `<tr><td colspan="4" class="msg">Nothing matches.</td></tr>`;
+  document.querySelectorAll("th").forEach(th => th.classList.toggle("on", th.dataset.k === sortK));
+}
+
+const download = (name, text, type) => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], {type})); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); };
+const csvCell = v => /[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v);
+$("csv").onclick = () => download("kingdom-recent-collection-log.csv", ["date,player,item,item_id,notable", ...all.map(x => [x.raw.date, x.p, x.i, x.id, x.n].map(csvCell).join(","))].join("\n"), "text/csv");
+$("json").onclick = () => download("kingdom-recent-collection-log.json", JSON.stringify(all.map(x => x.raw), null, 2), "application/json");
+$("reload").onclick = load;
+$("q").oninput = render; $("notable").onchange = render;
+document.querySelector("thead").onclick = e => { const k = e.target.dataset.k; if (!k) return; sortDir = k === sortK ? -sortDir : (k === "t" ? -1 : 1); sortK = k; render(); };
+document.querySelector(".tops").onclick = e => { const li = e.target.closest("li"); if (li) { $("q").value = li.dataset.q; render(); } };
+load();
+</script>
+</body>
+</html>
