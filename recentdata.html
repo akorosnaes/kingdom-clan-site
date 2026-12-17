@@ -107,7 +107,7 @@ body::after{content:"";position:fixed;inset:0;z-index:100;pointer-events:none;op
 <script>if(/(^|;\s*)kd_staff=1/.test(document.cookie))document.querySelectorAll(".staffnav").forEach(a=>a.hidden=false)</script>
 <header class="phero">
   <h1>Recent data</h1>
-  <p id="sub">TempleOSRS · recent collection log items</p>
+  <p id="sub">TempleOSRS · clan collection log history</p>
 </header>
 <main>
   <div class="sum" id="sum"></div>
@@ -126,15 +126,20 @@ body::after{content:"";position:fixed;inset:0;z-index:100;pointer-events:none;op
     <thead><tr><th data-k="t" class="on">When</th><th data-k="p">Player</th><th data-k="i">Item</th><th data-k="id">Item ID</th></tr></thead>
     <tbody id="rows"><tr><td colspan="4" class="msg">Loading…</td></tr></tbody>
   </table></div>
+  <div class="tools" id="morebox" hidden><button class="ghost" type="button" id="more"></button></div>
   <p class="msg" id="src"></p>
 </main>
 <footer><span class="fsoc"><a href="https://x.com/Kingdom_OSRS" target="_blank" rel="noopener" aria-label="Kingdom on X (Twitter)" title="X (Twitter)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a><a href="https://wiseoldman.net/groups/1152" target="_blank" rel="noopener" aria-label="Kingdom on Wise Old Man" title="Wise Old Man"><img src="wom.png" alt=""></a><a href="https://templeosrs.com/groups/overview.php?id=1710" target="_blank" rel="noopener" aria-label="Kingdom on TempleOSRS" title="TempleOSRS"><img src="temple.png" alt=""></a></span>Kingdom · <a class="staff" href="admin.html">Staff</a></footer>
 
 <script>
-// Everything TempleOSRS keeps for the clan's recent collection log items. The endpoint returns at most 200 (the newest),
-// so this is roughly the last week or two. Not linked anywhere and kept out of search results.
+// The clan's collection log history. /api/recentdata is our own archive (netlify/functions/recentdata*.mjs): a one-time
+// backfill of every member's Temple history, then the group feed added daily, never dropping old items.
+// Temple's live group feed (its newest 200) is merged on top so the page is current between collector runs.
+// Not linked anywhere and kept out of search results.
 const GROUP = 1710, PATH = `collection-log/group_recent_items.php?group=${GROUP}&count=200`;
-const SOURCES = ["/api/temple/" + PATH, "https://templeosrs.com/api/" + PATH];
+const LIVE = ["/api/temple/" + PATH, "https://templeosrs.com/api/" + PATH];
+const PAGE = 500;
+let shown = PAGE, status = null;
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const WIKI = "https://oldschool.runescape.wiki/images/";
@@ -145,15 +150,22 @@ let all = [], sortK = "t", sortDir = -1;
 
 async function load(){
   $("rows").innerHTML = `<tr><td colspan="4" class="msg">Loading…</td></tr>`;
-  for (const u of SOURCES) {
-    try { const j = await (await fetch(u, {cache: "no-store"})).json();
-      if (!j || !j.data) throw new Error("no data");
-      all = Object.values(j.data).filter(x => x && x.name).map(x => ({p: x.player_name_with_capitalization || x.player, i: x.name, id: x.id, n: !!x.notable_item, t: (x.date_unix || 0) * 1000, raw: x}));
-      $("src").innerHTML = `Source: <a href="https://templeosrs.com/api/${esc(PATH)}" target="_blank" rel="noopener" style="color:#fff">templeosrs.com/api/${esc(PATH)}</a> · loaded ${new Date().toLocaleTimeString()}`;
-      return render();
-    } catch (e) { console.warn(u, e); }
-  }
-  $("rows").innerHTML = `<tr><td colspan="4" class="msg">Couldn't load the data from TempleOSRS. Try Refresh.</td></tr>`;
+  const [arc, live] = await Promise.all([
+    fetch("/api/recentdata", {cache: "no-store"}).then(r => r.ok ? r.json() : null).catch(() => null),
+    (async () => { for (const u of LIVE) { try { const j = await (await fetch(u, {cache: "no-store"})).json(); if (j && j.data) return j; } catch (e) { console.warn(u, e); } } return null; })()]);
+  // Same drop = same second, same player, same item. Archive rows are [unix, player, id, name, notable].
+  const byKey = new Map(), add = (t, p, id, i, n) => { if (!t || !p || !i) return; const k = `${t}|${p.toLowerCase()}|${id}`, o = byKey.get(k);
+    if (o) { if (n) o.n = true; if (p !== p.toLowerCase()) o.p = p; } else byKey.set(k, {t: t * 1000, p, id, i, n: !!n}); };
+  for (const r of (arc && arc.items) || []) add(...r);
+  for (const x of Object.values((live && live.data) || {})) if (x && x.name) add(Number(x.date_unix), x.player_name_with_capitalization || x.player, x.id, x.name, x.notable_item);
+  all = [...byKey.values()]; status = arc; shown = PAGE;
+  if (!all.length) { $("rows").innerHTML = `<tr><td colspan="4" class="msg">Couldn't load the data. Try Refresh.</td></tr>`; return; }
+  const b = arc && arc.backfill;
+  $("src").innerHTML = [
+    arc ? `Archive: ${arc.items.length.toLocaleString()} items${b && !b.done ? ` · still filling in history (${b.checked} of ${b.members} members checked)` : ""}${arc.updated ? ` · updated ${ago(Date.parse(arc.updated))}` : ""}` : "Archive unavailable, showing Temple's newest 200 only",
+    live ? `live: <a href="https://templeosrs.com/api/${esc(PATH)}" target="_blank" rel="noopener" style="color:#fff">Temple's newest 200</a>` : "Temple's live feed unavailable",
+    `loaded ${new Date().toLocaleTimeString()}`].join(" · ");
+  render();
 }
 
 function counts(f){ const m = new Map(); for (const x of all) m.set(f(x), (m.get(f(x)) || 0) + 1); return [...m].sort((a, b) => b[1] - a[1]); }
@@ -164,11 +176,13 @@ function render(){
     .sort((a, b) => { const A = a[sortK], B = b[sortK]; return (typeof A === "string" ? A.localeCompare(B) : A - B) * sortDir || b.t - a.t; });
   const ts = all.map(x => x.t).filter(Boolean), players = new Set(all.map(x => x.p.toLowerCase()));
   $("sum").innerHTML = [["Items", all.length], ["Players", players.size], ["Notable", all.filter(x => x.n).length],
-    ["Covers", ts.length ? `${new Date(Math.min(...ts)).toLocaleDateString(undefined, {month: "short", day: "numeric"})} – now` : "–"]]
-    .map(([l, v]) => `<div><small>${l}</small><b>${v}</b></div>`).join("");
+    ["Covers", ts.length ? `${new Date(ts.reduce((a, b) => Math.min(a, b))).toLocaleDateString(undefined, {month: "short", day: "numeric", year: "numeric"})} – now` : "–"]]
+    .map(([l, v]) => `<div><small>${l}</small><b>${typeof v === "number" ? v.toLocaleString() : v}</b></div>`).join("");
   const top = (id, rows) => $(id).innerHTML = rows.slice(0, 10).map(([k, n]) => `<li data-q="${esc(k)}"><span>${esc(k)}</span><b>${n}</b></li>`).join("");
   top("topP", counts(x => x.p)); top("topI", counts(x => x.i));
-  $("rows").innerHTML = list.map(x => `<tr>
+  $("morebox").hidden = list.length <= shown;
+  $("more").textContent = `Show more (${Math.min(PAGE, list.length - shown).toLocaleString()} of ${(list.length - shown).toLocaleString()} left)`;
+  $("rows").innerHTML = list.slice(0, shown).map(x => `<tr>
     <td class="t">${when(x.t)}<small>${ago(x.t)}</small></td>
     <td><a href="player.html?name=${encodeURIComponent(x.p)}">${esc(x.p)}</a></td>
     <td><span class="it"><span class="ic"><img src="${wikiFile(x.i)}" alt="" loading="lazy" data-alt="${x.id ? `https://static.runelite.net/cache/item/icon/${x.id}.png` : ""}" onerror="if(this.dataset.alt){this.src=this.dataset.alt;this.dataset.alt=''}else this.remove()"></span>${esc(x.i)}${x.n ? `<span class="star" title="Notable item">★</span>` : ""}</span></td>
@@ -178,12 +192,16 @@ function render(){
 
 const download = (name, text, type) => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], {type})); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); };
 const csvCell = v => /[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v);
-$("csv").onclick = () => download("kingdom-recent-collection-log.csv", ["date,player,item,item_id,notable", ...all.map(x => [x.raw.date, x.p, x.i, x.id, x.n].map(csvCell).join(","))].join("\n"), "text/csv");
-$("json").onclick = () => download("kingdom-recent-collection-log.json", JSON.stringify(all.map(x => x.raw), null, 2), "application/json");
+const utc = t => new Date(t).toISOString().replace("T", " ").slice(0, 19);
+const sorted = () => [...all].sort((a, b) => b.t - a.t);
+$("csv").onclick = () => download("kingdom-collection-log-history.csv", ["date_utc,player,item,item_id,notable", ...sorted().map(x => [utc(x.t), x.p, x.i, x.id, x.n].map(csvCell).join(","))].join("\n"), "text/csv");
+$("json").onclick = () => download("kingdom-collection-log-history.json", JSON.stringify(sorted().map(x => ({date_utc: utc(x.t), date_unix: x.t / 1000, player: x.p, item: x.i, item_id: x.id, notable: x.n})), null, 2), "application/json");
 $("reload").onclick = load;
-$("q").oninput = render; $("notable").onchange = render;
-document.querySelector("thead").onclick = e => { const k = e.target.dataset.k; if (!k) return; sortDir = k === sortK ? -sortDir : (k === "t" ? -1 : 1); sortK = k; render(); };
-document.querySelector(".tops").onclick = e => { const li = e.target.closest("li"); if (li) { $("q").value = li.dataset.q; render(); } };
+$("more").onclick = () => { shown += PAGE; render(); };
+const reset = () => { shown = PAGE; render(); };
+$("q").oninput = reset; $("notable").onchange = reset;
+document.querySelector("thead").onclick = e => { const k = e.target.dataset.k; if (!k) return; sortDir = k === sortK ? -sortDir : (k === "t" ? -1 : 1); sortK = k; reset(); };
+document.querySelector(".tops").onclick = e => { const li = e.target.closest("li"); if (li) { $("q").value = li.dataset.q; reset(); } };
 load();
 </script>
 </body>
