@@ -251,7 +251,6 @@ a.p:hover{text-decoration:underline;text-underline-offset:4px}
 .sprev:focus-visible,.snext:focus-visible{outline:2px solid rgba(255,255,255,.6);outline-offset:-6px}
 .story.held .slide.on{transform:scale(.985);transition:transform .2s}
 .story.held .sbars{opacity:.4}
-.confetti{position:fixed;inset:0;width:100%;height:100%;z-index:300;pointer-events:none}
 
 /* Your 2026 */
 .find{margin-top:20px;max-width:560px}
@@ -378,7 +377,7 @@ a.p:hover{text-decoration:underline;text-underline-offset:4px}
 .mo .r,.board li:first-child .n{color:var(--acc)}
 .mev{color:var(--acc)}
 .blist li .bb i{background:linear-gradient(90deg,color-mix(in srgb,var(--acc) 55%,#222),var(--acc))}
-.blist li:first-child .bb i{background:linear-gradient(90deg,var(--acc),#f6d58b)}
+.blist li:first-child .bb i{background:var(--acc)}
 .feat{border-color:color-mix(in srgb,var(--acc) 40%,var(--line));background:radial-gradient(120% 140% at 100% 0%,color-mix(in srgb,var(--acc) 22%,transparent),transparent 60%),var(--panel)}
 .nums b.cnt{background:linear-gradient(100deg,#fff,var(--acc,#fff))}
 
@@ -438,7 +437,7 @@ dialog.shot img{display:block;max-width:100%;max-height:calc(94vh - 44px);width:
 .shotx{position:absolute;top:-14px;right:-14px;width:32px;height:32px;border-radius:50%;border:1px solid var(--line2);background:#111;color:#fff;font-size:14px;cursor:pointer}
 .shotx:hover{border-color:#fff}
 @media(max-width:600px){.shotx{top:6px;right:6px}}
-.mo .r{font:500 12px/1 var(--mono);color:var(--gold);letter-spacing:.04em}
+.mo .r{font:500 12px/1 var(--mono);color:var(--acc);letter-spacing:.04em}
 .mo h3{margin:12px 0 4px;font:600 18px/1.25 var(--sans);letter-spacing:-.02em}
 .mo p{margin:0;color:var(--mute);font-size:13px}
 .mo .d{position:absolute;top:16px;right:18px;font:500 11px/1 var(--mono);color:var(--dim);letter-spacing:.06em}
@@ -486,7 +485,7 @@ tbody tr:hover td{background:#0f0f0f}
 .mtop .mr{flex:none;font:500 12px/1.6 var(--mono);color:var(--mute)}
 .mst{display:flex;gap:16px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
 .mst b{font:600 14px/1 var(--mono);color:#fff;margin-right:3px}
-.mev{margin-top:8px;font-size:13px;color:var(--gold)}
+.mev{margin-top:8px;font-size:13px;color:var(--acc)}
 @media(max-width:860px){.months{grid-template-columns:1fr 1fr}.mon:not(:nth-child(3n+1)){padding-left:0;border-left:0}.mon:nth-child(even){padding-left:20px;border-left:1px solid var(--line)}}
 @media(max-width:560px){.months{grid-template-columns:1fr}.mon:nth-child(even){padding-left:0;border-left:0}.bars{height:120px;gap:3px}.mx{gap:3px}.mx span{font-size:10px}}
 
@@ -518,7 +517,7 @@ tbody tr:hover td{background:#0f0f0f}
 /* Name walls (pets, capes, maxed) */
 .walls{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:24px}
 .wall h3{margin:0 0 4px;display:flex;align-items:center;gap:10px;font:600 17px/1.2 var(--sans);letter-spacing:-.02em}
-.wall h3 b{font:500 22px/1 var(--mono);letter-spacing:-.03em;color:var(--gold)}
+.wall h3 b{font:500 22px/1 var(--mono);letter-spacing:-.03em;color:var(--acc)}
 .wall h3 .ico{width:36px;height:36px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .chip{border:1px solid var(--line2);border-radius:6px;padding:4px 9px;font-size:13px;color:#ddd;background:#0d0d0d}
@@ -541,7 +540,7 @@ tbody tr:hover td{background:#0f0f0f}
 @media(prefers-reduced-motion:reduce){.pet:hover,.pet:focus-visible{transform:none}}
 
 /* Who got it: a centred pane, or a sheet from the bottom on phones */
-dialog.petpane{--acc:#2dd4bf;width:min(520px,94vw);max-height:min(680px,86vh);padding:0;border:1px solid var(--line2);border-radius:20px;background:#121212;color:#fff;overflow:hidden}
+dialog.petpane{--acc:#ef4444;width:min(520px,94vw);max-height:min(680px,86vh);padding:0;border:1px solid var(--line2);border-radius:20px;background:#121212;color:#fff;overflow:hidden}
 dialog.petpane[open]{display:flex;flex-direction:column;animation:fade .25s ease both}
 dialog.petpane::backdrop{background:rgba(0,0,0,.7)}
 .petx2{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff;font-size:14px;cursor:pointer}
@@ -566,7 +565,7 @@ dialog.petpane::backdrop{background:rgba(0,0,0,.7)}
 .board ol{margin:0;padding:0;list-style:none}
 .board li{display:flex;align-items:baseline;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
 .board li .n{width:16px;font:500 12px/1 var(--mono);color:var(--dim)}
-.board li:first-child .n{color:var(--gold)}
+.board li:first-child .n{color:var(--acc)}
 .board li a{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .board li .v{font:500 13px/1 var(--mono);font-variant-numeric:tabular-nums}
 @media(max-width:860px){.boards{grid-template-columns:1fr 1fr}}
@@ -574,7 +573,7 @@ dialog.petpane::backdrop{background:rgba(0,0,0,.7)}
 
 /* Bosses */
 .bossall{margin:20px 0 0;font:600 clamp(22px,3vw,30px)/1.2 var(--sans);letter-spacing:-.03em;max-width:760px}
-.bossall b{color:var(--gold)}
+.bossall b{color:var(--acc)}
 .blist{margin:22px 0 0;padding:0;list-style:none;counter-reset:b}
 .blist li{display:grid;grid-template-columns:28px minmax(0,190px) 1fr auto;gap:14px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}
 .blist li:last-child{border-bottom:1px solid var(--line)}
@@ -583,7 +582,7 @@ dialog.petpane::backdrop{background:rgba(0,0,0,.7)}
 .blist .bt{display:block;margin-top:3px;font-weight:400;font-size:12px;color:var(--mute)}
 .blist .bb{height:6px;border-radius:3px;background:#1a1a1a;overflow:hidden}
 .blist .bb i{display:block;height:100%;border-radius:3px;background:#5a5a5a}
-.blist li:first-child .bb i{background:var(--gold)}
+.blist li:first-child .bb i{background:var(--acc)}
 .blist .bv{font:500 14px/1 var(--mono);text-align:right;min-width:64px}
 @media(max-width:560px){.blist li{grid-template-columns:22px minmax(0,1fr) auto;row-gap:8px}.blist .bb{grid-column:2/4;grid-row:2}}
 
@@ -704,6 +703,54 @@ dialog.petpane::backdrop{background:rgba(0,0,0,.7)}
 .fst span{display:block;margin-top:4px;color:var(--acc);font-weight:700;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .fst small{display:block;margin-top:2px;color:var(--mute);font:500 11px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase}
 
+/* Chapters: full-width openers, plain section headers, and a bar that sticks once the banner is gone. */
+body{overflow-x:clip}
+/* While gliding to a chapter, sections passed on the way are simply shown; they still animate when read later. */
+.js.gliding [data-in]{opacity:1;transform:none;transition:none}
+.open:focus,.sec:focus{outline:none}
+nav{position:relative}
+.sech{display:block;padding-bottom:0}
+.sech::before,.sech::after{content:none}
+.sech h2{font-weight:700;font-size:clamp(26px,3.4vw,34px)}
+.hook{width:auto;margin:6px 0 0;font:500 15px/1.4 var(--sans);letter-spacing:0;text-transform:none;color:var(--acc)}
+.sec{scroll-margin-top:12px}
+.sec>.sech+*{margin-top:20px}
+.open{position:relative;margin:120px calc(50% - 50vw) 0;min-height:clamp(300px,36vw,460px);scroll-margin-top:-14px;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
+#clan.open{margin-top:0}
+.open>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;transform:scale(1.32);transform-origin:25% 35%;-webkit-mask-image:linear-gradient(180deg,transparent 9%,#000 26%,#000 48%,transparent 83%);mask-image:linear-gradient(180deg,transparent 9%,#000 26%,#000 48%,transparent 83%)}
+.open::before{content:"";position:absolute;inset:-1px;z-index:-1;background:linear-gradient(180deg,var(--bg) 1%,transparent 22%,transparent 40%,var(--bg) 98%),radial-gradient(ellipse 34% 75% at 100% 85%,var(--bg) 25%,transparent),linear-gradient(90deg,rgba(8,8,8,.82),rgba(8,8,8,.3) 65%,rgba(8,8,8,.45)),color-mix(in srgb,var(--acc) 16%,transparent)}
+.openin{width:100%;max-width:1080px;margin:0 auto;padding:0 20px 28px}
+.open h2{margin:0;font:800 clamp(64px,13vw,168px)/.85 var(--sans);letter-spacing:-.065em;color:var(--acc)}
+.chbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(8,8,8,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.chin{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;max-width:1080px;margin:0 auto;padding:0 20px}
+.chin a{position:relative;padding:15px 0 13px;color:var(--mute);text-decoration:none;font:600 15px/1.2 var(--sans)}
+.chin a:hover{color:#fff}.chin a.on{color:var(--acc)}
+.chin a::before,.chin a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:3px;background:#262626}
+.chin a::after{background:var(--acc);transform:scaleX(var(--p,0));transform-origin:0 50%}
+@media(max-width:560px){.chin{gap:6px}.chin a{font-size:13px;padding:14px 0 12px}.open{margin-top:84px;min-height:300px}}
+
+/* Banner: name search on the left, an example card on the right */
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:center;padding-top:64px}
+.hero h1{font-size:clamp(96px,17vw,196px)}
+.hero .find{margin-top:28px;max-width:480px}
+.hero .find label{display:block;font:700 18px/1.3 var(--sans);letter-spacing:-.01em}
+.hero .findrow input{background:rgba(18,18,18,.9)}
+.hero .play{margin-top:8px;background:none;box-shadow:inset 0 0 0 1px #4a4a4a;padding:11px 20px 11px 12px;font-size:15px}
+.hero .play:hover{box-shadow:inset 0 0 0 1px #fff}
+.peek{position:relative;display:flex;align-items:flex-end;width:100%;min-height:440px;padding:0;border:0;border-radius:24px;overflow:hidden;cursor:pointer;text-align:left;color:#fff;font:inherit;background:linear-gradient(180deg,rgba(11,13,16,0) 25%,rgba(11,13,16,.8) 58%,rgba(11,13,16,.96) 80%),var(--yh) 72% top/cover no-repeat #0b0d10;box-shadow:0 30px 70px -30px color-mix(in srgb,var(--yt,#2a3a4a) 90%,#fff 5%);transform:rotate(1.5deg);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.peek:hover,.peek:focus-visible{transform:none}
+.peek:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.pkin{display:block;width:100%;padding:22px;animation:fade .4s ease both}
+.pk{position:absolute;left:22px;top:20px;padding:6px 11px;border-radius:999px;background:rgba(8,8,8,.7);font:600 12px/1 var(--sans)}
+.pn{display:block;font:800 clamp(34px,4.4vw,52px)/1 var(--sans);letter-spacing:-.05em}
+.peek .yp{margin-top:10px;background:rgba(255,255,255,.14)}
+.pg{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px;margin-top:18px;font-size:13px;color:#cfcfcf}
+.pg b{display:block;font:800 24px/1.1 var(--sans);letter-spacing:-.04em;color:#fff}
+.pm{display:block;margin-top:18px;font:600 14px/1.2 var(--sans)}
+@media(max-width:560px){.hero .findrow button{padding:0 14px}}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr);gap:36px;padding-top:44px}.peek{min-height:380px;transform:none}}
+@media(prefers-reduced-motion:reduce){.peek{transform:none}}
+
 @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .hero,main{animation:fade .6s ease both}
 main{animation-delay:.1s}
@@ -719,52 +766,100 @@ main{animation-delay:.1s}
 
 <div class="herowrap"><div class="herowall" id="herowall" aria-hidden="true"></div>
 <header class="hero">
+  <div class="herol">
   <div class="kick">Kingdom · Year in review</div>
   <h1>2026</h1>
   <p class="lede">Fourteen Twisted bows, a new raid that handed out Obligators like candy, 35 maxed accounts and one very busy drops channel. Here's the year we had.</p>
   <div class="asof" id="asof"></div>
-  <div class="cta">
-    <button class="play" id="play" type="button"><span class="pl" aria-hidden="true">▶</span> Play the 2026 story</button>
-    <a class="findme" href="#you">Find your 2026 →</a>
+  <form class="find" id="find" autocomplete="off">
+    <label for="me">What did your year look like?</label>
+    <div class="findrow"><input id="me" list="members" spellcheck="false" placeholder="Your RSN"><button type="submit">Show my 2026</button></div>
+    <datalist id="members"></datalist>
+    <p class="findmsg" id="findmsg" role="status"></p>
+  </form>
+  <button class="play" id="play" type="button"><span class="pl" aria-hidden="true">▶</span> Play the clan's story</button>
   </div>
-  <div class="jump">
-    <a href="#you">Your 2026</a><a href="#awards">Awards</a><a href="#numbers">In numbers</a><a href="#moments">Top moments</a><a href="#drops">Big drops</a><a href="#spoons">Spoon index</a><a href="#luck">Driest &amp; biggest spoon</a><a href="#firsts">Firsts</a><a href="#months">Month by month</a><a href="#race">Loot race</a><a href="#days">Every day</a><a href="#clock">By the clock</a><a href="#raids">Raids</a><a href="#capes">Capes &amp; maxes</a><a href="#pets">Pets</a><a href="#boards">Leaderboards</a><a href="#bosses">Bosses</a><a href="#bingo">Bingos</a><a href="#events">Events</a>
-  </div>
+  <button class="peek" id="peek" type="button"></button>
 </header>
 </div>
 
+<div class="chbar" id="chbar"><div class="chin" role="navigation" aria-label="Recap chapters">
+  <a href="#find" data-ch="you">You</a><a href="#clan" data-ch="clan">Clan</a><a href="#loot" data-ch="loot">Loot</a><a href="#grind" data-ch="grind">Grind</a><a href="#together" data-ch="together">Together</a>
+</div></div>
+
 <main>
-  <section class="sec you" id="you">
-    <div class="sech"><h2>Your 2026</h2></div>
-    <form class="find" id="find" autocomplete="off">
-      <label for="me" class="mlab">Your RSN</label>
-      <div class="findrow"><input id="me" list="members" spellcheck="false"><button type="submit">Show me</button></div>
-      <datalist id="members"></datalist>
-      <p class="findmsg" id="findmsg" role="status"></p>
-    </form>
+  <section class="sec you" id="you" data-ch="you" hidden>
     <div class="ycard" id="ycard" hidden></div>
   </section>
 
-  <section class="sec" id="awards">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <header class="open" id="clan" data-ch="clan">
+    <img src="img/recap-2026/1465916243436503101.jpg" alt="" loading="lazy" decoding="async" style="object-position:50% 42%">
+    <div class="openin"><h2>The clan</h2></div>
+  </header>
+
+  <section class="sec" data-ch="clan" id="awards">
     <div class="sech"><h2>Clan awards</h2></div>
     <div class="awards" id="awards-list"></div>
   </section>
 
-  <section class="sec" id="numbers">
+  <section class="sec" data-ch="clan" id="numbers">
     <div class="sech"><h2>The year in numbers</h2></div>
     <div class="nums" id="nums"></div>
   </section>
 
-  <section class="sec" id="moments">
+  <section class="sec" data-ch="clan" id="months">
+    <div class="sech"><h2>Month by month</h2></div>
+    <div class="chart" id="chart"><div class="bars" id="bars" role="img" aria-label="Posts per month in the drops channel"></div><div class="mx" id="mx"></div><div class="tip" id="tip"></div></div>
+    <div class="months" id="months-list"></div>
+  </section>
+
+  <section class="sec" data-ch="clan" id="clock">
+    <div class="sech"><h2>Kingdom by the clock</h2></div>
+    <div class="cfacts" id="cfacts"></div>
+    <div class="chart" id="hchart"><div class="bars hours" id="hbars" role="img" aria-label="Drops channel posts by hour of the day, US Eastern time"></div><div class="mx hours" id="hmx"></div><div class="tip" id="htip"></div></div>
+    <p class="note cnote">Posts in the drops channel by hour, US Eastern time.</p>
+  </section>
+
+  <section class="sec" data-ch="clan" id="days">
+    <div class="sech"><h2>Every day in the drops channel</h2></div>
+    <div class="calwrap"><div class="cal" id="cal" role="group" aria-label="Drops channel activity by day, 1 January to 30 November"></div></div>
+    <div class="callegend" aria-hidden="true"><span>Quiet</span><i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><span>Busy</span><span class="ring">Biggest 🥄 days</span></div>
+    <div class="cday" id="cday" aria-live="polite"></div>
+  </section>
+
+  <header class="open" id="loot" data-ch="loot">
+    <img src="img/recap-2026/1515453315326939239.jpg" alt="" loading="lazy" decoding="async" style="object-position:50% 50%">
+    <div class="openin"><h2>The loot</h2></div>
+  </header>
+
+  <section class="sec" data-ch="loot" id="moments">
     <div class="sech"><h2>Top moments</h2></div>
     <div class="moments" id="moments-list"></div>
   </section>
 
-  <section class="sec" id="drops">
+  <section class="sec" data-ch="loot" id="drops">
     <div class="sech"><h2>Big drops</h2></div>
     <div class="collage" id="collage"></div>  </section>
 
-  <section class="sec" id="spoons">
+  <section class="sec" data-ch="loot" id="spoons">
     <div class="sech"><h2>The spoon index</h2></div>
     <div class="spx">
       <div class="spbig"><b id="spn"></b><span>🥄 reactions in the drops channel</span><blockquote class="spq" id="spq"></blockquote><blockquote class="spq" id="spq2"></blockquote></div>
@@ -776,7 +871,7 @@ main{animation-delay:.1s}
     </div>
   </section>
 
-  <section class="sec" id="luck">
+  <section class="sec" data-ch="loot" id="luck">
     <div class="sech"><h2>Driest &amp; biggest spoon</h2></div>
     <div class="luck">
       <div><h3>Driest</h3><ul class="lk" id="dry"></ul></div>
@@ -784,19 +879,13 @@ main{animation-delay:.1s}
     </div>
   </section>
 
-  <section class="sec" id="firsts">
+  <section class="sec" data-ch="loot" id="firsts">
     <div class="sech"><h2>Firsts of 2026</h2></div>
     <p class="note">The first of each big drop posted in the channel this year.</p>
     <div class="fsts" id="firsts-list"></div>
   </section>
 
-  <section class="sec" id="months">
-    <div class="sech"><h2>Month by month</h2></div>
-    <div class="chart" id="chart"><div class="bars" id="bars" role="img" aria-label="Posts per month in the drops channel"></div><div class="mx" id="mx"></div><div class="tip" id="tip"></div></div>
-    <div class="months" id="months-list"></div>
-  </section>
-
-  <section class="sec" id="race">
+  <section class="sec" data-ch="loot" id="race">
     <div class="sech"><h2>The loot race</h2></div>
     <div class="race">
       <div class="rhead"><b class="rmon" id="rmon">Jan</b><button class="rplay" type="button" id="rplay">▶ Play</button>
@@ -806,21 +895,12 @@ main{animation-delay:.1s}
     </div>
   </section>
 
-  <section class="sec" id="days">
-    <div class="sech"><h2>Every day in the drops channel</h2></div>
-    <div class="calwrap"><div class="cal" id="cal" role="group" aria-label="Drops channel activity by day, 1 January to 30 November"></div></div>
-    <div class="callegend" aria-hidden="true"><span>Quiet</span><i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><span>Busy</span><span class="ring">Biggest 🥄 days</span></div>
-    <div class="cday" id="cday" aria-live="polite"></div>
-  </section>
+  <header class="open" id="grind" data-ch="grind">
+    <img src="img/recap-2026/1461509100461494272.jpg" alt="" loading="lazy" decoding="async" style="object-position:50% 30%">
+    <div class="openin"><h2>The grind</h2></div>
+  </header>
 
-  <section class="sec" id="clock">
-    <div class="sech"><h2>Kingdom by the clock</h2></div>
-    <div class="cfacts" id="cfacts"></div>
-    <div class="chart" id="hchart"><div class="bars hours" id="hbars" role="img" aria-label="Drops channel posts by hour of the day, US Eastern time"></div><div class="mx hours" id="hmx"></div><div class="tip" id="htip"></div></div>
-    <p class="note cnote">Posts in the drops channel by hour, US Eastern time.</p>
-  </section>
-
-  <section class="sec" id="raids">
+  <section class="sec" data-ch="grind" id="raids">
     <div class="sech"><h2>Raids</h2></div>
     <div class="rhero">
       <div><b class="rtotal" id="rtotal"></b><p class="rlede" id="rlede"></p></div>
@@ -838,28 +918,7 @@ main{animation-delay:.1s}
     </div>
   </section>
 
-  <section class="sec" id="capes">
-    <div class="sech"><h2>Capes, completions &amp; maxes</h2></div>
-    <div class="walls" id="walls"></div>
-  </section>
-
-  <section class="sec" id="pets">
-    <div class="sech"><h2>Pets</h2></div>
-    <p class="note">Rakupenda reached 68 of 71 pets with Dom in September.</p>
-    <div class="spx petx">
-      <div class="spbig"><b id="petn"></b><span id="petkinds"></span></div>
-      <div><div class="mlab">Most common new pets</div><ol class="prog" id="petcommon"></ol></div>
-    </div>
-    <div class="mlab petlab">Tap a pet to see who got it</div>
-    <div class="petgrid" id="petgrid"></div>
-  </section>
-
-  <section class="sec" id="boards">
-    <div class="sech"><h2>Leaderboards</h2></div>
-    <div class="boards" id="boards-list"></div>
-  </section>
-
-  <section class="sec" id="bosses">
+  <section class="sec" data-ch="grind" id="bosses">
     <div class="sech"><h2>Bosses we killed</h2></div>
     <p class="bossall" id="bossall"></p>
     <ol class="blist" id="blist"></ol>
@@ -873,12 +932,38 @@ main{animation-delay:.1s}
     </div>
   </section>
 
-  <section class="sec" id="bingo">
+  <section class="sec" data-ch="grind" id="capes">
+    <div class="sech"><h2>Capes, completions &amp; maxes</h2></div>
+    <div class="walls" id="walls"></div>
+  </section>
+
+  <section class="sec" data-ch="grind" id="pets">
+    <div class="sech"><h2>Pets</h2></div>
+    <p class="note">Rakupenda reached 68 of 71 pets with Dom in September.</p>
+    <div class="spx petx">
+      <div class="spbig"><b id="petn"></b><span id="petkinds"></span></div>
+      <div><div class="mlab">Most common new pets</div><ol class="prog" id="petcommon"></ol></div>
+    </div>
+    <div class="mlab petlab">Tap a pet to see who got it</div>
+    <div class="petgrid" id="petgrid"></div>
+  </section>
+
+  <section class="sec" data-ch="grind" id="boards">
+    <div class="sech"><h2>Leaderboards</h2></div>
+    <div class="boards" id="boards-list"></div>
+  </section>
+
+  <header class="open" id="together" data-ch="together">
+    <img src="img/recap-2026/1562959155990364210.jpg" alt="" loading="lazy" decoding="async" style="object-position:50% 45%">
+    <div class="openin"><h2>Together</h2></div>
+  </header>
+
+  <section class="sec" data-ch="together" id="bingo">
     <div class="sech"><h2>Clan bingos</h2></div>
     <div class="bingos" id="bingos"></div>
   </section>
 
-  <section class="sec" id="events">
+  <section class="sec" data-ch="together" id="events">
     <div class="sech"><h2>Clan events</h2></div>
     <div class="events" id="events-list"></div>
   </section>
@@ -887,7 +972,7 @@ main{animation-delay:.1s}
     <div class="byek">Kingdom · 2026</div>
     <p class="byeh">That's our year.</p>
     <p class="byep">Thanks for every drop, every 🥄 and every gz in the channel. See you in 2027.</p>
-    <div class="cta"><button class="play" id="byeplay" type="button"><span class="pl" aria-hidden="true">▶</span> Play the 2026 story</button><a class="findme" href="#you">Find your 2026 →</a><a class="findme" href="#">Back to top ↑</a></div>  </section>
+    <div class="cta"><button class="play" id="byeplay" type="button"><span class="pl" aria-hidden="true">▶</span> Play the 2026 story</button><a class="findme" href="#find">Find your 2026 →</a><a class="findme" href="#">Back to top ↑</a></div>  </section>
 
 </main>
 
@@ -898,7 +983,6 @@ main{animation-delay:.1s}
   <button class="sprev" id="sprev" type="button" aria-label="Previous slide"></button>
   <button class="snext" id="snext" type="button" aria-label="Next slide"></button>
 </div>
-<canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
 
 <dialog class="petpane" id="petpane" aria-labelledby="petname">
   <button class="petx2" type="button" aria-label="Close">✕</button>
@@ -923,20 +1007,20 @@ const DATA = {
   story: [
     {t: "title", k: "Kingdom · 2026", big: "What a year.", sub: "Tap to see how it went.", bg: "#c6f432", ink: "#14210a", acc: "#3d2bff", shapes: "rc"},
     {t: "stat", k: "Together we gained", big: "15.2B", u: "XP", count: 1, sub: "Across 214 members. That's 31,177 hours of skilling.", icon: "Antique lamp", bg: "#3d2bff", ink: "#f3f0ff", acc: "#5747ff", shapes: "c"},
-    {t: "names", k: "New maxed accounts", big: "35", count: 1, sub: "Plus 450 new 99s along the way.", names: () => (DATA.walls.find(w => /Maxed/.test(w.t)) || {names: []}).names, bg: "#ff5fa2", ink: "#2a0016", confetti: 1},
+    {t: "names", k: "New maxed accounts", big: "35", count: 1, sub: "Plus 450 new 99s along the way.", names: () => (DATA.walls.find(w => /Maxed/.test(w.t)) || {names: []}).names, bg: "#ff5fa2", ink: "#2a0016"},
     {t: "reveal", k: "Bosses", q: "Which boss did we kill the most?", ans: () => ({icon: DATA.bosses[0][0], big: DATA.bosses[0][1].toLocaleString(), text: `${DATA.bosses[0][0]} kills. ${DATA.bosses[0][2]} did ${DATA.bosses[0][3].toLocaleString()} of them.`}), bg: "#17120f", ink: "#ff7a45", acc: "#2b1d14", shapes: "r"},
     {t: "list", k: "Between us we killed", big: () => DATA.bossKills.toLocaleString(), u: "bosses. The top five:", rows: () => DATA.bosses.slice(0, 5).map(([b, n, p]) => [b, short(n), b, `Most: ${p}`]), bg: "#ff4d2e", ink: "#fff4ee"},
     {t: "stat", k: "Phosani's Nightmare", big: () => String(DATA.nightmare.total), u: "Nightmare uniques posted", count: 1, sub: () => `From ${DATA.nightmare.people} of us, including ${(DATA.nightmare.items.find(([i]) => i === "Little nightmare") || [0, 0])[1]} Little nightmare pets.`, icon: "Inquisitor's great helm", bg: "#1b1340", ink: "#e9e3ff", acc: "#2d2166", shapes: "c"},
     {t: "stat", k: "The spoon index", big: () => DATA.spoons.total.toLocaleString(), u: "🥄 reactions", count: 1, sub: () => `${DATA.spoons.top[0][0]} got ${DATA.spoons.top[0][1]} of them. The 🔥 was used 5,519 times.`, fall: "🥄", bg: "#ffd23f", ink: "#2a1600"},
     {t: "photo", k: "Most reacted post of the year", big: "Sig Man's Imbued heart", sub: "270 reactions. 1,366 superiors and 57.4M XP in.", img: "1507372489104429106.jpg", bg: "#ff5fa2", ink: "#2a0016", acc: "#ff8cc0", shapes: "c"},
-    {t: "photo", k: "Luckiest 40 minutes", big: "2 Twisted bows", sub: "c_ollapse, October. Back to back.", img: "1560788703306326028.jpg", bg: "#f2e8d5", ink: "#3a2410", acc: "#ffd23f", shapes: "r", confetti: 1},
+    {t: "photo", k: "Luckiest 40 minutes", big: "2 Twisted bows", sub: "c_ollapse, October. Back to back.", img: "1560788703306326028.jpg", bg: "#f2e8d5", ink: "#3a2410", acc: "#ffd23f", shapes: "r"},
     {t: "quote", k: "Quote of the year", quote: "anyone need that", sub: "Chalked, posting Bwanuh's first Obligator. 148 reactions.", bg: "#e8e3ff", ink: "#2a1f66", acc: "#d4cbff", shapes: "c"},
     // All four raids on one slide, most kills first. The Archive's 15.6k is the clan total from the Archive section.
     // Archive purples: 26 Obligators, 22 Horns of Bran, 21 Ascension crossbows, 17 Zorya's tomes (no pets or Rondaches).
     {t: "list", k: "Raids", big: "42k+", u: "raids across all four", rows: () => [[15600, "The Fractured Archive", "Obligator", "86 purples posted"],
       ...DATA.raids.map(r => [r.kc, r.name, r.icon, `${(r.rows.find(([l]) => l === "Purples posted") || [, "0"])[1]} purples posted`])]
       .sort((a, b) => b[0] - a[0]).map(([kc, n, ic, note]) => [n, (kc / 1e3).toFixed(1) + "k", ic, note]), bg: "#7b2cff", ink: "#ffffff", acc: "#9757ff"},
-    {t: "stat", k: "Summer Bingo", big: "813/813", small: 1, sub: "Wet Arm blacked out the whole board.", bg: "#0fd6c2", ink: "#002420", acc: "#64f2e4", shapes: "b", confetti: 1},
+    {t: "stat", k: "Summer Bingo", big: "813/813", small: 1, sub: "Wet Arm blacked out the whole board.", bg: "#0fd6c2", ink: "#002420", acc: "#64f2e4", shapes: "b"},
     {t: "stat", k: "Loot posted", big: () => short2(DATA.loot.total), u: "going by the screenshots", sub: () => `${DATA.loot.top[0][0]} posted ${short2(DATA.loot.top[0][1])} of it.`, icon: "Coins", bg: "#14210a", ink: "#c6f432", acc: "#22350f", shapes: "c"},
     {t: "end", k: "That was 2026", big: "Now find yours.", sub: "Your XP, your top boss, your Kingdom personality.", bg: "#ff4d2e", ink: "#fff4ee", acc: "#ff7a5c", shapes: "rc", btns: [["you", "Find your 2026 →"]]}
   ],
@@ -1487,51 +1571,60 @@ function countUp(el, ms = 1200){
     if (k < 1) requestAnimationFrame(step); })(t0);
 }
 
-// ---- Confetti: a short burst in the clan colours, used for the rarest drops and the story. ----
-function confetti(x = innerWidth / 2, y = innerHeight / 3, n = 140){
-  if (RM) return;
-  const c = $("confetti"), g = c.getContext("2d"), dpr = devicePixelRatio || 1;
-  c.width = innerWidth * dpr; c.height = innerHeight * dpr; g.scale(dpr, dpr);
-  const cols = ["#d8b25a", "#ec4899", "#7c3aed", "#22c55e", "#0ea5e9", "#f97316", "#fff"];
-  const ps = Array.from({length: n}, () => { const a = Math.random() * Math.PI * 2, s = 4 + Math.random() * 9;
-    return {x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 6, w: 6 + Math.random() * 6, h: 4 + Math.random() * 4, r: Math.random() * 6, vr: (Math.random() - .5) * .4, c: cols[n * Math.random() % cols.length | 0], life: 0}; });
-  const t0 = performance.now();
-  (function frame(t){ g.clearRect(0, 0, innerWidth, innerHeight); let alive = false;
-    for (const p of ps) { p.vy += .32; p.vx *= .985; p.x += p.vx; p.y += p.vy; p.r += p.vr;
-      if (p.y < innerHeight + 20) alive = true;
-      g.save(); g.translate(p.x, p.y); g.rotate(p.r); g.globalAlpha = Math.max(0, 1 - (t - t0) / 2600); g.fillStyle = p.c; g.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); g.restore(); }
-    if (alive && t - t0 < 2600) requestAnimationFrame(frame); else g.clearRect(0, 0, innerWidth, innerHeight); })(t0);
-}
-// The rarest screenshots get a burst when opened.
-document.addEventListener("click", e => { const b = e.target.closest("[data-shot]"); if (b && /Twisted bow|Obligator|3rd age|Tumeken|Scythe/.test(b.dataset.alt)) confetti(e.clientX, e.clientY, 90); });
-
-// ---- Section colours, chapter numbers and hooks. ----
-const CHAPTERS = {
-  you: ["#ec4899", "Starring: you"], awards: ["#eab308", "And the award goes to…"], numbers: ["#d8b25a", "The big picture"],
-  moments: ["#f472b6", "The posts that broke the 🔥 button"], drops: ["#f6c453", "The big ones"], spoons: ["#fbbf24", "Spoons were had"],
-  luck: ["#fb7185", "Pain and pleasure"], firsts: ["#34d399", "Somebody had to be first"], months: ["#22c55e", "Eleven months of loot"], days: ["#f59e0b", "No days off"], race: ["#eab308", "Photo finish"],
-  clock: ["#60a5fa", "We did not sleep"], capes: ["#fb923c", "Flex zone"],
-  pets: ["#2dd4bf", "Funny feelings"], boards: ["#38bdf8", "The sweatiest of us"], bosses: ["#ef4444", "Nothing was safe"],
-  raids: ["#c084fc", "Purple or bust"], bingo: ["#14b8a6", "Rows, columns and one blackout"], events: ["#facc15", "Showing up together"]
-};
-let chapN = 0;
-document.querySelectorAll("main > .sec").forEach(s => { const c = CHAPTERS[s.id]; if (!c || s.hidden) return;
-  s.style.setProperty("--acc", c[0]);
-  s.querySelector(".sech").insertAdjacentHTML("afterbegin", `<span class="chap" aria-hidden="true">${String(++chapN).padStart(2, "0")}</span><span class="hook">${esc(c[1])}</span>`); });
+// ---- Chapters: one colour each, a short line under every section title, and the bar that tracks where you are. ----
+const CHAPTERS = {you: "#ec4899", clan: "#eab308", loot: "#a78bfa", grind: "#ef4444", together: "#2dd4bf"};
+const HOOKS = {awards: "And the award goes to…", numbers: "The big picture", months: "Eleven months of loot", clock: "We did not sleep", days: "No days off",
+  moments: "The posts that broke the 🔥 button", drops: "The big ones", spoons: "Spoons were had", luck: "Pain and pleasure", firsts: "Somebody had to be first", race: "Photo finish",
+  raids: "Purple or bust", bosses: "Nothing was safe", capes: "Flex zone", pets: "Funny feelings", boards: "The sweatiest of us", bingo: "Rows, columns and one blackout", events: "Showing up together"};
+document.querySelectorAll("[data-ch]").forEach(el => el.style.setProperty("--acc", CHAPTERS[el.dataset.ch]));
+Object.entries(HOOKS).forEach(([id, t]) => { const s = $(id); if (s) s.querySelector(".sech").insertAdjacentHTML("beforeend", `<span class="hook">${esc(t)}</span>`); });
+{ const tabs = [...document.querySelectorAll("#chbar a")], stops = ["clan", "loot", "grind", "together"].map($); let due = 0;
+  const track = () => { due = 0; const mid = innerHeight * .4, t = stops.map(s => s.getBoundingClientRect().top - mid), end = document.querySelector(".bye").getBoundingClientRect().top - mid;
+    const from = [-scrollY - mid, ...t], to = [...t, end]; let on = 0; t.forEach((y, k) => { if (y <= 0) on = k + 1; });
+    tabs.forEach((a, k) => { a.classList.toggle("on", k === on); if (k === on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+      a.style.setProperty("--p", k < on ? 1 : k > on ? 0 : Math.max(0, Math.min(1, -from[k] / (to[k] - from[k])))); }); };
+  const ask = () => { if (!due) due = requestAnimationFrame(track); };
+  addEventListener("scroll", ask, {passive: true}); addEventListener("resize", ask); track(); }
 
 // ---- Scroll reveal: sections rise in, charts grow, headline numbers count up. ----
 document.querySelectorAll("main > .sec").forEach(s => s.setAttribute("data-in", ""));
-document.querySelectorAll(".nums b").forEach((b, i) => { b.classList.add("cnt"); b.style.setProperty("--acc", ["#f6d58b", "#f9a8d4", "#c4b5fd", "#86efac", "#7dd3fc", "#fdba74"][i % 6]); });
-const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; const el = e.target; el.classList.add("in"); io.unobserve(el);
+document.querySelectorAll(".nums b").forEach((b, i) => { b.classList.add("cnt");  });
+// Every jump on the page glides: slow start, slow finish, never longer than 1.5s. Scrolling, touching or pressing a key takes over at once.
+let gliding = 0, glideN = 0;
+function glide(el, done){
+  const goal = () => { if (!el) return 0; const cs = getComputedStyle(el), pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+    return Math.max(0, Math.min(document.documentElement.scrollHeight - innerHeight, el.getBoundingClientRect().top + scrollY - pad - (parseFloat(cs.scrollMarginTop) || 0))); };
+  const from = scrollY, root = document.documentElement, id = gliding = ++glideN, stops = ["wheel", "touchstart", "keydown", "pointerdown"];
+  root.classList.add("gliding");
+  const dist = Math.abs(goal() - from), T = RM || dist < 4 ? 0 : Math.min(1500, 500 + Math.sqrt(dist) * 9), t0 = performance.now();
+  const end = ok => { if (id !== gliding) return; gliding = 0; stops.forEach(t => removeEventListener(t, stop));
+    REVEAL.forEach(x => { if (x.classList.contains("in")) return; const r = x.getBoundingClientRect(); if (x.hasAttribute("data-in") && r.top < innerHeight && r.bottom > 0) reveal(x); else { io.unobserve(x); io.observe(x); } });
+    root.offsetWidth; root.classList.remove("gliding");
+    if (ok && done) done(); };
+  const stop = () => end(false);
+  stops.forEach(t => addEventListener(t, stop, {passive: true}));
+  const step = now => { if (id !== gliding) { stops.forEach(t => removeEventListener(t, stop)); return; }
+    const p = T ? Math.min(1, (now - t0) / T) : 1, k = p < .5 ? 8 * p ** 4 : 1 - (-2 * p + 2) ** 4 / 2;
+    scrollTo({top: from + (goal() - from) * k, behavior: "instant"});
+    if (p < 1) requestAnimationFrame(step); else end(true); };
+  requestAnimationFrame(step);
+}
+// In-page links: "You" is your open card, or the top of the page when none is open.
+document.addEventListener("click", e => { const a = e.target.closest('a[href^="#"]'); if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  const id = a.getAttribute("href").slice(1), top = !id || id === "find", mine = a.dataset.ch === "you" && !$("you").hidden, el = mine ? $("you") : top ? null : $(id);
+  if (!top && !el) return; e.preventDefault();
+  if (el && !mine) history.replaceState(null, "", location.search + "#" + id); else if (!mine) history.replaceState(null, "", location.pathname + location.search);
+  glide(el, () => { if (id === "find" && !a.dataset.ch) { if (matchMedia("(pointer:fine)").matches) $("me").focus({preventScroll: true}); }
+    else if (el) { el.tabIndex = -1; el.focus({preventScroll: true}); } }); });
+
+const reveal = el => { el.classList.add("in"); io.unobserve(el);
   if (el.id === "numbers") el.querySelectorAll(".nums b").forEach((b, i) => setTimeout(() => countUp(b), i * 70));
   if (el.id === "raids") countUp($("rtotal"), 1200);
   if (el.id === "clock") el.querySelectorAll(".cfacts b").forEach(b => countUp(b, 900));
   if (el.id === "race" && window.racePlay) setTimeout(window.racePlay, 400);
-  // A small burst over each bingo winner's bar once it has filled.
-  if (el.classList.contains("stand")) setTimeout(() => { const w = el.querySelector(".win .sbar"); if (!w) return; const r = w.getBoundingClientRect();
-    if (r.top > 0 && r.top < innerHeight) confetti(r.left + r.width * .85, r.top, 45); }, 900);
-}), {threshold: .12, rootMargin: "0px 0px -8% 0px"});
-document.querySelectorAll("[data-in], .bars, .blist, .stand, .spl, .prog, .rsplit").forEach(el => io.observe(el));
+};
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !gliding) reveal(e.target); }), {threshold: .02, rootMargin: "0px 0px -8% 0px"});
+const REVEAL = document.querySelectorAll("[data-in], .bars, .blist, .stand, .spl, .prog, .rsplit"); REVEAL.forEach(el => io.observe(el));
 
 // ---- Clan awards ----
 const GRAD = ["linear-gradient(135deg,#7c3aed,#ec4899)", "linear-gradient(135deg,#f97316,#ef4444)", "linear-gradient(135deg,#0ea5e9,#22c55e)",
@@ -1701,7 +1794,7 @@ if (DATA.race) (function race(){
     const [tt, why] = title(m);
     const rx = rank(x => x.xp, m.xp), rb = rank(x => x.ehb, m.ehb), rp = rank(x => x.ehp, m.ehp), best = Math.min(rx, rb, rp);
     const k = key(m.n), pets = DATA.pets.filter(([p]) => key(p) === k).map(([, pet]) => pet), drops = firstBy([...(m.hd || []), ...DATA.collage.filter(([, p]) => key(p) === k).map(([it]) => it), ...DATA.hl.filter(([p]) => key(p) === k).map(([, it]) => it)]);
-    const card = $("ycard"); card.hidden = false; card.style.setProperty("--yh", `url('${hb.src}')`); card.style.setProperty("--yt", hb.tint);
+    const card = $("ycard"); card.hidden = false; $("you").hidden = false; $("you").classList.add("in"); card.style.setProperty("--yh", `url('${hb.src}')`); card.style.setProperty("--yt", hb.tint);
     const cell = (v, l) => `<div><b>${v}</b><small>${l}</small></div>`;
     const list = (t, items) => items.length ? `<div class="ylist"><div class="ylt">${t}</div><ol>${items.join("")}</ol></div>` : "";
     // Clan comparisons: only the ones that say something.
@@ -1768,7 +1861,6 @@ if (DATA.race) (function race(){
       history.replaceState(null, "", "?me=" + encodeURIComponent(m.n) + "&vs=" + encodeURIComponent(f.n) + "#you"); };
     card.querySelectorAll(".ygrid b").forEach((x, i) => setTimeout(() => countUp(x, 900), 150 + i * 60));
     if (push) history.replaceState(null, "", "?me=" + encodeURIComponent(m.n) + "#you");
-    if (best <= 10) { const r = card.getBoundingClientRect(); confetti(r.left + r.width / 2, Math.max(80, r.top + 60), 120); }
   }
   // ---- Share image: the member's card drawn as a 1080px-wide PNG for posting in Discord.
   const loadImg = src => new Promise(res => { if (!src) return res(null); const i = new Image(); i.crossOrigin = "anonymous"; i.referrerPolicy = "no-referrer";
@@ -1906,9 +1998,9 @@ if (DATA.race) (function race(){
       sub: `${m.bd ? `Best of it: ${m.bd[0]} (${short2(m.bd[1])}).` : ""}${m.sp ? ` Across your ${m.dp} ${m.dp === 1 ? "post" : "posts"}, the clan gave you ${m.sp} 🥄.` : ""}`, ...col()});
     else if (m.sp) S.push({k: "The spoon index", big: m.sp.toLocaleString(), u: "🥄 on your drops", count: 1, sub: `Across ${m.dp} ${m.dp === 1 ? "post" : "posts"}.`, fall: "🥄", ...col()});
     if (pets.length || drops.length) S.push({t: "custom", k: "Your highlights", big: !pets.length ? "Big drops" : !drops.length ? (pets.length === 1 ? "A pet!" : `${pets.length} pets!`) : pets.length === 1 ? "Loot and a pet" : `Loot and ${pets.length} pets`,
-      sub: "Straight from the drops channel.", html: chipsOf(rondaches(k, [...drops.slice(0, 6), ...counted(pets)].slice(0, 10))), confetti: pets.length ? 1 : 0, ...col()});
+      sub: "Straight from the drops channel.", html: chipsOf(rondaches(k, [...drops.slice(0, 6), ...counted(pets)].slice(0, 10))), ...col()});
     if (m.ms.length) S.push({t: "custom", k: "Milestones", big: m.ms.length === 1 ? "One for the books" : `${m.ms.length} for the books`, html: chipsOf(m.ms.slice(0, 8)), ...col()});
-    S.push({t: "reveal", k: "Your Kingdom personality", q: "So who were you in 2026?", ans: {icon: pk === "menace" ? tt.replace(/ menace$/, "") : P[1], big: badge(m, tt), text: why}, bg: P[3], ink: P[4], confetti: 1});
+    S.push({t: "reveal", k: "Your Kingdom personality", q: "So who were you in 2026?", ans: {icon: pk === "menace" ? tt.replace(/ menace$/, "") : P[1], big: badge(m, tt), text: why}, bg: P[3], ink: P[4]});
     const g = [[m.xp, short(m.xp), "XP"], [Math.round(m.ehb), Math.round(m.ehb).toLocaleString(), "hours bossed"], [m.bk, m.bk.toLocaleString(), "boss kills"], [m.c, m.c.toLocaleString(), "clues"], [m.rk, m.rk.toLocaleString(), "raids"]].filter(([n]) => n > 0).slice(0, 4);
     S.push({t: "custom", k: "Kingdom · Your 2026", big: m.n, fit: 1, html: g.length ? `<div class="sgrid">${g.map(([, v, l]) => cell(v, l)).join("")}</div>` : "", sub: badge(m, tt),
       btns: [["save", "Save image"], ["copy", "Copy link"], ["replay", "Replay"]], bg: P[3], ink: P[4], acc: "rgba(0,0,0,.12)", shapes: "r"});
@@ -1964,8 +2056,18 @@ if (DATA.race) (function race(){
   const lookup = s => { const q = key(s); return q ? idx.get(q) || M.find(x => key(x.n).startsWith(q)) || M.find(x => key(x.n).includes(q)) : null; };
   $("find").onsubmit = e => { e.preventDefault(); if (!key($("me").value)) return;
     const m = lookup($("me").value);
-    if (!m) { $("findmsg").textContent = "Couldn't find that name among current members on Wise Old Man. Try the name you use in game."; $("ycard").hidden = true; return; }
-    $("findmsg").textContent = ""; $("me").value = m.n; show(m, true); };
+    if (!m) { $("findmsg").textContent = "Couldn't find that name among current members on Wise Old Man. Try the name you use in game."; $("ycard").hidden = $("you").hidden = true; return; }
+    $("findmsg").textContent = ""; $("me").value = m.n; show(m, true);
+    glide($("you")); };
+  // Banner example: a small version of the card, moving through a few members until someone hovers or focuses it.
+  { const P = ["c_ollapse", "Yuki Chiba", "Rakupenda", "Doomnazz"].map(lookup).filter(Boolean), el = $("peek"); let i = 0;
+    const draw = () => { const m = P[i], hb = hero(m), [tt] = title(m);
+      el.style.setProperty("--yh", `url('${hb.src}')`); el.style.setProperty("--yt", hb.tint);
+      el.innerHTML = `<span class="pk">Example</span><span class="pkin"><span class="pn">${esc(m.n)}</span><span class="yp">${esc(badge(m, tt))}</span>
+        <span class="pg"><span><b>${m.bk.toLocaleString()}</b>boss kills</span><span><b>${short(m.xp)}</b>XP gained</span><span><b>${Math.round(m.ehb).toLocaleString()}</b>hours bossed</span><span><b>${m.l.toLocaleString()}</b>new log slots</span></span>
+        <span class="pm">See the full card →</span></span>`; };
+    draw(); el.onclick = () => { $("me").value = P[i].n; $("find").requestSubmit(); };
+    if (!matchMedia("(prefers-reduced-motion:reduce)").matches) setInterval(() => { if (!document.hidden && !el.matches(":hover,:focus") && scrollY < innerHeight) { i = (i + 1) % P.length; draw(); } }, 5000); }
   const qs = new URLSearchParams(location.search), q = qs.get("me"), qv = qs.get("vs");
   if (q) { $("me").value = q; $("find").requestSubmit(); if (qv && $("yvsf")) { $("yvsin").value = qv; $("yvsf").requestSubmit(); } }
 })();
@@ -2011,7 +2113,6 @@ const STORY = (function story(){
     fills.forEach((f, j) => f.style.width = j < i ? "100%" : "0");
     cur = i; elapsed = 0;
     const big = els[i].querySelector("[data-count]"); if (big) countUp(big, 1300);
-    if (S[i].confetti) setTimeout(() => confetti(innerWidth / 2, innerHeight * .35, 160), 450);
   }
   // elapsed counts only while not held, so holding a finger down pauses the slide like a story app. The last slide waits.
   function tick(t){ if (!held) elapsed += Math.min(100, t - prev); prev = t;
@@ -2026,7 +2127,7 @@ const STORY = (function story(){
     go(0); cancelAnimationFrame(raf); prev = performance.now(); raf = requestAnimationFrame(tick); $("sx").focus();
   }
   function close(){ root.hidden = true; cancelAnimationFrame(raf); document.body.style.overflow = ""; last?.focus?.(); }
-  const clanActs = {you: () => { close(); $("you").scrollIntoView({behavior: RM ? "auto" : "smooth"}); setTimeout(() => $("me").focus({preventScroll: true}), 600); }};
+  const clanActs = {you: () => { close(); glide(null, () => $("me").focus({preventScroll: true})); }};
   $("play").onclick = () => open(DATA.story, "Kingdom 2026 story", clanActs);
   root.addEventListener("pointerdown", e => { if (e.target.closest(".sx,[data-act]")) return; holdT = performance.now(); held = true; root.classList.add("held"); });
   addEventListener("pointerup", () => { if (!held) return; held = false; root.classList.remove("held"); wasHold = performance.now() - holdT > 250; });
